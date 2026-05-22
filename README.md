@@ -1,7 +1,8 @@
-# Rising Sea Solutions
+# The Answer to The Rising Sea
 
-This repository contains a working solution set for Ravi Vakil's
-_The Rising Sea: Foundations of Algebraic Geometry_.
+A working solution set for Ravi Vakil's _The Rising Sea: Foundations of
+Algebraic Geometry_, including a complete compiled PDF and the LaTeX source used
+to build it.
 
 Exercise statements are not reproduced. Solutions are keyed by exercise number.
 

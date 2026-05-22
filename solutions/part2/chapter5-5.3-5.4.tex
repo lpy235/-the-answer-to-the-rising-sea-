@@ -1,0 +1,362 @@
+\subsection{Affine-Local Properties}
+
+\exercise{5.3.A}
+\begin{solution}
+Let $X$ be locally Noetherian.  If $U=\Spec A$ and $V=\Spec B$ are affine opens,
+then $U\cap V$ is covered by affine opens that are simultaneously distinguished
+in $U$ and $V$.  Since $U$ is Noetherian, the open subset $U\cap V$ is
+quasicompact.  Hence it is a finite union of affine opens.  By Exercise 5.1.F,
+$X$ is quasiseparated.
+\end{solution}
+
+\exercise{5.3.B}
+\begin{solution}
+The underlying topological space of a Noetherian scheme is Noetherian, so by
+Proposition 3.6.15 it has finitely many irreducible components.  Each connected
+component is a union of irreducible components, and since there are only finitely
+many irreducible components, there are only finitely many connected components;
+each is a finite union of irreducible components.
+\end{solution}
+
+\exercise{5.3.C}
+\begin{solution}
+If $X$ is integral, then it is irreducible, hence nonempty and connected, and all
+stalks are localizations of domains, hence domains.
+
+Conversely, assume $X$ is nonempty and connected and all stalks are domains.
+Then $X$ is reduced.  Since $X$ is Noetherian, it has finitely many irreducible
+components.  If two distinct irreducible components meet at $p$, then in an affine
+neighborhood of $p$ the corresponding minimal primes give zero divisors in
+$\OO_{X,p}$, contradicting that the stalk is a domain.  Thus irreducible components
+are pairwise disjoint.  A finite disjoint union of closed irreducible components is a
+decomposition into open and closed subsets; connectedness forces there to be only
+one component.  Hence $X$ is irreducible and reduced, so it is integral by
+Exercise 5.2.G.
+\end{solution}
+
+\exercise{5.3.D}
+\begin{solution}
+\begin{enumerate}
+\item
+If $X$ is quasiprojective over $A$, it is a quasicompact open subscheme of
+$\operatorname{Proj}S_\bullet$ for a finitely generated graded $A$-algebra
+$S_\bullet$.  Choose homogeneous generators $f_i$ of $S_+$.  The projective scheme
+is covered by the finitely many affines
+$D_+(f_i)=\Spec((S_\bullet)_{f_i})_0$; each degree-zero localization is generated
+over $A$ by finitely many fractions $s/f_i^r$ coming from the chosen homogeneous
+generators of $S_\bullet$.  A quasicompact open in this finite affine cover has a
+finite refinement by distinguished affine opens inside these $D_+(f_i)$, so $X$ is
+finite type over $A$.  If $A$ is
+Noetherian, these affine coordinate rings are Noetherian, so $X$ is Noetherian and
+has finitely many irreducible components by Exercise 5.3.B.
+\item
+An open subscheme of a projective $A$-scheme is locally covered by distinguished
+opens inside the standard projective affine opens, hence is locally of finite type
+over $A$.  If $A$ is Noetherian, the projective scheme is Noetherian, so every open
+subscheme is quasicompact; it is therefore quasiprojective and finite type by (a).
+If $A$ is not Noetherian this can fail: take $A=k[x_1,x_2,\dots]$ and the projective
+$A$-scheme $\mathbb P^0_A=\Spec A$.  The open
+$\Spec A\setminus V(x_1,x_2,\dots)=\bigcup_iD(x_i)$ is not quasicompact by
+Exercise 3.6.G(b).
+\end{enumerate}
+\end{solution}
+
+\exercise{5.3.E}
+\begin{solution}
+\begin{enumerate}
+\item
+The affine scheme $\Spec k[x_1,\dots,x_n]/I$ is reduced iff the quotient ring is
+reduced, iff $I$ is radical.  It is automatically finite type over $k$.
+\item
+If $I$ is radical and homogeneous, then $S=k[x_0,\dots,x_n]/I$ is reduced.
+Each affine chart $D_+(x_i)=\Spec(S_{x_i})_0$ is reduced, because localization and
+taking the degree-$0$ subring preserve reducedness.  Thus $\operatorname{Proj}S$
+is reduced, and it is projective over $k$ by construction.
+\end{enumerate}
+\end{solution}
+
+\exercise{5.3.F}
+\begin{solution}
+Let $p\in X$ and choose an affine open neighborhood $\Spec B$ with $B$ a finitely
+generated $k$-algebra.  The point $p$ corresponds to a prime $\mathfrak p\subset B$
+and has residue field $\kappa(p)=\operatorname{Frac}(B/\mathfrak p)$.  The point is
+closed in this affine neighborhood iff $\mathfrak p$ is maximal, and by the
+Nullstellensatz this is equivalent to $\kappa(p)$ being finite over $k$.
+
+Every nonempty open in $\Spec B$ contains a distinguished open $D(f)$.  If it is
+nonempty, then $B_f$ is a nonzero finitely generated $k$-algebra, so it has a
+maximal ideal; the corresponding point is closed in $X$ after shrinking inside the
+given affine.  Hence closed points are dense.
+\end{solution}
+
+\exercise{5.3.G}
+\begin{solution}
+Let $M=I_j/I_{j-1}\neq0$.  If all localizations $M_{f_i}$ were zero, then the exact
+sequence for a finite distinguished cover would give $M=0$, contradiction.  Thus
+for some $i$, $M_{f_i}\neq0$, which means $I_{j-1}A_{f_i}\subsetneq I_jA_{f_i}$.
+Therefore a strictly increasing chain of ideals in $A$ gives a strictly increasing
+chain in at least one $A_{f_i}$ at each step.  Since each $A_{f_i}$ is Noetherian, the
+original chain must stabilize.
+\end{solution}
+
+\exercise{5.3.H}
+\begin{solution}
+Let $C$ be the $B$-subalgebra of $A$ generated by the finitely many elements
+$f_i$, $c_i$ with $\sum c_if_i=1$, and the numerators $r_{ij}$ of chosen generators
+$r_{ij}/f_i^{N_{ij}}$ of each $A_{f_i}$ over $B$.  We show $C=A$.
+
+For $a\in A$, its image in $A_{f_i}$ is a polynomial in the chosen generators, so
+for some $N$ we have $f_i^N a\in C$ for all $i$.  Choose $M$ so large that every
+monomial of total degree $M$ in the $f_i$ is divisible by some $f_i^N$.  Expanding
+\[
+  1=(\sum c_if_i)^M
+\]
+expresses $1$ as a sum of terms with coefficients in $C$, each divisible by some
+$f_i^N$.  Multiplying by $a$ puts every term in $C$, because $f_i^Na\in C$.  Hence
+$a\in C$, and $A$ is finitely generated over $B$.
+\end{solution}
+
+\subsection{Normality and Factoriality}
+
+\exercise{5.4.A}
+\begin{solution}
+Let $A$ be integrally closed and let $x\in K(A)=K(S^{-1}A)$ be integral over
+$S^{-1}A$.  Write
+\[
+  x^n+\frac{a_{n-1}}{s_{n-1}}x^{n-1}+\cdots+\frac{a_0}{s_0}=0 .
+\]
+For a common denominator $s\in S$, the element $sx$ satisfies a monic equation
+over $A$.  Thus $sx\in A$, and $x=(sx)/s\in S^{-1}A$.  Hence $S^{-1}A$ is
+integrally closed.
+\end{solution}
+
+\exercise{5.4.B}
+\begin{solution}
+If a Noetherian scheme is normal, all stalks are domains.  By Exercise 5.3.C each
+connected component is integral; by Exercise 5.3.B there are finitely many
+connected components, and they are open and closed.  Thus $X$ is a finite
+disjoint union of integral Noetherian normal schemes.  The converse is immediate
+because normality is checked on stalks.
+\end{solution}
+
+\exercise{5.4.C}
+\begin{solution}
+View all $A_{\mathfrak m}$ inside $K(A)$.  If $x\in K(A)$ lies in every
+$A_{\mathfrak m}$, let $I=\{a\in A: ax\in A\}$ be its ideal of denominators.  If
+$x\notin A$, then $I$ is a proper ideal, contained in some maximal ideal
+$\mathfrak m$.  But $x\in A_{\mathfrak m}$ means some $s\notin\mathfrak m$ has
+$sx\in A$, so $s\in I\subset\mathfrak m$, contradiction.  Hence $x\in A$.
+\end{solution}
+
+\exercise{5.4.D}
+\begin{solution}
+Let $A=k[w,x,y,z]/(wz-xy)$ and $\alpha=w/y=x/z\in K(A)$.  Clearly
+$y\alpha=w\in A$ and $z\alpha=x\in A$, so $(y,z)$ is contained in the denominator
+ideal.  Conversely,
+\[
+  \{r\in A:r\alpha\in A\}=\{r\in A:rw\in(y)\}=(y):w .
+\]
+Modulo $(y)$ we have
+\[
+  A/(y)\cong k[w,x,z]/(wz),
+\]
+and the annihilator of $w$ in this quotient is $(z)$.  Hence
+$(y):w=(y,z)$.
+Thus the denominator ideal is $(y,z)$.
+\end{solution}
+
+\exercise{5.4.E}
+\begin{solution}
+Let $A$ be a UFD and $S^{-1}A\neq0$.  Every nonzero element of $S^{-1}A$ is
+$a/s$ with $a\in A$.  Factor $a$ into irreducibles in $A$ and discard those
+irreducibles that become units after localization.  The remaining factors are
+irreducible in $S^{-1}A$ and give a factorization.  Uniqueness follows from
+uniqueness in $A$, again up to the factors made units by localization.
+\end{solution}
+
+\exercise{5.4.F}
+\begin{solution}
+Let $A$ be a UFD and let $x=a/b\in K(A)$ be integral over $A$, with $a,b$ coprime.
+If
+\[
+  x^n+c_{n-1}x^{n-1}+\cdots+c_0=0,
+\]
+then multiplying by $b^n$ gives
+\[
+  a^n+c_{n-1}a^{n-1}b+\cdots+c_0b^n=0.
+\]
+Thus $b$ divides $a^n$, so every irreducible factor of $b$ divides $a$, contrary to
+coprimality unless $b$ is a unit.  Hence $x\in A$.  Therefore UFDs are integrally
+closed.  Local UFD stalks are integrally closed, so factorial schemes are normal.
+\end{solution}
+
+\exercise{5.4.G}
+\begin{solution}
+The rings $k[x_1,\dots,x_n]$ and $\Z$ are UFDs, hence integrally closed by
+Exercise 5.4.F; therefore $\mathbb A^n_k$ and $\Spec\Z$ are normal.  Projective
+space $\mathbb P^n_k$ is covered by standard affine opens isomorphic to
+$\mathbb A^n_k$, so it is normal.
+\end{solution}
+
+\exercise{5.4.H}
+\begin{solution}
+Let $B=A[z]/(z^2-f)$ and $K=K(A)$.  Since $z^2-f$ is irreducible, $B$ is a domain
+with fraction field $K(z)$.
+\begin{enumerate}
+\item
+Let $\alpha=g+hz\in K(z)$ be integral over $B$, with $g,h\in K$.  Multiplying the
+minimal integral equation by its conjugate under $z\mapsto -z$, we may assume
+$\alpha$ satisfies a monic polynomial over $A$.  Then the quadratic polynomial
+\[
+  T^2-2gT+(g^2-h^2f)
+\]
+divides that polynomial over $K[T]$, so Gauss's lemma gives
+$2g\in A$ and $g^2-h^2f\in A$.  Since $2$ is invertible, $g\in A$.  Write
+$h=s/t$ in lowest terms in the UFD $A$.  From
+$g^2-h^2f\in A$ we get $t^2\mid s^2f$.  Because $s$ and $t$ are coprime and
+$f$ has no repeated prime factors, $t$ is a unit.  Thus $h\in A$ and
+$\alpha\in B$.
+\item
+If $f=\pi^2 f'$ for a nonunit prime $\pi$, then $z/\pi\in K(B)$ satisfies the monic
+equation $T^2-f'=0$ over $B$.  It is not in $B$, since otherwise $z$ would be
+divisible by $\pi$ in the free $A$-module $A\oplus Az$.  Hence $B$ is not normal.
+\end{enumerate}
+\end{solution}
+
+\exercise{5.4.I}
+\begin{solution}
+\begin{enumerate}
+\item
+Let $A=\Z[\sqrt n]$ with $n$ square-free and $n\equiv3\pmod4$.  If
+$\alpha=a+b\sqrt n\in\Q(\sqrt n)$ is integral, then its trace $2a$ and norm
+$a^2-nb^2$ are integers.  Also $\sqrt n\,\alpha=bn+a\sqrt n$ is integral, so
+$2bn\in\Z$; since $n$ is square-free, this gives $b\in\frac12\Z$.  Thus write
+$a=r/2$ and $b=s/2$ with $r,s\in\Z$.  The norm condition gives
+$r^2-ns^2\equiv0\pmod4$.  Since $n\equiv3\pmod4$, this forces $r$ and $s$
+even.  Thus $a,b\in\Z$ and $\alpha\in A$.
+\item
+Write the ring as
+\[
+  k[x_2,\dots,x_n][x_1]/(x_1^2-f),\qquad
+  f=-(x_2^2+\cdots+x_m^2).
+\]
+The polynomial $x_1^2-f$ is irreducible because $f$ is not a square in
+$k[x_2,\dots,x_n]$ when $m\ge3$.  The element $f$ is square-free: a repeated
+prime factor would divide all partial derivatives $2x_2,\dots,2x_m$, impossible in
+the UFD since $\operatorname{char}k\ne2$ and the variables have no common factor.
+Exercise 5.4.H applies, giving normality.
+\item
+Write
+\[
+  wz-xy=\left(\frac{w+z}{2}\right)^2-
+  \left(\frac{w-z}{2}\right)^2-xy .
+\]
+After the change $u=(w+z)/2$, $v=(w-z)/2$, the ring has the form
+$k[v,x,y][u]/(u^2-f)$ with $f=v^2+xy$.  The polynomial $u^2-f$ is irreducible
+and $f$ is square-free: any repeated prime factor of $f$ would divide the partials
+$2v,y,x$, whose gcd is $1$.  Exercise 5.4.H gives normality.
+\end{enumerate}
+\end{solution}
+
+\exercise{5.4.J}
+\begin{solution}
+\begin{enumerate}
+\item
+Induct on the number of variables.  If the quadratic form has a square term, scale
+and complete the square to split off one square plus a quadratic form in one fewer
+variable.  If it has only cross terms, a change such as
+$xy=((x+y)/2)^2-((x-y)/2)^2$ produces square terms because $\operatorname{char}k\ne2$.
+Continuing gives a sum of squares of linearly independent linear forms.
+\item
+Choose a basis of linear forms and write the quadratic form as $x^tMx$ with
+$M$ symmetric.  Under a change of basis $x=Py$, the matrix becomes $P^tMP$.
+Thus its rank is unchanged.  A diagonal expression as a sum of $r$ independent
+squares has matrix of rank $r$, so the number $r$ is intrinsic.
+\end{enumerate}
+\end{solution}
+
+\exercise{5.4.K}
+\begin{solution}
+By Exercise 5.4.I(a), $\Z[\sqrt{-5}]$ is integrally closed.  It is not a UFD because
+\[
+  6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})
+\]
+gives two factorizations.  The norm $N(a+b\sqrt{-5})=a^2+5b^2$ shows that
+$2$, $3$, and $1\pm\sqrt{-5}$ are irreducible, and none of these factors are
+associates.
+\end{solution}
+
+\exercise{5.4.L}
+\begin{solution}
+\begin{enumerate}
+\item
+This is Exercise 5.4.I(c): the quadric cone
+$\Spec k[w,x,y,z]/(wz-xy)$ is normal, so its coordinate ring is integrally closed.
+\item
+The ring is graded with $w,x,y,z$ of degree $1$ and is a domain.  If a homogeneous
+degree-$1$ element factored nontrivially, the factors could be taken homogeneous
+of positive degree, impossible because degrees would add to $1$.  Thus
+$w,x,y,z$ are irreducible.  The equality $wz=xy$ is then a factorization into
+irreducibles.  The factors are not associates, for example their principal ideals have
+different vanishing sets.  Hence $A$ is not a UFD.
+\end{enumerate}
+\end{solution}
+
+\exercise{5.4.M}
+\begin{solution}
+Let $B=A\otimes_k l$ be a normal domain.  Since $A\hookrightarrow B$, $A$ is a
+domain.  Choose a $k$-basis $1=b_1,b_2,\dots,b_d$ of $l$; then $B$ is a free
+$A$-module with basis $1\otimes b_i$.  We have compatible injections
+$A\subset K(A)$ and $B\subset K(A)\otimes_k l$.  Moreover
+\[
+  K(A)\otimes_k l=S^{-1}(A\otimes_k l),\qquad S=A\setminus\{0\}.
+\]
+This is a finite-dimensional algebra over the field $K(A)$ and a domain because
+it embeds in $K(B)$; hence it is a field.  Since it is a field containing $B$, it
+contains $K(B)$, and the reverse inclusion is automatic.  Thus
+$K(A)\otimes_k l=K(B)$.
+
+Moreover $B\cap K(A)=A$ inside $K(B)$: in the chosen basis, an element of
+$K(A)$ has only the $b_1$ coordinate, and lying in the free $A$-module $B$ means
+that coordinate lies in $A$.  If $\alpha\in K(A)$ is integral over $A$, then it is
+integral over $B$; normality of $B$ gives $\alpha\in B$, hence
+$\alpha\in B\cap K(A)=A$.  Thus $A$ is normal.
+\end{solution}
+
+\exercise{5.4.N}
+\begin{solution}
+Let $u=x^2/(x^2+y^2)$ and $v=y^2/(x^2+y^2)$ in
+$A=(\Q[x,y]_{x^2+y^2})_0$.  Since $u+v=1$, the opens $D(u)$ and $D(v)$ cover
+$\Spec A$.
+
+On $D(u)$, put $t=y/x$.  Then
+\[
+  A_u\cong \Q[t]_{t^2+1},
+  \qquad
+  \frac{x^2}{x^2+y^2}\mapsto \frac1{1+t^2},
+\]
+and similarly $A_v\cong\Q[t]_{t^2+1}$ using $t=x/y$.  Hence both rings are
+UFDs.
+
+Finally,
+\[
+  \left(\frac{xy}{x^2+y^2}\right)^2
+  =
+  \left(\frac{x^2}{x^2+y^2}\right)
+  \left(\frac{y^2}{x^2+y^2}\right).
+\]
+Set $u=x^2/(x^2+y^2)$ and $b=xy/(x^2+y^2)$, so
+\[
+  A\cong \Q[u,b]/(b^2-u(1-u)),
+\]
+with $v=1-u$.  The elements $u$, $v$, and $b$ are nonunits since they vanish at
+the prime ideals $(u,b)$, $(v,b)$, and $(b,u(1-u))$ respectively.  The quotients
+$A/(u)\cong\Q[b]/(b^2)$ and $A/(v)\cong\Q[b]/(b^2)$ have nilradical generated by
+the image of $b$, so a nontrivial factorization of $u$ or $v$ would force a
+degree-one factor of $b^2$ compatible with the relation, impossible in this
+quadratic presentation except by a unit.  Similarly $A/(b)\cong\Q[u]/(u(1-u))$ has
+only the two minimal primes $(u)$ and $(v)$, so $b$ has no nontrivial factorization
+unless one factor is a unit.  Thus $u$, $v$, and $b$ are irreducible.  The equality
+$b^2=uv$ gives two factorizations into irreducibles, and $u$ and $v$ are not
+associates because their vanishing prime ideals differ.  Therefore $A$ is not a UFD.
+\end{solution}

@@ -1,0 +1,826 @@
+\section{Chapter 8: Useful Classes of Morphisms of Schemes}
+
+\subsection{Reasonable Classes of Morphisms}
+
+\exercise{8.1.A}
+\begin{solution}
+Let $f\colon X\to Y$ and $f'\colon X'\to Y'$ be the two $S$-morphisms.  Factor the
+product morphism as
+\[
+  X\times_S X'\longrightarrow Y\times_S X'\longrightarrow Y\times_S Y'.
+\]
+The first arrow is the base change of $f$ by $Y\times_S X'\to Y$, and the second is
+the base change of $f'$ by $Y\times_S Y'\to Y'$.  Both therefore have property $P$.
+Since $P$ is preserved by composition, the product morphism has property $P$.
+\end{solution}
+
+\exercise{8.1.B}
+\begin{solution}
+Isomorphisms are preserved by composition.  If $X\to Y$ is an isomorphism and
+$Y'\to Y$ is any morphism for which the fiber product exists, then
+$X\times_Y Y'\to Y'$ is an isomorphism, with inverse induced by the inverse
+$Y\to X$.  Finally, the restriction of an isomorphism to an open subset of the
+target is an isomorphism, and if $f\colon X\to Y$ is a morphism such that
+$f^{-1}(V_i)\to V_i$ is an isomorphism for an open cover $\{V_i\}$ of $Y$, then the
+local inverse morphisms $V_i\to f^{-1}(V_i)\subset X$ agree on overlaps by
+uniqueness and glue to an inverse $Y\to X$.  Thus isomorphisms are local on the
+target.
+\end{solution}
+
+\exercise{8.1.C}
+\begin{solution}
+The composition of two open embeddings is an open embedding: after identifying
+the source with an open subscheme of the intermediate target and the intermediate
+target with an open subscheme of the final target, the composite identifies the
+source with an open subset of an open subset.
+
+For locality on the target, first suppose $j\colon X\to Y$ is an open embedding and
+$V\subset Y$ is open.  Then $j^{-1}(V)$ is identified with the open subset
+$j(X)\cap V$ of $V$, so $j^{-1}(V)\to V$ is an open embedding.  Conversely, suppose
+$\{V_i\}$ covers $Y$ and $j^{-1}(V_i)\to V_i$ is an open embedding for every $i$.
+Then $j$ is locally an isomorphism onto an open subset, hence is an isomorphism
+onto the open subset $\bigcup_i j(j^{-1}(V_i))$ of $Y$; the local inverse maps glue
+on overlaps because they are all inverse to the same restricted morphism.  Thus
+$j$ is an open embedding.
+\end{solution}
+
+\exercise{8.1.D}
+\begin{solution}
+Let $U\to Z$ be an open embedding and let $\rho\colon Y\to Z$ be any morphism.
+After replacing $U$ by its image open subscheme of $Z$, set
+\[
+  W=(\rho^{-1}U,\OO_Y|_{\rho^{-1}U}).
+\]
+There is a natural open embedding $W\to Y$ and a morphism $W\to U$ induced by
+$\rho$.  If $T$ maps to both $U$ and $Y$ compatibly over $Z$, then the underlying
+map $T\to Y$ has image in $\rho^{-1}U$, so it factors uniquely through $W$ as a
+morphism of locally ringed spaces.  This proves the universal property of
+$U\times_Z Y$, and the projection to $Y$ is the displayed open embedding.
+
+Taking $Y=V$ with $V\to Z$ another open embedding, the same description gives
+$U\times_Z V\cong U\cap V$ as open subschemes of $Z$.
+\end{solution}
+
+\exercise{8.1.E}
+\begin{solution}
+Let $j\colon U\to Y$ be an open embedding, and let $a,b\colon T\to U$ be morphisms
+such that $j\circ a=j\circ b$.  Since $j$ is an isomorphism from $U$ onto an open
+subscheme of $Y$, the equality after composing with $j$ implies equality after
+composing with the inverse on this open subscheme.  Hence $a=b$.  Thus
+$j$ is a monomorphism.
+\end{solution}
+
+\exercise{8.1.F}
+\begin{solution}
+An open subscheme of a locally Noetherian scheme is locally Noetherian, because
+every point has an affine Noetherian neighborhood in $Y$, and distinguished open
+subsets of affine Noetherian schemes are affine Noetherian.  If $Y$ is Noetherian,
+then its underlying topological space is Noetherian, so every open subset is
+quasicompact and Noetherian; with the preceding paragraph, $X$ is Noetherian.
+
+Quasicompactness is not inherited by arbitrary open embeddings.  Let
+$Y=\Spec A$ be an affine non-Noetherian scheme with a non-quasicompact open
+subset $U$ as in Exercise 3.6.G(b).  The inclusion $U\hookrightarrow Y$ is an open
+embedding, $Y$ is quasicompact, but $U$ is not.
+\end{solution}
+
+\exercise{8.1.G}
+\begin{solution}
+Let $Y$ be any nonempty scheme and let $X=Y\amalg Y$.  The fold map
+$f\colon X\to Y$ restricts to the identity on each of the two open-and-closed
+copies of $Y$, so on the open cover of $X$ by these two copies it is an open
+embedding.  But $f$ is not an open embedding globally: it is not injective on
+underlying sets, equivalently it is not a monomorphism.  Hence being an open
+embedding is not local on the source.
+\end{solution}
+
+\subsection{Lying Over and Nakayama}
+
+\exercise{8.2.A}
+\begin{solution}
+Replacing $B$ by its image in $A$, we may assume $B\subset A$.  Fix $a\in A$.
+For each $i$, integrality of $a/1$ over $B_{b_i}$ gives a monic equation over
+$B_{b_i}$.  After clearing denominators and increasing the degree if necessary,
+there are common integers $m,t>0$ such that
+\[
+  b_i^t a^m\in B+Ba+\cdots+Ba^{m-1}
+\]
+for every $i$.  Since $(b_1,\dots,b_n)=B$, also $(b_1^t,\dots,b_n^t)=B$; indeed a
+sufficiently high power of an expression $\sum c_i b_i=1$ is a $B$-linear
+combination of the $b_i^t$.  Choose $d_i\in B$ with $\sum d_i b_i^t=1$.  Multiplying
+the displayed inclusions by $d_i$ and summing gives
+\[
+  a^m\in B+Ba+\cdots+Ba^{m-1}.
+\]
+Thus $a$ satisfies a monic polynomial over $B$.  Since $a$ was arbitrary, $B\to A$
+is integral.
+\end{solution}
+
+\exercise{8.2.B}
+\begin{solution}
+\begin{enumerate}
+\item If $a/s\in \varphi(T)^{-1}A$ and $a$ satisfies a monic equation over $B$, then
+$a/s$ satisfies the equation obtained by dividing the coefficient of degree $i$ by
+the appropriate power of $s$; hence $T^{-1}B\to\varphi(T)^{-1}A$ is integral.
+Quotienting $B$ or $A$ preserves monic equations, so
+$B/J\to A/\varphi(J)A$ and $B\to A/I$ are integral.  Localization of $A$ need not
+preserve integrality: the identity $k[t]\to k[t]$ is integral, but
+$k[t]\to k[t]_t$ is not, since $1/t$ cannot satisfy a monic equation over $k[t]$.
+Indeed multiplying such an equation by a power of $t$ would give
+$1\in (t)\subset k[t]$.
+
+\item If $B\subset A$ is an integral extension, then $T^{-1}B\subset T^{-1}A$ is still
+injective and integral by part (a).  Localization of $A$ can fail by the same example
+$k[t]\subset k[t]_t$.  Quotienting $A$ can fail because $k[t]\to k[t]/(t)$ is no longer
+injective.
+
+\item The map $B/J\to A/JA$ is integral by part (a).  It is injective: if an element
+$b\in B$ maps to $0$ in $A/JA$, then it maps to $0$ in $A/I$, so
+$b\in I\cap B=J$.  Thus $B/J\to A/JA$ is an integral extension.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.2.C}
+\begin{solution}
+Let $a\in A$.  Since $a$ is integral over $B$, it satisfies a monic polynomial whose
+coefficients are finitely many elements $b_1,\dots,b_r\in B$.  The $C$-algebra
+$C[b_1,\dots,b_r]$ is a finite $C$-module, because each $b_i$ is integral over $C$ and
+one adjoins the $b_i$ one at a time.  Then $a$ is integral over the finite
+$C$-algebra $C[b_1,\dots,b_r]$, so
+$C[b_1,\dots,b_r,a]$ is finite over $C[b_1,\dots,b_r]$ and hence finite over $C$.
+By Lemma 8.2.1, $a$ is integral over $C$.  Therefore the composite $C\to A$ is
+integral.
+\end{solution}
+
+\exercise{8.2.D}
+\begin{solution}
+If $a_1,\dots,a_r\in A$ are integral over $B$, then adjoining them one at a time and
+using Lemma 8.2.1 shows that $B[a_1,\dots,a_r]$ is a finite $B$-module.  Hence, for
+integral elements $a$ and $a'$, the elements $a+a'$, $aa'$, and $-a$ all lie in the
+finite $B$-subalgebra $B[a,a']$ of $A$, so they are integral over $B$ by Lemma
+8.2.1.  Also $0$ and $1$ are integral.  Thus the integral elements form a subalgebra.
+\end{solution}
+
+\exercise{8.2.E}
+\begin{solution}
+Let $0\ne b\in B$.  Since $A$ is a field, $b^{-1}\in A$.  By integrality, $b^{-1}$
+satisfies
+\[
+  (b^{-1})^n+c_1(b^{-1})^{n-1}+\cdots+c_n=0
+  \qquad(c_i\in B).
+\]
+Multiplying by $b^{n-1}$ gives
+\[
+  b^{-1}=-(c_1+c_2b+\cdots+c_nb^{n-1})\in B.
+\]
+Thus every nonzero element of $B$ is invertible in $B$, so $B$ is a field.
+\end{solution}
+
+\exercise{8.2.F}
+\begin{solution}
+\begin{enumerate}
+\item It suffices to prove the step $q_1\subset q_2$ with a prime
+$p_1$ lying over $q_1$, since the general chain is obtained by repeating this
+argument starting from $p_m$ over $q_m$.  Replace $B$ by $B/q_1$ and $A$ by
+$A/p_1$.  The induced map $B/q_1\to A/p_1$ is injective and integral, so we have
+reduced to the case $q_1=(0)$ and $p_1=(0)$.  By Lying Over applied to the integral
+extension $B\subset A$, there is a prime of $A$ lying over $q_2$.  Pulling this prime
+back through the quotient $A\to A/p_1$ gives a prime $p_2\supset p_1$ lying over
+$q_2$.  Iteration gives primes
+\[
+  p_1\subset p_2\subset\cdots\subset p_n
+\]
+with $p_i\cap B=q_i$ for all $i$.
+
+\item The picture is a ladder of specializations.  A chain
+$q_1\subset\cdots\subset q_n$ in $\Spec B$ is drawn downstairs, a partially drawn
+chain $p_1\subset\cdots\subset p_m$ lies upstairs above its first $m$ vertices, and
+Going-Up says the upstairs chain can be continued so that every remaining
+downstairs prime has a prime lying over it.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.2.G}
+\begin{solution}
+The surjectivity of $N/IN\to M/IM$ says $M=N+IM$.  Hence the finitely generated
+module $M/N$ satisfies
+\[
+  M/N=I(M/N).
+\]
+Since $I$ is contained in every maximal ideal of $A$, Nakayama's Lemma version 2
+gives $M/N=0$.  Therefore $M=N$.
+\end{solution}
+
+\exercise{8.2.H}
+\begin{solution}
+Let $N\subset M$ be the submodule generated by $f_1,\dots,f_n$.  The hypothesis is
+exactly that $N/(N\cap mM)\to M/mM$ is surjective, and therefore so is
+$N/mN\to M/mM$.  Applying Exercise 8.2.G with $I=m$ gives $N=M$.  Taking
+$M=m$ gives the stated consequence for generators of $m/m^2$.
+\end{solution}
+
+\exercise{8.2.I}
+\begin{solution}
+Choose $S$-module generators $m_1,\dots,m_n$ of $M$.  Multiplication by $r$ is an
+$S$-linear endomorphism of $M$, so
+\[
+  r m_i=\sum_j s_{ij}m_j\qquad(s_{ij}\in S).
+\]
+Thus the matrix $rI-(s_{ij})$ annihilates the column vector of the $m_i$.  Multiplying
+by its adjugate shows that
+\[
+  \det(rI-(s_{ij}))m_i=0
+\]
+for every $i$, and hence this element of $S[r]$ annihilates all of $M$.  Since
+$M$ is faithful as an $S[r]$-module, the element is zero in $S[r]$.  Expanding the
+determinant gives a monic polynomial relation for $r$ with coefficients in $S$.
+Therefore $r$ is integral over $S$.
+\end{solution}
+
+\exercise{8.2.J}
+\begin{solution}
+Because $A\subset \widetilde A\subset K(A)$, the fraction field of $\widetilde A$ is
+again $K(A)$.  Let $x\in K(A)$ be integral over $\widetilde A$.  Then $x$ satisfies a
+monic equation with finitely many coefficients $c_1,\dots,c_n\in\widetilde A$.
+The algebra $A[c_1,\dots,c_n]$ is finite over $A$, since the $c_i$ are integral over
+$A$.  The element $x$ is integral over this finite $A$-algebra, so adjoining $x$ gives
+a finite $A$-module containing $x$.  Hence $x$ is integral over $A$, and by the
+definition of $\widetilde A$ we have $x\in\widetilde A$.  Thus $\widetilde A$ is
+integrally closed in its fraction field.
+\end{solution}
+
+\subsection{Finiteness Conditions on Morphisms}
+
+\exercise{8.3.A}
+\begin{solution}
+Let $X\xto{f}Y\xto{g}Z$ be quasicompact morphisms and let $U\subset Z$ be affine
+open.  Since $g$ is quasicompact, $g^{-1}(U)$ is quasicompact, so it has a finite
+affine open cover $V_1,\dots,V_n$.  Since $f$ is quasicompact, each $f^{-1}(V_i)$ is
+quasicompact.  Therefore
+\[
+  (g\circ f)^{-1}(U)=\bigcup_{i=1}^n f^{-1}(V_i)
+\]
+is quasicompact.  Hence $g\circ f$ is quasicompact.
+\end{solution}
+
+\exercise{8.3.B}
+\begin{solution}
+\begin{enumerate}
+\item If $X$ is Noetherian and $f\colon X\to Y$ is any morphism, then for every
+affine open $U\subset Y$, the open subset $f^{-1}(U)\subset X$ is Noetherian as a
+topological space, hence quasicompact.  Thus $f$ is quasicompact.
+
+\item If $X$ is quasiseparated, then every open subscheme of $X$ is quasiseparated:
+the intersection of two affine opens in the open subscheme is also the intersection
+of two affine opens in $X$, hence is quasicompact.  Therefore for every affine open
+$U\subset Y$, the scheme $f^{-1}(U)$ is quasiseparated, so $f$ is quasiseparated.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.3.C}
+\begin{solution}
+For quasicompactness, apply the Affine Communication Lemma to the condition on
+an affine open $U\subset Y$ that $\pi^{-1}(U)$ be quasicompact.  If the condition
+holds for $U=\Spec B$, it holds for distinguished opens $D(f)\subset U$, since
+$\pi^{-1}D(f)$ is the nonvanishing locus of the pulled-back function on the
+quasicompact scheme $\pi^{-1}(U)$ and is quasicompact.  Conversely, if
+$D(f_1),\dots,D(f_n)$ cover $U$ and all $\pi^{-1}D(f_i)$ are quasicompact, then
+$\pi^{-1}(U)$ is their finite union and is quasicompact.
+
+The same argument applies to quasiseparatedness.  Open subschemes of
+quasiseparated schemes are quasiseparated, and a finite union of quasiseparated
+opens with quasicompact pairwise intersections is quasiseparated.  The
+distinguished-open and finite-cover criteria are therefore satisfied, so the
+condition is affine-local on the target.
+\end{solution}
+
+\exercise{8.3.D}
+\begin{solution}
+Let $\pi\colon X\to Y$ be affine.  For every affine open $U\subset Y$, the inverse
+image $\pi^{-1}(U)$ is affine.  Affine schemes are quasicompact and
+quasiseparated, the latter by Exercise 5.1.G.  Hence $\pi$ is both quasicompact and
+quasiseparated.
+\end{solution}
+
+\exercise{8.3.E}
+\begin{solution}
+Let $Y=\Spec A\setminus Z$.  The inclusion $Y\hookrightarrow \Spec A$ is an open
+embedding.  By hypothesis $\Spec A$ has an affine open cover $U_i$ such that
+$Z\cap U_i$ is cut out by one equation $f_i$ on $U_i$.  Then
+$Y\cap U_i=D(f_i)$ is affine.  Thus the morphism $Y\to\Spec A$ is affine by the
+affine-locality of affine morphisms on the target.  Since the target is affine, $Y$ is
+affine.
+\end{solution}
+
+\exercise{8.3.F}
+\begin{solution}
+Assume $Y$ is covered by affine opens $U_i=\Spec A_i$ such that
+$\pi^{-1}(U_i)=\Spec R_i$ with $R_i$ finite over $A_i$.  In particular $\pi$ is affine
+over each $U_i$, so $\pi$ is affine by Proposition 8.3.4.  It remains to check that
+the corresponding algebra over any affine open of $Y$ is finite.
+
+This is affine-local on the target.  If $R$ is finite over $A$, then $R_f$ is finite over
+$A_f$.  Conversely, if $f_1,\dots,f_n$ generate the unit ideal in $A$ and each
+$R_{f_i}$ is finite over $A_{f_i}$, then finite generation of the $A$-module $R$ follows
+from the affine-locality of finite generation of modules.  Therefore for every
+affine open $\Spec A\subset Y$, the affine scheme $\pi^{-1}(\Spec A)=\Spec R$ has
+$R$ finite over $A$.  Hence $\pi$ is finite.
+\end{solution}
+
+\exercise{8.3.G}
+\begin{solution}
+Write $X=\Spec A$, where $A$ is a finite-dimensional $k$-vector space.  If
+$\mathfrak p\subset A$ is prime, then $A/\mathfrak p$ is an integral domain finite
+over $k$, hence a field by Exercise 3.2.G.  Thus every prime of $A$ is maximal.
+
+There are only finitely many maximal ideals.  Indeed, distinct maximal ideals are
+pairwise comaximal, so if $\mathfrak m_1,\dots,\mathfrak m_r$ are distinct, the
+Chinese remainder theorem gives a surjection
+$A\to\prod_{i=1}^r A/\mathfrak m_i$; the right side has $k$-dimension at least $r$.
+Thus $r\le \dim_k A$.  Hence $\Spec A$ is a finite set.  Since all points are closed,
+the topology is discrete.  Finally, each residue field $A/\mathfrak m$ is a
+finite-dimensional $k$-vector space, so it is a finite field extension of $k$.
+\end{solution}
+
+\exercise{8.3.H}
+\begin{solution}
+Let $X\to Y\to Z$ be finite morphisms.  For an affine open $\Spec C\subset Z$, write
+the inverse image in $Y$ as $\Spec B$, with $B$ finite as a $C$-module.  The inverse
+image in $X$ is then $\Spec A$, with $A$ finite as a $B$-module.  If
+$b_1,\dots,b_m$ generate $B$ over $C$ and $a_1,\dots,a_n$ generate $A$ over $B$,
+then the products $b_i a_j$ generate $A$ over $C$.  Thus $A$ is finite over $C$, so
+the composite is finite.
+\end{solution}
+
+\exercise{8.3.I}
+\begin{solution}
+Define multiplication on $S_\bullet$ by the multiplication of $A$ in degree $0$, the
+$A$-algebra structure on $R$ when one factor has degree $0$, and the multiplication
+of $R$ when both factors have positive degree.  Let $e\in S_1=R$ be the element
+$1_R$.  If a homogeneous prime contains $e$, then it contains every positive-degree
+element $r\in S_n$ because $r=r e^n$ in the graded multiplication.  Thus every
+homogeneous prime of $\operatorname{Proj} S_\bullet$ avoids $e$, and
+$\operatorname{Proj} S_\bullet=D_+(e)$.  The degree-zero part of the localization
+$S_\bullet[e^{-1}]$ is naturally $R$, by
+$r\mapsto r/e$ for $r\in S_1=R$.  Therefore
+\[
+  \operatorname{Proj} S_\bullet=D_+(e)\cong \Spec R.
+\]
+If $R$ is finite over $A$, choose $A$-module generators $r_1,\dots,r_m$ of $R$.
+Then $S_\bullet$ is generated as a graded $A$-algebra by the finitely many degree
+$1$ elements $e,r_1,\dots,r_m$: an element of $S_n=R$ for $n>0$ is an
+$A$-linear combination of the elements $r_i e^{n-1}$.  Hence $S_\bullet$ is a
+finitely generated graded ring over $A$, and $\Spec R$ is projective over $A$.
+\end{solution}
+
+\exercise{8.3.J}
+\begin{solution}
+The assertion is local on the target, so assume $X=\Spec A$ and $Y=\Spec B$ with
+$A$ finite over $B$.  Let $\mathfrak q\in\Spec B$.  The set-theoretic fiber over
+$\mathfrak q$ is
+\[
+  \Spec(A\otimes_B \kappa(\mathfrak q))
+  \cong
+  \Spec\bigl((A/\mathfrak q A)_{\mathfrak q}\bigr),
+\]
+equivalently the primes of $A$ whose contraction is $\mathfrak q$.  Finiteness is
+preserved by quotient and localization, so $A\otimes_B\kappa(\mathfrak q)$ is a
+finite $\kappa(\mathfrak q)$-algebra.  By Exercise 8.3.G its spectrum is a finite set.
+Thus every fiber of a finite morphism is finite.
+\end{solution}
+
+\exercise{8.3.K}
+\begin{solution}
+The open embedding
+\[
+  \A^1_{\C}\setminus\{0\}=\Spec \C[t,t^{-1}]\longrightarrow \Spec \C[t]=\A^1_{\C}
+\]
+is affine because the source is the distinguished open $D(t)$.  Its fibers are finite:
+over the generic point and over each closed point different from $0$ there is one
+point, and over $0$ there are no points.  It is not finite, because
+$\C[t,t^{-1}]$ is not finite, hence not integral, over $\C[t]$; for example $1/t$ is
+not integral over $\C[t]$, as multiplying a hypothetical monic equation by a power
+of $t$ would imply $1\in(t)$.
+\end{solution}
+
+\exercise{8.3.L}
+\begin{solution}
+It suffices to prove the statement after restricting to affine opens of the target.
+Let $\pi\colon \Spec A\to\Spec B$ be induced by an integral map $B\to A$, and let
+$V(I)\subset\Spec A$ be closed.  Put $J=B\cap I$.  The induced map
+$B/J\to A/I$ is integral, and after replacing $B/J$ by its image in $A/I$ it is an
+integral extension.  By Lying Over, $\Spec(A/I)\to\Spec(B/J)$ is surjective.  Thus
+the image of $V(I)$ is exactly $V(J)$, a closed subset of $\Spec B$.
+
+For a general integral morphism, intersect a closed subset of $X$ with the inverse
+image of each affine open of $Y$ and apply the affine case.  The resulting images
+are closed on an affine open cover of $Y$, hence glue to a closed subset of $Y$.
+\end{solution}
+
+\exercise{8.3.M}
+\begin{solution}
+Let $x=\sum_{i=1}^n a_i\otimes c_i\in A\otimes_B C$.  Since the $a_i$ are integral
+over $B$, the subalgebra $B[a_1,\dots,a_n]\subset A$ is finite as a $B$-module.
+After tensoring with $C$, the algebra
+\[
+  B[a_1,\dots,a_n]\otimes_B C
+\]
+is finite as a $C$-module and contains $x$.  By Lemma 8.2.1, $x$ is integral over
+$C$.  Hence $C\to A\otimes_B C$ is integral.
+\end{solution}
+
+\exercise{8.3.N}
+\begin{solution}
+For local finite type, use affine-locality of finite-type $B$-schemes on the source:
+if $\Spec B_i$ is an affine cover of $Y$ and $\pi^{-1}(\Spec B_i)$ is locally of finite
+type over $B_i$, then every affine open in $\pi^{-1}(\Spec B_i)$ has coordinate ring
+a finitely generated $B_i$-algebra.  These affine opens cover $X$, so the defining
+condition holds over the cover of $Y$.
+
+For finite type, add quasicompactness.  By Exercise 8.3.C, quasicompactness is
+affine-local on the target.  Hence a morphism is of finite type precisely when it is
+locally of finite type and quasicompact, and both conditions may be checked on an
+affine open cover of the target.
+\end{solution}
+
+\exercise{8.3.O}
+\begin{solution}
+\begin{enumerate}
+\item If $\pi$ is finite, then over every affine open $\Spec B$ of the target the inverse
+image is $\Spec A$ with $A$ finite as a $B$-module.  In particular $A$ is generated
+as a $B$-algebra by finitely many $B$-module generators.  Since affine schemes are
+quasicompact, $\pi$ is of finite type.
+
+\item A finite morphism is integral by Corollary 8.2.2 and is of finite type by part
+(a).  Conversely, suppose $\pi$ is integral and of finite type.  Over an affine open
+$\Spec B$ of the target, write the inverse image as $\Spec A$.  The $B$-algebra $A$
+is finitely generated, say by $a_1,\dots,a_n$, and each $a_i$ is integral over $B$.
+Thus $B[a_1,\dots,a_n]=A$ is a finite $B$-module.  Hence $\pi$ is finite.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.3.P}
+\begin{solution}
+\begin{enumerate}
+\item An open embedding is locally of finite type because an open subset of an
+affine scheme is covered by distinguished opens $D(f)=\Spec B_f$, and
+$B_f\cong B[t]/(ft-1)$ is a finitely generated $B$-algebra.  If the open embedding
+is quasicompact, it is therefore of finite type.  If the target is locally Noetherian,
+then the source is locally Noetherian by Exercise 8.1.F, and the intersection with
+each affine Noetherian open in the target is quasicompact; hence the open
+embedding is quasicompact locally on the target and is of finite type.
+
+\item Let $X\to Y\to Z$ be locally of finite type.  Over an affine open
+$\Spec C\subset Z$, cover its inverse image in $Y$ by affine opens
+$\Spec B_i$ with each $B_i$ a finitely generated $C$-algebra.  Cover the inverse
+image of each $\Spec B_i$ in $X$ by affine opens $\Spec A_{ij}$ with each $A_{ij}$
+finitely generated over $B_i$.  Then each $A_{ij}$ is finitely generated over $C$, so
+the composite is locally of finite type.  Combining this with Exercise 8.3.A gives
+the finite-type statement.
+
+\item If $Y$ is locally Noetherian and $X\to Y$ is locally of finite type, then affine
+opens of $X$ are finite type algebras over Noetherian rings, hence Noetherian.
+Thus $X$ is locally Noetherian.  If $Y$ is Noetherian and $X\to Y$ is of finite type,
+then $X$ is also quasicompact; a quasicompact locally Noetherian scheme is
+Noetherian.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.3.Q}
+\begin{solution}
+On an affine open $\Spec A\subset X$, define $F_A^\#\colon A\to A$ by
+$a\mapsto a^p$.  This is a ring homomorphism in characteristic $p$.  If
+$D(f)\subset\Spec A$, then the Frobenius map localizes to $A_f\to A_f$ and
+$D(f^p)=D(f)$, so these affine morphisms agree on overlaps.  They therefore glue,
+without any choices, to an endomorphism $F\colon X\to X$.
+
+If $X$ is locally of finite type over $\mathbb F_p$, finiteness of $F$ may be checked
+affine-locally.  For $A=\mathbb F_p[x_1,\dots,x_n]/I$, the ring $A$ is generated as a
+module over its subring $A^p$ by the finitely many monomials
+$x_1^{e_1}\cdots x_n^{e_n}$ with $0\le e_i<p$.  Thus $A$ is finite as a module over
+itself via Frobenius.  Quotients and localizations preserve this local finiteness, so
+the absolute Frobenius of $X$ is finite.
+\end{solution}
+
+\exercise{8.3.R}
+\begin{solution}
+Let $X_i\in A$ be the images of the variables $x_i$, and write
+$A=B[X_1,\dots,X_n]$ with relations $f_1,\dots,f_r$.  Since the $Y_j$ generate $A$,
+choose polynomials $P_i(y_1,\dots,y_m)$ with $P_i(Y_1,\dots,Y_m)=X_i$.  Also
+choose polynomials $Q_j(x_1,\dots,x_n)$ with $Q_j(X_1,\dots,X_n)=Y_j$.
+
+Let $K\subset B[y_1,\dots,y_m]$ be the ideal generated by the finite set
+\[
+  f_\ell(P_1,\dots,P_n)\quad(1\le \ell\le r),
+  \qquad
+  y_j-Q_j(P_1,\dots,P_n)\quad(1\le j\le m).
+\]
+There is an induced map $B[y_1,\dots,y_m]/K\to A$.  Conversely, the assignment
+$x_i\mapsto P_i(\bar y)$ defines a map
+$B[x_1,\dots,x_n]/(f_1,\dots,f_r)\to B[y_1,\dots,y_m]/K$.  The two maps are
+inverse: the composite on $A$ fixes every $X_i$, and the composite on the
+$y$-presentation fixes every $\bar y_j$ by the generators $y_j-Q_j(P)$.  Hence
+$K=\ker\varphi$, so $\ker\varphi$ is finitely generated.
+\end{solution}
+
+\exercise{8.3.S}
+\begin{solution}
+Choose a lift $G\in B[x_1,\dots,x_n]$ of $g$.  Then
+\[
+  A_g\cong
+  B[x_1,\dots,x_n,u]/(f_1,\dots,f_r,uG-1).
+\]
+This is a presentation with finitely many generators and finitely many relations,
+so $A_g$ is a finitely presented $B$-algebra.
+\end{solution}
+
+\exercise{8.3.T}
+\begin{solution}
+For $j=0$, $G_0\in I$, so after inverting $G_0$ the ideal $IG_0$ is the unit ideal,
+hence is generated by $1$.  For $j>0$, the localization $A_{g_j}$ is a finitely
+presented $B$-algebra by hypothesis, and it is also generated by the images of
+$x_1,\dots,x_n$ and $y_j=G_j^{-1}$ over $B$.  Applying Exercise 8.3.R to this
+generating set shows that the kernel of
+\[
+  B[x_1,\dots,x_n,y_j]/(y_jG_j-1)\longrightarrow A_{g_j}
+\]
+is finitely generated.  This kernel is precisely
+$I_{G_j}$ as an ideal, equivalently as a module, over
+$B[x_1,\dots,x_n]_{G_j}=B[x_1,\dots,x_n,y_j]/(y_jG_j-1)$.
+\end{solution}
+
+\exercise{8.3.U}
+\begin{solution}
+We verify the two Affine Communication Lemma conditions for the property of an
+affine open $\Spec B\subset Y$ that $\pi^{-1}(\Spec B)$ be locally finitely presented
+over $B$.
+
+First, if the property holds over $\Spec B$, then it holds over $D(f)=\Spec B_f$:
+intersect an affine cover of $\pi^{-1}(\Spec B)$ by finitely presented $B$-schemes
+with the inverse image of $D(f)$ and refine by distinguished opens.  The coordinate
+rings are localizations of finitely presented $B$-algebras, hence finitely presented
+over $B_f$ by Exercise 8.3.S.
+
+Second, suppose $D(f_1),\dots,D(f_n)$ cover $\Spec B$ and the property holds over
+each $D(f_i)$.  The affine covers over the $D(f_i)$ together cover
+$\pi^{-1}(\Spec B)$.  If one of their coordinate rings is finitely presented over
+$B_{f_i}$, then it is finitely presented over $B$ because
+$B_{f_i}\cong B[u]/(f_i u-1)$ is finitely presented over $B$ and finite presentation
+is transitive.  Hence $\pi^{-1}(\Spec B)$ is locally finitely presented over $B$.
+\end{solution}
+
+\exercise{8.3.V}
+\begin{solution}
+\begin{enumerate}
+\item Restricting a locally finitely presented morphism to an open subscheme of
+the target remains locally finitely presented.  Thus
+$\pi^{-1}(\Spec B)\to\Spec B$ is locally finitely presented.  By Definition 8.3.16
+and Lemma 8.3.15, every affine open $\Spec A$ of $\pi^{-1}(\Spec B)$ has $A$
+finitely presented over $B$.
+
+\item By Exercise 8.3.U it suffices to check locally on the target.  Let
+$V=\Spec B\subset Y$ be affine.  The opens
+$\Spec A_i\cap\pi^{-1}(V\cap\Spec B_i)$ cover $\pi^{-1}(V)$.  Refining by
+distinguished affine opens, each piece has coordinate ring obtained by localizing
+$A_i$ and then regarding it over a localization of $B_i$ and of $B$.  Localizations
+of finitely presented algebras are finitely presented, and finite presentation is
+transitive.  Hence $\pi^{-1}(V)\to V$ is locally finitely presented, so $\pi$ is locally
+finitely presented.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.3.W}
+\begin{solution}
+Let $j\colon U\hookrightarrow Y$ be an open embedding.  For an affine open
+$\Spec B\subset Y$, the open subset $U\cap\Spec B$ is covered by distinguished
+opens $D(f)=\Spec B_f$.  Since
+$B_f\cong B[t]/(ft-1)$ is a finitely presented $B$-algebra, the restricted morphism
+$U\cap\Spec B\to\Spec B$ is locally finitely presented.  Thus $j$ is locally finitely
+presented.
+\end{solution}
+
+\exercise{8.3.X}
+\begin{solution}
+Let $X\to Y\to Z$ be locally finitely presented.  Work locally on $Z$, so take
+$\Spec C\subset Z$ affine.  Cover its inverse image in $Y$ by affine opens
+$\Spec B_i$ with each $B_i$ finitely presented over $C$.  Then cover the inverse
+image of each $\Spec B_i$ in $X$ by affine opens $\Spec A_{ij}$ with each $A_{ij}$
+finitely presented over $B_i$.  A finitely presented algebra over a finitely presented
+algebra is finitely presented over the base, so each $A_{ij}$ is finitely presented
+over $C$.  Therefore the composite is locally finitely presented.
+\end{solution}
+
+\subsection{Images of Morphisms}
+
+\exercise{8.4.A}
+\begin{solution}
+Let $\mathcal C$ be the collection of finite unions of locally closed subsets of a
+Noetherian space $X$.  It contains all open sets, since every open set is locally
+closed in $X$.  It is closed under finite unions by definition.  It is closed under
+complements because the complement of a locally closed set $U\cap F$ is
+$(X\setminus U)\cup (X\setminus F)$, a finite union of closed and open subsets, and
+Noetherian induction refines finite unions to finite unions of locally closed pieces.
+It follows that every constructible set lies in $\mathcal C$.
+
+Conversely, every locally closed subset is constructible: it is the intersection of an
+open set and a closed set, and closed sets are complements of open sets.  Hence
+every finite union of locally closed subsets is constructible.  Finally, any finite
+union can be made disjoint by replacing the $i$th piece by its difference from the
+previous pieces; differences of locally closed subsets are finite unions of locally
+closed subsets in a Noetherian space.
+\end{solution}
+
+\exercise{8.4.B}
+\begin{solution}
+Let $\eta$ be the generic point of $\A^1_k$.  If $\{\eta\}$ were constructible, then by
+Exercise 8.4.A it would be a finite union of locally closed subsets.  One of these
+locally closed subsets would contain $\eta$, say $U\cap F$.  Since $F$ is closed and
+contains the generic point, $F=\A^1_k$.  Hence $U\subset\{\eta\}$.  But every
+nonempty open subset of $\A^1_k$ contains closed points, so no such nonempty
+open $U$ exists.  Thus $\{\eta\}$ is not constructible.
+\end{solution}
+
+\exercise{8.4.C}
+\begin{solution}
+\begin{enumerate}
+\item A closed subset is stable under specialization.  Conversely, let
+$Z\subset X$ be constructible and stable under specialization.  By Exercise 8.4.A,
+write $Z$ as a finite union of locally closed subsets.  Refining, we may write
+\[
+  Z=\bigcup_{i=1}^n (U_i\cap Z_i),
+\]
+where each $Z_i$ is an irreducible closed subset and $U_i$ is open meeting $Z_i$.
+Then the generic point $\eta_i$ of $Z_i$ lies in $U_i\cap Z_i$, hence in $Z$.  Every
+point of $Z_i$ is a specialization of $\eta_i$, so stability under specialization gives
+$Z_i\subset Z$.  Therefore $Z=\bigcup_i Z_i$ is closed.
+
+\item Apply part (a) to the complement.  A subset is stable under generization
+exactly when its complement is stable under specialization.  Thus a constructible
+subset is open exactly when it is stable under generization.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.4.D}
+\begin{solution}
+First suppose $X=\Spec A$, where $A$ is a finitely generated $k$-algebra and
+$\Spec A$ is finite.  If some $x\in A$ were transcendental over $k$, then
+$k[x]\hookrightarrow A$ would give a dominant finite type morphism
+$\Spec A\to\A^1_k$.  Its image is a finite constructible subset containing the
+generic point.  Removing the finitely many closed points in that image would make
+$\{\eta\}$ constructible in $\A^1_k$, contradicting Exercise 8.4.B.  Hence every
+element of $A$ is algebraic over $k$.  Since $A$ is finitely generated over $k$, it is
+finite-dimensional over $k$, so $\Spec A\to\Spec k$ is finite.
+
+For general quasifinite $X\to\Spec k$, the scheme $X$ is quasicompact and has a
+finite affine open cover.  Each affine open is finite over $k$ by the affine case, so
+it has finitely many closed points.  Thus $X$ has finitely many points.  If
+$y\in\overline{\{x\}}$ and $U$ is an affine open containing $y$, then $x\in U$; in
+the affine open all points are closed by the affine case, so $x=y$.  Hence $X$ is a
+finite discrete union of affine one-point open subschemes, each finite over $k$.
+Therefore $X$ is affine, with coordinate ring a finite product of finite
+$k$-algebras, and $X\to\Spec k$ is finite.
+\end{solution}
+
+\exercise{8.4.E}
+\begin{solution}
+Choose an affine open neighborhood $\Spec A\subset X$ of $p$.  Since $X$ is of
+finite type over $\Spec\Z$, the ring $A$ is a finitely generated $\Z$-algebra, and
+$\kappa(p)$ is a field finitely generated as a $\Z$-algebra.  Its characteristic cannot
+be $0$: otherwise the image of $\Z$ gives a finitely generated $\Q$-algebra
+$\kappa(p)$ that is a field, so by the Nullstellensatz/Zariski lemma just proved it
+is finite algebraic over $\Q$.  Hence the finitely generated $\Z$-subalgebra
+$\kappa(p)$ would be generated by algebraic elements over $\Z$ and therefore
+finite over $\Z$, but it contains the inverses of all nonzero integers, impossible.
+Thus $\kappa(p)$ has characteristic $\ell$ for some prime
+$\ell$, and is a finitely generated algebra over the finite field $\mathbb F_\ell$.
+By the Nullstellensatz, $\kappa(p)$ is a finite extension of $\mathbb F_\ell$, hence a
+finite field.
+\end{solution}
+
+\exercise{8.4.F}
+\begin{solution}
+Only one direction needs proof.  Suppose every closed point of $Y$ is the image of
+a closed point of $X$.  By Chevalley's Theorem, $\pi(X)$ is constructible in the
+Noetherian space $Y$.  If $Y\setminus\pi(X)$ were nonempty, then by Exercise 8.4.A
+it would contain a nonempty locally closed subset.  A nonempty locally closed
+subset of an affine $k$-variety contains a closed point, by the Nullstellensatz
+applied to an affine open inside its closure.  This closed point would not be in the
+image, contradicting the hypothesis.  Hence $Y\setminus\pi(X)=\varnothing$, so
+$\pi$ is surjective.
+\end{solution}
+
+\exercise{8.4.G}
+\begin{solution}
+\begin{enumerate}
+\item Constructibility may be checked on an open cover of the target, and a
+Noetherian scheme has a finite affine open cover.  Moreover
+$\pi(C)\cap U$ is the image of $C\cap\pi^{-1}(U)$ under
+$\pi^{-1}(U)\to U$.  Thus it suffices to prove the theorem with $Y$ affine.
+
+\item If $Y=\Spec B$, then a finite type $X$ is quasicompact over $Y$, so it has a
+finite affine open cover by schemes $\Spec A_i$ with each $A_i$ a finitely generated
+$B$-algebra, say a quotient of some $B[t_1,\dots,t_n]$.  The image of a
+constructible set is the finite union of the images of its intersections with these
+affines, so it suffices to treat affine $X$ of the displayed form.
+
+\item If $X=\Spec B[t_1,\dots,t_n]/I$, then $X$ is a closed subscheme of
+$\A^n_B$.  A constructible subset of $X$ is constructible as a subset of $\A^n_B$,
+and its image in $Y$ is unchanged.  Hence it suffices to treat $X=\A^n_B$.
+
+\item The projection $\A^n_B\to\Spec B$ is a composition of $n$ projections
+$\A^1$ over the preceding affine space.  If the theorem is known for
+$\A^1_T\to T$ for every Noetherian affine $T$, then applying it successively proves
+the result for $\A^n_B\to\Spec B$.
+\end{enumerate}
+\end{solution}
+
+\exercise{8.4.H}
+\begin{solution}
+Let $\eta$ be a generic point of an irreducible component of $Y'$.  Since
+$Y'$ is disjoint from $FL(Z)$ and $FL(\delta Z)$, neither $\overline{Z'}_\eta$ nor
+$(\delta Z')_\eta$ is the whole affine line over $\kappa(\eta)$.  Thus
+$\overline{Z'}_\eta$ is a proper closed subset of $\A^1_{\kappa(\eta)}$, hence a
+finite discrete scheme topologically.  The subset $Z'_\eta$ is open in
+$\overline{Z'}_\eta$, so it is also closed there.  Now
+$\delta Z'=\overline{Z'}\setminus Z'$ is closed in $\overline{Z'}$, and base change
+to the point $\eta$ gives
+\[
+  (\delta Z')_\eta
+  =(\overline{Z'}\setminus Z')\times_{Y'}\Spec\kappa(\eta)
+  =\overline{Z'}_\eta\setminus Z'_\eta,
+\]
+because fiber product commutes with open complements inside a fixed closed
+subscheme.  The right side is empty.  Thus $\delta Z'$ meets no generic fiber of
+$\pi'$.
+
+By the closed-subset special case, $\pi'(\delta Z')$ is constructible in $Y'$.  It
+contains no generic point of $Y'$.  Writing it as a finite union of locally closed
+subsets, the closures of those locally closed pieces are proper closed subsets of
+the irreducible components of $Y'$.  Their union is a proper closed subset, so its
+complement is a dense open subset of $Y'$ disjoint from $\pi'(\delta Z')$.
+\end{solution}
+
+\exercise{8.4.I}
+\begin{solution}
+After the reductions of Exercise 8.4.G, it remains to treat the projection
+$\A^1_Y\to Y$ with $Y$ Noetherian affine and a locally closed subset
+$Z\subset\A^1_Y$.  Sections 8.4.5--8.4.7 and Exercise 8.4.H show that there is a
+dense open subset $U\subset Y$ such that $\pi(Z)\cap U$ is constructible in $U$.
+Let $Y_1=Y\setminus U$, with its reduced closed subscheme structure.  The
+restriction of the same problem to $Y_1$ has strictly smaller closed support unless
+$Y_1=\varnothing$.
+
+Noetherian induction on closed subsets of $Y$ now applies: assume the assertion
+known for every proper closed subset of $Y$.  Then
+$\pi(Z)\cap Y_1$ is constructible in $Y_1$, hence constructible in $Y$, while
+$\pi(Z)\cap U$ is constructible in $U$ and therefore in $Y$.  Their union is
+$\pi(Z)$, so $\pi(Z)$ is constructible.  This completes the proof for locally closed
+$Z$, and finite unions give the result for all constructible subsets.
+\end{solution}
+
+\exercise{8.4.J}
+\begin{solution}
+Let $X\subset \A^{m+n}_k$ be the locally closed subset cut out by the equations
+$f_i=0$ and inequalities $g_j\ne0$, and let
+$\pi\colon X\to\A^m_k$ be projection to the $W$-coordinates.  By Chevalley's
+Theorem, $\pi(X)$ is constructible.  Let
+\[
+  Y=(\pi(X))\cap k^m
+\]
+under the identification of $k^m$ with the closed points of $\A^m_k$.
+
+If $w\in k^m$ admits a solution $x\in k^n$, then $(w,x)$ is a closed point of $X$,
+so $w\in Y$.  Conversely, if $w\in Y$, then the fiber $X_w$ over the corresponding
+closed point of $\A^m_k$ is a nonempty finite type $k$-scheme.  Since $k$ is
+algebraically closed, the Nullstellensatz gives a closed point of $X_w$, i.e. a point
+$x\in k^n$ satisfying the required equations and inequalities.  Thus $Y$ is the
+desired constructible subset of $k^m$.
+\end{solution}
+
+\exercise{8.4.K}
+\begin{solution}
+Let $Z\subset \Pp^n_A=\operatorname{Proj} A[x_0,\dots,x_n]$ be cut out set-theoretically by
+homogeneous elements $f_1,f_2,\dots$.  For a prime $\mathfrak p\subset A$, the
+fiber $Z_{\kappa(\mathfrak p)}$ is nonempty exactly when the images of the $f_i$ in
+$\kappa(\mathfrak p)[x_0,\dots,x_n]$ have a common projective zero.  By the
+linear-algebra criterion discussed in the text, this is equivalent to saying that for
+every $N\ge0$ the $\kappa(\mathfrak p)$-linear map
+\[
+  \bigoplus_i \kappa(\mathfrak p)[x_0,\dots,x_n]_{N-\deg f_i}
+  \longrightarrow
+  \kappa(\mathfrak p)[x_0,\dots,x_n]_N
+\]
+is not surjective, where summands with $N<\deg f_i$ are omitted.
+
+Before tensoring with $\kappa(\mathfrak p)$, this map is represented by a matrix
+over $A$ with finitely many rows, though possibly infinitely many columns.  The
+locus where its specialization is not surjective is the closed subset of $\Spec A$
+defined by the vanishing of all maximal minors of all finite submatrices.  Therefore
+the locus where $Z_{\kappa(\mathfrak p)}$ is nonempty is
+\[
+  \bigcap_{N\ge0} V(\text{maximal minors of the degree }N\text{ map}),
+\]
+an intersection of closed subsets of $\Spec A$, hence closed.  This locus is exactly
+the set-theoretic image of $Z\to\Spec A$.  Thus $\Pp^n_A\to\Spec A$ is a closed
+map.
+\end{solution}

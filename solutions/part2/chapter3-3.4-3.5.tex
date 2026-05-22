@@ -1,0 +1,284 @@
+\subsection{The Underlying Topological Space of an Affine Scheme}
+
+\exercise{3.4.A}
+\begin{solution}
+The $x$-axis is the closed subset $V(y,z)$ of $\Spec \C[x,y,z]$.  If
+$\mathfrak p$ contains $y$ and $z$, then it contains $xy$ and $yz$.  Hence
+\[
+  V(y,z)\subseteq V(xy,yz),
+\]
+as required.
+\end{solution}
+
+\exercise{3.4.B}
+\begin{solution}
+For a prime ideal $\mathfrak p\subset A$, we have $S\subseteq \mathfrak p$ if
+and only if every finite $A$-linear combination of elements of $S$ lies in
+$\mathfrak p$, i.e. if and only if $(S)\subseteq \mathfrak p$.  Thus
+$V(S)=V((S))$.
+\end{solution}
+
+\exercise{3.4.C}
+\begin{solution}
+\begin{enumerate}
+\item Since $V(0)=\Spec A$ and $V(1)=\varnothing$, both $\varnothing$ and
+$\Spec A$ are open.
+
+\item A prime $\mathfrak p$ lies in $\bigcap_i V(I_i)$ if and only if
+$I_i\subseteq \mathfrak p$ for every $i$, and this is equivalent to
+$\sum_i I_i\subseteq \mathfrak p$.  Hence
+\[
+  \bigcap_i V(I_i)=V\Bigl(\sum_i I_i\Bigr).
+\]
+Taking complements gives arbitrary unions of open sets.
+
+\item If $\mathfrak p\in V(I_1)\cup V(I_2)$, then $\mathfrak p$ contains either
+$I_1$ or $I_2$, hence contains $I_1I_2$.
+
+Conversely, suppose $I_1I_2\subseteq \mathfrak p$ and $I_1\nsubseteq\mathfrak p$.
+Choose $a\in I_1\setminus\mathfrak p$.  For every $b\in I_2$, we have
+$ab\in I_1I_2\subseteq\mathfrak p$, so primality gives $b\in\mathfrak p$.
+Thus $I_2\subseteq\mathfrak p$.  Therefore
+\[
+  V(I_1I_2)=V(I_1)\cup V(I_2).
+\]
+Taking complements gives finite intersections of open sets, by induction.
+\end{enumerate}
+\end{solution}
+
+\exercise{3.4.D}
+\begin{solution}
+Let $\sqrt I=\{r\in A:r^n\in I\text{ for some }n>0\}$.
+Clearly $I\subseteq\sqrt I$.  If $a^m,b^n\in I$, then every term of
+$(a+b)^{m+n-1}$ has either an $a$-power at least $m$ or a $b$-power at least
+$n$, so $a+b\in\sqrt I$.  Also $(ca)^m=c^m a^m\in I$ for $c\in A$, and
+$0\in\sqrt I$.  Hence $\sqrt I$ is an ideal.
+
+If $\mathfrak p$ is prime and $I\subseteq\mathfrak p$, then $r^n\in I$ implies
+$r^n\in\mathfrak p$, hence $r\in\mathfrak p$ by repeated use of primality.
+Thus $\sqrt I\subseteq\mathfrak p$, so $V(I)\subseteq V(\sqrt I)$.  The reverse
+inclusion follows from $I\subseteq\sqrt I$, and hence $V(\sqrt I)=V(I)$.
+
+The identity $\sqrt{\sqrt I}=\sqrt I$ follows directly: if $r^n\in\sqrt I$, then
+$(r^n)^m\in I$ for some $m$, so $r\in\sqrt I$.  Finally, if $\mathfrak p$ is
+prime and $r^n\in\mathfrak p$, repeated use of primality gives
+$r\in\mathfrak p$, so every prime ideal is radical.
+\end{solution}
+
+\exercise{3.4.E}
+\begin{solution}
+It is enough to prove
+\[
+  \sqrt{\bigcap_{i=1}^n I_i}=\bigcap_{i=1}^n \sqrt{I_i}.
+\]
+If $x^N\in\bigcap_i I_i$, then $x\in\sqrt{I_i}$ for every $i$.  Conversely, if
+$x\in\sqrt{I_i}$ for every $i$, choose $N_i>0$ with $x^{N_i}\in I_i$.  For
+$N=\max_i N_i$, the element $x^N$ lies in every $I_i$, since ideals absorb
+multiplication by powers of $x$.  Hence $x\in\sqrt{\bigcap_i I_i}$.
+\end{solution}
+
+\exercise{3.4.F}
+\begin{solution}
+Apply the nilradical theorem to $A/I$.  The nilradical of $A/I$ is the
+intersection of all prime ideals of $A/I$.  Under the bijection between prime
+ideals of $A/I$ and prime ideals of $A$ containing $I$, this nilradical has
+preimage $\sqrt I$.  Therefore $\sqrt I$ is the intersection of all prime ideals
+of $A$ containing $I$.
+\end{solution}
+
+\exercise{3.4.G}
+\begin{solution}
+Since $k[x]$ is a principal ideal domain, its prime ideals are $(0)$ and the
+ideals $(f)$ with $f\in k[x]$ irreducible.  The point $(0)$ is the generic point.
+The other points are closed points; if $k$ is algebraically closed, they are
+exactly the points $(x-a)$ with $a\in k$.
+
+The closed subsets are $\Spec k[x]$ itself and the finite sets of closed points.
+Indeed, $V(0)=\Spec k[x]$, while if $g\ne 0$, then $V(g)$ consists of the
+finitely many irreducible factors of $g$.  Thus the open subsets are
+$\varnothing$ and the complements of finite sets of closed points.  In
+particular, every nonempty open set contains the generic point $(0)$.
+\end{solution}
+
+\exercise{3.4.H}
+\begin{solution}
+Let $\varphi\colon B\to A$ be a ring map, and let
+\[
+  \pi\colon \Spec A\to \Spec B,\qquad
+  \mathfrak q\mapsto \varphi^{-1}(\mathfrak q)
+\]
+be the induced map.  For any subset $S\subseteq B$,
+\[
+  \pi^{-1}(V_B(S))
+  =\{\mathfrak q\in\Spec A:\varphi(S)\subseteq \mathfrak q\}
+  =V_A(\varphi(S)).
+\]
+Thus inverse images of closed sets are closed, so $\pi$ is continuous.
+
+The identity ring map induces the identity map on spectra, and for
+$C\to B\to A$, inverse images of prime ideals compose in the evident way.
+Therefore $\Spec$ is a contravariant functor from rings to topological spaces.
+\end{solution}
+
+\exercise{3.4.I}
+\begin{solution}
+\begin{enumerate}
+\item The primes of $B/I$ correspond to the primes of $B$ containing $I$, so
+$\Spec B/I$ identifies with $V(I)$, a closed subset of $\Spec B$.
+
+If $S=\{1,f,f^2,\dots\}$, then the primes of $S^{-1}B=B_f$ correspond to the
+primes $\mathfrak p\subset B$ with $f\notin\mathfrak p$, i.e. to $D(f)$, which
+is open.  For arbitrary $S$, the image need not be open or closed: for example
+$\Spec \Q\to\Spec \Z$ has image $\{(0)\}$, which is neither open nor closed in
+$\Spec \Z$.
+
+\item For the quotient, a closed subset of $\Spec B/I$ has the form
+$V_{B/I}(J/I)$ for some ideal $J\supseteq I$ of $B$, and under the above
+identification it is $V_B(J)\subseteq V_B(I)$.  Conversely, any intersection
+$V_B(K)\cap V_B(I)$ is $V_B(K+I)$, hence comes from
+$V_{B/I}((K+I)/I)$.  This is exactly the subspace topology.
+
+For the localization, let $U$ be the image of $\Spec S^{-1}B$ in $\Spec B$, the
+set of primes disjoint from $S$.  If $J\subseteq S^{-1}B$ is an ideal and
+$K$ is its contraction to $B$, then
+\[
+  V_{S^{-1}B}(J)
+\]
+corresponds to $U\cap V_B(K)$.  Conversely, for any ideal $K\subseteq B$, the
+intersection $U\cap V_B(K)$ corresponds to
+$V_{S^{-1}B}(S^{-1}K)$.  Thus the Zariski topology on $\Spec S^{-1}B$ is the
+subspace topology.
+\end{enumerate}
+\end{solution}
+
+\exercise{3.4.J}
+\begin{solution}
+Saying that $f$ vanishes on $V(I)$ means precisely that
+$f\in\mathfrak p$ for every prime ideal $\mathfrak p$ containing $I$.  By
+Exercise 3.4.F, the intersection of all such primes is $\sqrt I$.  Hence $f$
+vanishes on $V(I)$ if and only if $f\in\sqrt I$, equivalently if and only if
+$f^n\in I$ for some $n\ge 1$.
+\end{solution}
+
+\exercise{3.4.K}
+\begin{solution}
+The primes of $k[x]_{(x)}$ correspond to the primes of $k[x]$ contained in
+$(x)$.  These are only $(0)$ and $(x)$.  Thus $\Spec k[x]_{(x)}$ has two
+points: the generic point $(0)$ and the closed point $(x)$.
+
+Its closed subsets are $\varnothing$, $\{(x)\}$, and the whole space.  Equivalently,
+its open subsets are $\varnothing$, $\{(0)\}$, and the whole space.
+\end{solution}
+
+\subsection{Distinguished Open Sets}
+
+\exercise{3.5.A}
+\begin{solution}
+Each $D(f)$ is open because $D(f)=\Spec A\setminus V(f)$.  If $U$ is any open
+set, then $U=\Spec A\setminus V(S)$ for some subset $S\subseteq A$, and
+\[
+  \Spec A\setminus V(S)
+  =\{\mathfrak p:\text{some }f\in S\text{ satisfies }f\notin\mathfrak p\}
+  =\bigcup_{f\in S}D(f).
+\]
+Thus the distinguished open sets form a base for the Zariski topology.
+\end{solution}
+
+\exercise{3.5.B}
+\begin{solution}
+Let $I=(f_i)_{i\in J}$.  If $I=A$, then no prime ideal can contain all the
+$f_i$, so every prime lies in at least one $D(f_i)$.
+
+Conversely, if $I\ne A$, then $I$ is contained in some maximal ideal
+$\mathfrak m$.  This prime ideal contains every $f_i$, so it lies in none of the
+$D(f_i)$.  Therefore the distinguished opens cover $\Spec A$ if and only if
+$(f_i)_{i\in J}=A$.
+
+The final formulation is just the definition of the ideal generated by the
+$f_i$: the equality $(f_i)_{i\in J}=A$ holds if and only if
+\[
+  1=\sum_{i\in J} a_i f_i
+\]
+for some $a_i\in A$, all but finitely many of which are zero.
+\end{solution}
+
+\exercise{3.5.C}
+\begin{solution}
+If $\Spec A=\bigcup_{j\in J}D(f_j)$, then Exercise 3.5.B gives
+$(f_j)_{j\in J}=A$.  Hence
+\[
+  1=\sum_{j\in J} a_j f_j
+\]
+with only finitely many nonzero coefficients.  Let $J'$ be the finite set of
+indices occurring in this expression.  Then $(f_j)_{j\in J'}=A$, so another
+application of Exercise 3.5.B gives
+\[
+  \Spec A=\bigcup_{j\in J'}D(f_j).
+\]
+\end{solution}
+
+\exercise{3.5.D}
+\begin{solution}
+For a prime ideal $\mathfrak p$,
+\[
+  \mathfrak p\in D(f)\cap D(g)
+  \quad\Longleftrightarrow\quad
+  f\notin\mathfrak p\text{ and }g\notin\mathfrak p.
+\]
+Since $\mathfrak p$ is prime, this is equivalent to $fg\notin\mathfrak p$.
+Hence $D(f)\cap D(g)=D(fg)$.
+\end{solution}
+
+\exercise{3.5.E}
+\begin{solution}
+First,
+\[
+  D(f)\subseteq D(g)
+  \quad\Longleftrightarrow\quad
+  V(g)\subseteq V(f).
+\]
+The latter condition says that $f$ lies in every prime ideal containing $(g)$.
+By Exercise 3.4.F, this is equivalent to $f\in\sqrt{(g)}$, i.e. to
+$f^n\in (g)$ for some $n\ge 1$.
+
+It remains to compare this with invertibility in $A_f$.  If $f^n=ag$, then in
+$A_f$ we have
+\[
+  g\cdot \frac{a}{f^n}=1,
+\]
+so $g$ is a unit.  Conversely, if $g$ is a unit in $A_f$, then for some
+$a\in A$ and $m\ge 0$,
+\[
+  \frac{g}{1}\cdot \frac{a}{f^m}=1
+  \quad\text{in }A_f.
+\]
+Thus there is some $r\ge 0$ such that
+$f^r(ga-f^m)=0$ in $A$.  Hence
+$f^{r+m}=f^rga\in(g)$.  This proves all three conditions are equivalent.
+\end{solution}
+
+\exercise{3.5.F}
+\begin{solution}
+The equality $D(f)=\varnothing$ means that every prime ideal contains $f$.
+The intersection of all prime ideals is $\sqrt{(0)}$, the nilradical.  Hence
+$D(f)=\varnothing$ if and only if $f\in\sqrt{(0)}$, i.e. if and only if $f$ is
+nilpotent.
+\end{solution}
+
+\exercise{3.5.G}
+\begin{solution}
+Let $\varphi\colon B\hookrightarrow A$ be injective, and let
+$\pi\colon\Spec A\to\Spec B$ be the induced map.  To show that the image is
+dense, it is enough to show that every nonempty distinguished open subset of
+$\Spec B$ meets the image, since distinguished opens form a base.
+
+Let $D_B(f)$ be nonempty.  By Exercise 3.5.F, $f$ is not nilpotent in $B$.
+Since $\varphi$ is injective, $\varphi(f)$ is not nilpotent in $A$.  Again by
+Exercise 3.5.F, $D_A(\varphi(f))$ is nonempty; choose
+$\mathfrak q\in D_A(\varphi(f))$.  Then
+$f\notin \varphi^{-1}(\mathfrak q)$, so
+\[
+  \pi(\mathfrak q)=\varphi^{-1}(\mathfrak q)\in D_B(f).
+\]
+Thus every nonempty basic open meets $\pi(\Spec A)$, and the image is dense.
+\end{solution}

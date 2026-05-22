@@ -1,0 +1,1167 @@
+\section*{Chapter 15}
+\addcontentsline{toc}{section}{Chapter 15}
+
+\exercise{15.1.A}
+\begin{solution}
+Write \(U_0=\Spec k[t]\), \(U_1=\Spec k[u]\), with \(u=t^{-1}\).  A global
+section of \(\OO(m)\) is a pair \(f(t)\in k[t]\), \(g(u)\in k[u]\) satisfying
+\[
+  g(u)=u^m f(u^{-1}).
+\]
+If \(m\geq 0\), this says \(\deg f\leq m\), giving basis
+\(1,t,\ldots,t^m\).  If \(m<0\), then \(u^m f(u^{-1})\) is a polynomial only
+when \(f=0\).  Hence \(h^0(\Pp^1,\OO(m))=m+1\) for \(m\geq 0\), and \(0\)
+otherwise.
+\end{solution}
+
+\exercise{15.1.B}
+\begin{solution}
+If \(\OO(m)\simeq \OO(m')\), then tensoring by \(\OO(-m')\) gives
+\(\OO(m-m')\simeq\OO\).  By Exercise 15.1.A, \(\OO(d)\not\simeq\OO\) for
+\(d>0\), since \(h^0(\OO(d))=d+1\neq 1\), and for \(d<0\), since
+\(h^0(\OO(d))=0\neq 1\).  Thus \(d=0\), so \(m=m'\).  The rule
+\(m\mapsto \OO(m)\) is compatible with tensor product and is injective.
+\end{solution}
+
+\exercise{15.1.C}
+\begin{solution}
+As written, the displayed formula needs the hypothesis \(m\geq 0\); for
+\(m<0\) the space of global sections is \(0\).  For \(m\geq 0\), a global
+section is determined on \(D_+(x_i)\) by a regular function \(f_i\) such that
+\[
+  f_i=(x_j/x_i)^m f_j
+\]
+on overlaps.  Equivalently, \(x_i^m f_i=x_j^m f_j\) on overlaps, so the data
+glue to a homogeneous degree \(m\) polynomial in \(k[x_0,\ldots,x_n]\).  The
+reverse construction is \(F\mapsto F/x_i^m\) on \(D_+(x_i)\).  Therefore
+\(\Gamma(\Pp^n_k,\OO(m))\simeq k[x_0,\ldots,x_n]_m\), whose dimension is the
+number of monomials of degree \(m\), namely \(\binom{n+m}{n}\).
+\end{solution}
+
+\exercise{15.1.D}
+\begin{solution}
+On \(\pi^{-1}D_+(x_i)=D(x_i)\subset \A^{n+1}_A\setminus V(x_0,\ldots,x_n)\),
+send the standard local generator of \(\pi^*\OO_{\Pp^n_A}(m)\) to \(x_i^m\).
+On \(D(x_i)\cap D(x_j)\), the transition function is
+\((x_i/x_j)^m\), so these local maps agree and give
+\(\pi^*\OO_{\Pp^n_A}(m)\simeq \OO\).
+
+Since \(n>0\), the Cech equalizer for the cover by the \(D(x_i)\)'s gives
+\[
+ \Gamma(\A^{n+1}_A\setminus V(x_0,\ldots,x_n),\OO)
+ =\bigcap_i A[x_0,\ldots,x_n]_{x_i}=A[x_0,\ldots,x_n].
+\]
+Under the trivialization above, a section represented by \(F/x_i^m\) pulls
+back to \(F\).  Thus \(\alpha^{-1}\pi^*\) identifies global sections of
+\(\OO(m)\) with homogeneous degree \(m\) polynomials; for \(m<0\) this module
+is \(0\).
+\end{solution}
+
+\exercise{15.1.E}
+\begin{solution}
+Let \(U_0,U_1\) be the usual affine cover of \(\Pp^1_k\).  Every line bundle
+is trivial on each \(U_i\simeq \A^1_k\), since finitely generated projective
+modules of rank \(1\) over \(k[t]\) are free.  Hence a line bundle is given by
+a transition function in
+\[
+  \Gamma(U_0\cap U_1,\OO^*)=k[t,t^{-1}]^*=k^*t^m.
+\]
+Changing one trivialization absorbs the scalar \(k^*\).  The remaining
+transition function \(t^m\) is exactly one of the \(\OO(r)\), up to the sign
+convention for the chosen direction of transition.  Thus every invertible
+sheaf on \(\Pp^1_k\) is \(\OO(r)\) for some \(r\in\Z\).
+\end{solution}
+
+\exercise{15.1.F}
+\begin{solution}
+On \(D_+(x_i)\), the module \((S(m)_{x_i})_0\) is free of rank \(1\), generated
+by \(x_i^m\) (interpreting this in the localization if \(m<0\)).  On
+\(D_+(x_i)\cap D_+(x_j)\),
+\[
+  x_i^m=(x_i/x_j)^m x_j^m.
+\]
+These are precisely the transition functions defining
+\(\OO_{\Pp^n_A}(m)\).  Hence \(\widetilde{S(m)}\simeq \OO(m)\).
+\end{solution}
+
+\exercise{15.1.G}
+\begin{solution}
+Because \(S_\bullet\) is generated in degree \(1\), the opens \(D_+(f)\) with
+\(f\in S_1\) cover \(\operatorname{Proj}S_\bullet\).  On such an open,
+\[
+  \Gamma(D_+(f),\OO(m))=(S(m)_f)_0
+\]
+is freely generated over \((S_f)_0\) by \(f^m\) if \(m\geq0\), and by
+\((f^{-1})^{-m}\) if \(m<0\).  Thus \(\OO(m)\) is locally free of rank \(1\).
+\end{solution}
+
+\exercise{15.1.H}
+\begin{solution}
+On \(D_+(f)\), with \(f\in S_1\), we have
+\[
+ \Gamma(D_+(f),\widetilde{M_\bullet}(m))
+ = (M_f)_0\otimes_{(S_f)_0}(S(m)_f)_0.
+\]
+Using the local basis \(f^m\) of \((S(m)_f)_0\), this is naturally identified
+with \((M_f)_m=(M(m)_f)_0\).  These identifications are compatible on overlaps,
+so \(\widetilde{M_\bullet}(m)\simeq \widetilde{M(m)_\bullet}\).
+\end{solution}
+
+\exercise{15.1.I}
+\begin{solution}
+It suffices to check locally on \(D_+(f)\), \(f\in S_1\).  There
+\(\OO(m_i)\) has basis \(f^{m_i}\), and tensoring the two bases gives
+\[
+  f^{m_1}\otimes f^{m_2}\longmapsto f^{m_1+m_2},
+\]
+a basis of \(\OO(m_1+m_2)\).  The construction is compatible with restriction,
+hence gives \(\OO(m_1)\otimes\OO(m_2)\simeq \OO(m_1+m_2)\).
+\end{solution}
+
+\exercise{15.2.A}
+\begin{solution}
+Choose an open cover \(U_\alpha\) trivializing \(L\).  On \(U_\alpha\), the
+sections \(s_i\) become functions \(f_{i,\alpha}\) with no common zero, hence
+define a morphism \(U_\alpha\to\Pp^n\).  Replacing the trivialization by
+another multiplies all \(f_{i,\alpha}\) by the same unit, which does not
+change the morphism to projective space.  On overlaps the two constructions
+therefore agree, so the local morphisms glue to a morphism
+\([s_0,\ldots,s_n]\colon X\to\Pp^n\).
+\end{solution}
+
+\exercise{15.2.B}
+\begin{solution}
+For each \(x\in X\), choose \(s\in\Gamma(X,L)\) and \(t\in\Gamma(X,M)\) whose
+images in the one-dimensional fibers \(L_x\) and \(M_x\) are nonzero.  Then
+\(s\otimes t\) is nonzero in \((L\otimes M)_x\).  Thus \(L\otimes M\) has no
+base points.
+\end{solution}
+
+\exercise{15.2.C}
+\begin{solution}
+A hyperplane in the target projective space is the vanishing of a nonzero
+linear functional on \(V\).  The scheme-theoretic image lies in this
+hyperplane exactly when the corresponding linear combination of the sections
+in \(\Gamma(X,L)\) is zero.  Thus degeneracy is equivalent to the existence of
+a nonzero element of \(\ker(V\to\Gamma(X,L))\).  Hence the linear series is
+nondegenerate exactly when \(V\to\Gamma(X,L)\) is injective.  The complete
+linear series is the identity map on \(\Gamma(X,L)\), so it is nondegenerate.
+\end{solution}
+
+\exercise{15.2.D}
+\begin{solution}
+On \(X_{s_i}\), the section \(s_i\) trivializes \(L\); on
+\(\pi^{-1}D_+(x_i)\), the section \(\pi^*x_i\) trivializes \(\pi^*\OO(1)\).
+The construction of \(\pi=[s_0,\ldots,s_n]\) gives
+\[
+  s_j/s_i=\pi^*(x_j/x_i)
+\]
+on \(X_{s_i}\).  Hence the local isomorphism sending the \(s_i\)-trivialization
+to the \(\pi^*x_i\)-trivialization respects all transition functions and
+glues to \(L\simeq\pi^*\OO(1)\).  Under it, each \(s_i\) maps to \(\pi^*x_i\).
+\end{solution}
+
+\exercise{15.2.E}
+\begin{solution}
+If \(\pi\) is a closed embedding, then
+\[
+  X_{s_i}=\pi^{-1}D_+(x_i)
+\]
+is a closed subscheme of the affine \(D_+(x_i)=\Spec A[y_0,\ldots,y_n]\) with
+\(y_j=x_j/x_i\), so it is affine, and the induced coordinate map is
+surjective.
+
+Conversely, the two stated conditions say that for each \(i\), the restricted
+morphism \(X_{s_i}\to D_+(x_i)\) is a closed embedding.  Since the
+\(D_+(x_i)\)'s cover \(\Pp^n_A\), being a closed embedding is local on the
+target for this affine open cover.  Therefore \(\pi\) is a closed embedding.
+\end{solution}
+
+\exercise{15.2.F}
+\begin{solution}
+The morphism is determined by \(n+1\) sections of \(\OO_{\Pp^1}(d)\).  If
+\(d<0\) there are no nonzero sections, and if \(0\leq d<n\), then
+\(\dim H^0(\Pp^1,\OO(d))=d+1<n+1\), so the chosen sections satisfy a nontrivial
+linear relation; the image is degenerate.
+
+If \(d=n\) and the image is nondegenerate, the \(n+1\) sections are linearly
+independent in the \(n+1\)-dimensional space \(H^0(\Pp^1,\OO(n))\), hence form
+a basis.  After a projective change of coordinates, this basis is
+\(x^n,x^{n-1}y,\ldots,y^n\), giving the rational normal curve.
+\end{solution}
+
+\exercise{15.2.G}
+\begin{solution}
+\begin{enumerate}
+\item A base-point-free linear series is a map \(V\to\Gamma(X,L)\) whose image
+generates \(L\) at every point.  Choosing a basis of \(V\) gives finitely many
+generating sections and hence a morphism to projective space; changing the
+basis only changes coordinates.  Intrinsically, this is the morphism
+\(\varphi_V\colon X\to\Pp(V^\vee)\).
+\item With the convention used here, \(\Pp(V^\vee)\) represents the functor of
+line bundles \(L\) equipped with a generating linear map
+\(V\to\Gamma(-,L)\), up to isomorphism of the pair.  For any vector space
+\(W\), \(H^0(\Pp(W),\OO(1))=W^\vee\); applying this to \(W=V\) gives
+\(H^0(\Pp(V),\OO(1))=V^\vee\).  Multiplication of linear forms gives
+\[
+  H^0(\Pp(V),\OO(2))=\operatorname{Sym}^2 V^\vee .
+\]
+\end{enumerate}
+\end{solution}
+
+\exercise{15.2.H}
+\begin{solution}
+Under the Veronese isomorphism, \(\operatorname{Proj}R_\bullet\simeq\Pp^1\)
+and \(\OO_{\operatorname{Proj}R}(1)\) corresponds to \(\OO_{\Pp^1}(2)\).  If
+the isomorphism were induced by a graded map \(S_\bullet\to R_\bullet\), then
+pulling back \(\OO_{\operatorname{Proj}S}(1)\) would give
+\(\OO_{\operatorname{Proj}R}(1)\).  But an isomorphism
+\(\operatorname{Proj}R\simeq\operatorname{Proj}S\simeq\Pp^1\) must pull
+\(\OO_{\Pp^1}(1)\) back to \(\OO_{\Pp^1}(1)\), not \(\OO_{\Pp^1}(2)\).  This
+contradiction proves no such graded map induces the isomorphism.
+\end{solution}
+
+\exercise{15.2.I}
+\begin{solution}
+The hyperplanes containing \(\pi(\Pp^1)\) form a proper linear subspace of the
+dual projective space unless every hyperplane contains the image.  Thus there
+is a hyperplane \(H\) not containing the image, and \(\pi^*H\) is a nonzero
+section of \(\OO_{\Pp^1}(d)\).
+
+Identify \(\pi^*H\) with a nonzero homogeneous form \(F(x,y)\) of degree \(d\).
+The multiplicity of a zero at a closed point \(p\in\Pp^1\) is the valuation of
+\(F\) in the DVR \(\OO_{\Pp^1,p}\).  After base change to an algebraic closure,
+\(F\) factors into \(d\) linear factors counted with multiplicity; equivalently,
+the divisor of zeros of a nonzero section of \(\OO(d)\) has degree \(d\).  If
+\(\pi\) is a closed embedding, a double zero means that the hyperplane has
+contact order at least \(2\) with the curve at that point, i.e. it is tangent
+there.  For a non-embedding, the same statement is read on the normalization
+\(\Pp^1\).
+\end{solution}
+
+\exercise{15.2.J}
+\begin{solution}
+For an open \(U\subset X_1\amalg_\varphi X_2\), set \(U_i=U\cap X_i\).  Define
+\[
+ \OO(U)=\{(f_1,f_2)\in\OO_{X_1}(U_1)\times\OO_{X_2}(U_2):
+          f_1|_{U\cap Z_1}\text{ corresponds to }f_2|_{U\cap Z_2}\}.
+\]
+Restrictions are componentwise.  The stalk away from the glued closed subset
+is the corresponding stalk on \(X_i\).  At \(z\in Z\), the stalk is
+\[
+  \OO_{X_1,z}\times_{\OO_{Z,z}}\OO_{X_2,z}.
+\]
+Because the maps to \(\OO_{Z,z}\) are surjective local homomorphisms, this
+fiber product is local, with maximal ideal the pairs whose two components are
+nonunits.  Hence the ringed space is locally ringed.
+\end{solution}
+
+\exercise{15.2.K}
+\begin{solution}
+In the affine situation, the prescription of Exercise 15.2.J gives global
+sections
+\[
+  A_1\times_{A_1/I_1\simeq A_2/I_2} A_2=R.
+\]
+On principal opens the same construction localizes \(R\).  Thus the locally
+ringed space has the standard affine cover of \(\Spec R\), and the induced
+map to \(\Spec R\) is an isomorphism.
+\end{solution}
+
+\exercise{15.2.L}
+\begin{solution}
+Let \(x\in Z\).  Choose an affine open neighborhood \(V=\Spec B\) of \(x\) in
+the closed subscheme \(Z\).  Since \(Z_i\hookrightarrow X_i\) is a closed
+embedding, after replacing affine neighborhoods of \(x\) in \(X_i\) by
+suitable distinguished opens, we may assume \(Z_i\cap\Spec A_i=V\) for both
+\(i\).  On the glued open \(\Spec A_1\amalg_V\Spec A_2\), Exercise 15.2.K
+identifies the construction with
+\[
+  \Spec(A_1\times_B A_2).
+\]
+Thus every point of \(Z\) has an affine neighborhood in the glued locally
+ringed space; away from \(Z\) it is already a scheme.  Hence the glued space is
+a scheme.
+\end{solution}
+
+\exercise{15.2.M}
+\begin{solution}
+\begin{enumerate}
+\item After any base change, the glued scheme is obtained by the same
+topological quotient of \(X_1\amalg X_2\) along closed subsets.  A closed set in
+the glued space pulls back to closed sets in \(X_1\) and \(X_2\), whose images
+are closed by universal closedness.  Hence the glued scheme is universally
+closed.
+\item The diagonal of the glued scheme is checked on the cover by the images of
+\(X_1\) and \(X_2\).  On \(X_i\times X_i\) it is the closed diagonal of \(X_i\);
+on mixed products \(X_1\times X_2\) and \(X_2\times X_1\) the overlap is the
+closed subscheme \(Z\).  Thus the diagonal is closed.
+\item Finite type is local on the target and source, so reduce to the affine
+case \(R=A_1\times_{A_1/I_1\simeq A_2/I_2}A_2\).  Choose generators
+\((x_i)\) of \(A_1\) and \((y_i)\) of \(A_2\) with matching images modulo the
+ideals, and generators \(g_j\) of \(I_2\).  Then \((x_i,y_i)\) and \((0,g_j)\)
+generate \(R\) as an \(A\)-algebra, by subtracting a common polynomial in the
+\((x_i,y_i)\)'s and then expressing the remaining element of \(I_2\) in the
+\(g_j\)'s.  Thus the glued scheme is finite type over \(A\).
+\end{enumerate}
+The final assertion follows from the three parts.
+\end{solution}
+
+\exercise{15.2.N}
+\begin{solution}
+First suppose \(X=\Spec A\), \(Z=\Spec A/I\), and \(Y=\Spec B\), with
+\(\beta^\#:B\to A/I\).  Set
+\[
+  R=A\times_{A/I}B.
+\]
+Then \(W=\Spec R\) has the required universal property, since a morphism into
+\(\Spec R\) is exactly a pair of morphisms into \(\Spec A\) and \(\Spec B\)
+whose restrictions to \(\Spec A/I\) agree.
+
+For the general case choose an affine open cover \(\{V_i=\Spec B_i\}\) of
+\(Y\).  Since \(\beta\) is affine, \(Z_i=\beta^{-1}V_i\) is affine.  Put
+\[
+  X_i=X\setminus \alpha(Z\setminus Z_i),
+\]
+so \(X_i\cap Z=Z_i\).  Cover each \(X_i\) by affine opens
+\(U_{ij}=\Spec A_{ij}\); then \(Z_i\cap U_{ij}\) is closed in \(U_{ij}\), hence
+affine, say \(\Spec A_{ij}/I_{ij}\).  The affine construction gives
+\[
+  W_{ij}=\Spec(A_{ij}\times_{A_{ij}/I_{ij}}B_i).
+\]
+On \(U_{ij}\cap U_{ij'}\) and on \(V_i\cap V_{i'}\) these rings are obtained
+from the same fiber product construction after restricting to smaller affine
+opens.  Thus the \(W_{ij}\)'s glue to schemes \(W_i\), and the \(W_i\)'s glue on
+overlaps.  The resulting scheme \(W\) contains the images of \(X\) and \(Y\),
+identified along \(Z\).  Because the universal property is affine-local on the
+target and the affine pieces have the universal property above, morphisms
+\(W\to T\) are exactly compatible pairs \(X\to T\), \(Y\to T\).  Hence \(W\) is
+the pushout, and uniqueness up to unique isomorphism follows from this
+universal property.
+\end{solution}
+
+\exercise{15.2.O}
+\begin{solution}
+In the affine notation \(R=A\times_{A/I}B\), the projection \(R\to B\) is
+surjective: lift the image of \(b\in B\) in \(A/I\) to some \(a\in A\).  Hence
+\(\alpha'\) is a closed embedding.  The projection \(R\to A\) makes \(A\) an
+\(R\)-algebra, so \(\beta'\) is affine.  Finally,
+\[
+  A\otimes_R B\simeq A/I,
+\]
+which is checked directly from the defining fiber product.  Therefore the
+scheme square is Cartesian.  The general case follows by the affine cover used
+in Exercise 15.2.N.
+\end{solution}
+
+\exercise{15.2.P}
+\begin{solution}
+Let \(X=\bigcup_{n\geq1}\Spec A_n\), where \(\Spec A_n\) has underlying set
+\(\{p_1,\ldots,p_n\}\) and the transition \(\Spec A_n\hookrightarrow\Spec
+A_{n+1}\) is the open immersion obtained from the displayed affine pushout.
+These affine schemes glue along open subschemes, so \(X\) is a scheme.  Its
+open subsets are exactly the initial finite sets \(\{p_1,\ldots,p_n\}\) and
+\(X\) itself.  Hence no singleton \(\{p_i\}\) is closed: the closure of \(p_i\)
+contains all \(p_j\) with \(j\geq i\).  Thus \(X\) has no closed points.
+\end{solution}
+
+\exercise{15.3.A}
+\begin{solution}
+\begin{enumerate}
+\item An extension would be a regular function on \(\A^1_k\) restricting to
+\(1/t\) on \(D(t)\).  No polynomial has this restriction.
+\item If an extension \(\A^2_k\to\Pp^1_k\) existed, since
+\(\operatorname{Pic}\A^2_k=0\), it would be given by two global functions with
+no common zero.  On \(\A^2\setminus\{0\}\) these functions define the same
+point as \([x,y]\), so by normality/Hartogs they are a common unit multiple of
+\(x,y\).  They therefore vanish simultaneously at the origin, impossible.
+\item Write the cusp normalization as \(x=t^2,\ y=t^3\).  If the map extended,
+the image of the cusp point would lie in either \(D_+(x)\) or \(D_+(y)\).  On
+\(D_+(x)\) the affine coordinate is \(y/x=t\), not an element of the local ring
+\(k[t^2,t^3]_{(t^2,t^3)}\).  On \(D_+(y)\) the coordinate is \(x/y=t^{-1}\),
+also not regular at the cusp.  Hence no extension exists.
+\end{enumerate}
+\end{solution}
+
+\exercise{15.3.B}
+\begin{solution}
+Let \(\eta\) be the generic point of \(Z\).  The local ring
+\(\OO_{X,\eta}\) is a DVR.  Restrict the rational map to
+\(\Spec K(X)\subset\Spec\OO_{X,\eta}\).  By the curve-to-projective extension
+theorem, this map extends to \(\Spec\OO_{X,\eta}\to Y\).  Since \(Y\) is of
+finite type, the morphism is represented on some open neighborhood of
+\(\eta\) in \(X\).  Intersecting this neighborhood with \(Z\) gives a dense
+open subset of \(Z\) contained in the domain of definition.
+\end{solution}
+
+\exercise{15.3.C}
+\begin{solution}
+The polynomial \(F=f(x_1,y_1)-f(x_0,y_0)\) vanishes at
+\((x_1,y_1)=(x_0,y_0)\).  The kernel of the evaluation map
+\[
+  k[x_1,y_1]\to k,\qquad x_1\mapsto x_0,\quad y_1\mapsto y_0
+\]
+is the maximal ideal \((x_1-x_0,y_1-y_0)\).  Hence
+\(F\in(x_1-x_0,y_1-y_0)\).
+\end{solution}
+
+\exercise{15.3.D}
+\begin{solution}
+From
+\[
+ F=g(x_1,y_1)(x_1-x_0)+h(x_1,y_1)(y_1-y_0),
+\]
+evaluating first-order terms at \(p\) gives
+\[
+  g(x_0,y_0)=\frac{\partial f}{\partial x}(p),\qquad
+  h(x_0,y_0)=\frac{\partial f}{\partial y}(p).
+\]
+A smooth point has nonzero gradient.  The tangent is nonvertical precisely
+when the coefficient of \(y-y_0\) in the tangent equation is nonzero, i.e.
+\(h(x_0,y_0)\neq0\).
+\end{solution}
+
+\exercise{15.3.E}
+\begin{solution}
+For \(q=(x_1,y_1)\in C\setminus\{p\}\), the identity \(F(q)=0\) gives
+\[
+  g(q)(x_1-x_0)+h(q)(y_1-y_0)=0.
+\]
+Thus, where \((g(q),h(q))\neq(0,0)\), the secant slope satisfies
+\[
+  [x_1-x_0,y_1-y_0]=[-h(q),g(q)].
+\]
+Passing to the limit at the smooth point \(p\) gives the tangent slope
+\([-h(p),g(p)]\).  The corresponding line is
+\[
+  g(p)(x-x_0)+h(p)(y-y_0)=0.
+\]
+\end{solution}
+
+\exercise{15.4.A}
+\begin{solution}
+Irreducible divisors on \(\Pp^n_k=\operatorname{Proj}k[x_0,\ldots,x_n]\)
+correspond to homogeneous height-one prime ideals.  Since
+\(k[x_0,\ldots,x_n]\) is a UFD, such a prime is generated by one irreducible
+homogeneous polynomial.  Multiplying the polynomial by a nonzero scalar does
+not change the closed subset, and these are the only ambiguities.
+\end{solution}
+
+\exercise{15.4.B}
+\begin{solution}
+\begin{enumerate}
+\item In \(k[x]\), \(x\) has a zero of order \(1\) at \((x)\), and \(x+1\) has
+a zero of order \(1\) at \((x+1)\).  Therefore
+\[
+  \operatorname{div}\left(\frac{x^3}{x+1}\right)=3[(x)]-[(x+1)].
+\]
+\item The expression \(x^2/(x+y)\) is a rational section of \(\OO(1)\): the
+numerator is a section of \(\OO(2)\) and the denominator one of \(\OO(1)\).
+Hence
+\[
+  \operatorname{div}\left(\frac{x^2}{x+y}\right)
+  =2[V(x)]-[V(x+y)].
+\]
+\end{enumerate}
+\end{solution}
+
+\exercise{15.4.C}
+\begin{solution}
+A normal scheme is the disjoint union of its irreducible components.  For a
+reducible normal \(X=\coprod X_\alpha\), define \(K(X)=\prod_\alpha K(X_\alpha)\).
+For an open \(U\), a section of \(\OO_X(D)\) is a tuple
+\((t_\alpha)\in\prod K(X_\alpha)\) such that on each component
+\[
+  \operatorname{div}_{U\cap X_\alpha}(t_\alpha)+D|_{U\cap X_\alpha}\geq0,
+\]
+together with \(0\).  This recovers the irreducible definition componentwise.
+\end{solution}
+
+\exercise{15.4.D}
+\begin{solution}
+It is enough to check the distinguished affine criterion.  On an affine normal
+open \(U=\Spec A\), write \(D|_U=\sum n_i[Y_i]\).  Then
+\[
+  \Gamma(U,\OO(D))=\{t\in K(A): v_{Y_i}(t)+n_i\geq0\text{ for all }i,
+  \text{ and }v_Y(t)\geq0\text{ otherwise}\}.
+\]
+Localizing at \(f\in A\) removes exactly the divisors contained in \(V(f)\),
+so
+\[
+  \Gamma(D(f),\OO(D))=\Gamma(U,\OO(D))_f.
+\]
+Thus \(\OO(D)\) is quasicoherent.
+\end{solution}
+
+\exercise{15.4.E}
+\begin{solution}
+\begin{enumerate}
+\item A rational function \(r\in k(x)\) is a global section exactly when
+\[
+  \operatorname{div}(r)-2[0]+[1]+[2]\geq0.
+\]
+Equivalently,
+\[
+  r\frac{(x-1)(x-2)}{x^2}
+\]
+has no poles on \(\A^1\), hence lies in \(k[x]\).  Thus every section is a
+\(k[x]\)-multiple of \(x^2/((x-1)(x-2))\).
+\item Multiplication by \(x^2/((x-1)(x-2))\) identifies \(\OO_{\A^1}\) with
+\(\OO_{\A^1}(-2[0]+[1]+[2])\).
+\end{enumerate}
+\end{solution}
+
+\exercise{15.4.F}
+\begin{solution}
+Let
+\[
+  e=\frac{x^2}{(x-1)(x-2)}.
+\]
+By Exercise 15.4.E, \(e\) trivializes \(\OO_X(D)\).
+\begin{enumerate}
+\item We have
+\[
+  \frac{x^2(x-3)}{(x-1)(x-2)}=(x-3)e,
+\]
+so the section vanishes only at \(x=3\), to order \(1\).
+\item Since
+\[
+  x^2(x-1)=(x-1)^2(x-2)e,
+\]
+the zeros are \(x=1\) with order \(2\), and \(x=2\) with order \(1\).
+\item The canonical rational section \(1\) is
+\[
+  1=\frac{(x-1)(x-2)}{x^2}e.
+\]
+Thus it has zeros at \(1\) and \(2\), each of order \(1\), and a pole of order
+\(2\) at \(0\).  The common wrong answer is that the section \(1\) has no zeros
+or poles.
+\end{enumerate}
+\end{solution}
+
+\exercise{15.4.G}
+\begin{solution}
+\begin{enumerate}
+\item On an open \(U\) where \(L\) is trivial and \(s\) corresponds to a
+rational function \(f\), the sheaf \(\OO(\operatorname{div}s)|_U\) is generated
+by \(f^{-1}\), so it is free.  Such opens form a basis.  Define
+\[
+  \varphi_U\colon \OO(\operatorname{div}s)(U)\to L(U),\qquad t\mapsto ts.
+\]
+The divisor condition on \(t\) says precisely that \(ts\) is regular; normality
+is used here to test regularity by codimension-one valuations.  The inverse is
+division by \(s\).  These maps agree on overlaps, giving
+\(\OO(\operatorname{div}s)\simeq L\).
+\item Under the isomorphism just defined, the canonical rational section
+\(1\in K(X)\) maps to \(1\cdot s=s\).  Hence \(\sigma(1)=s\).
+\end{enumerate}
+\end{solution}
+
+\exercise{15.4.H}
+\begin{solution}
+Let \(D=\operatorname{div}(s)\).  Exercise 15.4.G gives
+\(\OO(D)\simeq\OO(1)\), carrying the canonical rational section \(1\) to
+\(s\).  Tensor powers give
+\[
+  \OO(mD)\simeq \OO(1)^{\otimes m}=\OO(m)
+\]
+for all \(m\in\Z\), with the dual interpretation for \(m<0\).  Under this
+isomorphism, the canonical rational section of \(\OO(mD)\) maps to \(s^m\).
+\end{solution}
+
+\exercise{15.4.I}
+\begin{solution}
+Let \(H=V(x_0)\).  If \(F\) is an irreducible homogeneous polynomial of degree
+\(d\), then
+\[
+  \operatorname{div}(F/x_0^d)=[V(F)]-dH.
+\]
+Thus every irreducible divisor is linearly equivalent to a multiple of \(H\),
+so \(\operatorname{Cl}\Pp^n_k\) is generated by \([H]\).  The line bundle
+associated to \(mH\) is \(\OO(m)\) by Exercise 15.4.H.  Hence every line
+bundle is some \(\OO(m)\).  Since \(\OO(m)\not\simeq\OO(m')\) for \(m\neq m'\),
+\(\operatorname{Pic}\Pp^n_k\simeq\Z\).
+\end{solution}
+
+\exercise{15.4.J}
+\begin{solution}
+Assume \(\OO_X(D)\) is invertible.  On an open set \(U\) trivializing it, the
+canonical rational section \(1\) corresponds to a rational function \(f\) under
+\(\OO_X(D)|_U\simeq\OO_U\).  By construction, the divisor of this rational
+section is \(D|_U\).  In the chosen trivialization this says
+\[
+  D|_U=\operatorname{div}(f).
+\]
+Thus \(D\) is principal on each member of a trivializing cover, hence locally
+principal.
+\end{solution}
+
+\exercise{15.4.K}
+\begin{solution}
+\begin{enumerate}
+\item Let \(R=k[x,y,z]/(xy-z^2)\), and localize at the origin.  The divisor
+\(D\) corresponds to the height-one prime \((x,z)\).  If it were principal at
+the origin, then its Zariski tangent space would be cut out inside the tangent
+space of \(X\) by one linear equation.  But the tangent space of \(X\) at the
+origin is \(3\)-dimensional, while the tangent space of the line \(D\) is
+\(1\)-dimensional.  One equation cannot lower the dimension from \(3\) to
+\(1\).  Hence \(D\) is not locally principal, and \(\OO_X(D)\) is not invertible.
+\item At the generic point of \(D\), \(y\) is a unit and \(x=z^2/y\).  Thus
+\(z\) is a uniformizer and \(x\) has valuation \(2\).  No other codimension-one
+component occurs in \(V(x)\).  Hence \(\operatorname{div}(x)=2D\).
+\end{enumerate}
+\end{solution}
+
+\exercise{15.4.L}
+\begin{solution}
+It suffices to show that each irreducible divisor is locally principal.  Let
+\(Y\) be an irreducible codimension-one closed subset and \(p\in Y\).  Since
+\(\OO_{X,p}\) is a UFD, the height-one prime corresponding to \(Y\) is
+principal, say generated by \(f\).  Shrinking around \(p\), remove all other
+codimension-one components of the divisor of \(f\).  On the resulting open
+neighborhood \(U\), \(\operatorname{div}(f)=[Y\cap U]\).  Hence \([Y]\) is
+locally principal.  Finite sums of locally principal divisors are locally
+principal, so \(\OO(D)\) is invertible for every Weil divisor \(D\).
+\end{solution}
+
+\exercise{15.4.M}
+\begin{solution}
+\begin{enumerate}
+\item Locally trivialize \(L\).  Then \(L(D)=L\otimes\OO(D)\) identifies with
+\(\OO(D)\), and sections are exactly rational multiples of the chosen
+trivializing rational section whose divisors satisfy
+\[
+  \operatorname{div}(t)|_U+D|_U\geq0.
+\]
+These local descriptions are compatible with changing trivialization by a unit,
+so they glue.
+\item By Exercise 15.1.I in this divisor language,
+\[
+  ( \OO(D_1))(D_2)=\OO(D_1)\otimes\OO(D_2)\simeq\OO(D_1+D_2),
+\]
+locally because if \(D_i=\operatorname{div}(f_i)\), then
+\(D_1+D_2=\operatorname{div}(f_1f_2)\).
+\end{enumerate}
+\end{solution}
+
+\exercise{15.4.N}
+\begin{solution}
+\begin{enumerate}
+\item A homogeneous element of degree \(n\) is a section
+\(a\in\Gamma(X,F\otimes L^{\otimes n})\).  On \(X_s\), the section \(s\)
+trivializes \(L\), so define
+\[
+  \frac{a}{s^n}\in\Gamma(X_s,F).
+\]
+This gives the desired degree-zero localization map.
+\item The assertion is local on an affine cover.  On an affine open on which
+\(L\) is trivial and \(s\) corresponds to \(f\in A\), with \(F\) corresponding
+to an \(A\)-module \(M\), the map becomes the standard isomorphism
+\[
+  (M[t])_f{}_0 \simeq M_f.
+\]
+The usual Qcqs lemma lets these affine identifications glue: sections on
+\(X_s\) extend after multiplication by a power of \(s\), and two extensions
+become equal after multiplying by a further power.  Hence the map is an
+isomorphism.
+\end{enumerate}
+\end{solution}
+
+\exercise{15.5.A}
+\begin{solution}
+Let \(\pi\) be an automorphism of \(\Pp^n_k\).  Since
+\(\operatorname{Pic}\Pp^n_k\simeq\Z\) generated by \(\OO(1)\), write
+\(\pi^*\OO(1)\simeq\OO(d)\).  The line bundle \(\pi^*\OO(1)\) is generated by
+global sections and is nonzero, so \(d\ge0\).  If
+\((\pi^{-1})^*\OO(1)\simeq\OO(e)\), the same argument gives \(e\ge0\), and
+pulling back \(\pi^*\OO(1)\) by \(\pi^{-1}\) gives \(\OO(de)\simeq\OO(1)\).
+Thus \(de=1\), so \(d=e=1\).
+Therefore \(\pi^*\) induces an automorphism of
+\[
+  H^0(\Pp^n,\OO(1))\simeq k^{n+1}.
+\]
+This is an invertible \((n+1)\times(n+1)\) matrix.  Multiplying the matrix by a
+scalar does not change the induced projective transformation.  Conversely, any
+invertible matrix gives a change of homogeneous coordinates and hence an
+automorphism of \(\Pp^n_k\).  Thus \(\Aut(\Pp^n_k)=\operatorname{PGL}_{n+1}(k)\).
+\end{solution}
+
+\exercise{15.5.B}
+\begin{solution}
+After choosing an affine coordinate \(t\), automorphisms of \(\Pp^1\) are
+fractional linear transformations.  For any ordered triple of distinct
+\(k\)-points, there is a unique such transformation sending it to
+\((\infty,0,1)\); explicitly this follows by solving for
+\((at+b)/(ct+d)\), or equivalently by Exercise 15.5.A and linear algebra in
+\(k^2\).  Composing the transformation for \((p_1,p_2,p_3)\) with the inverse
+of the transformation for \((q_1,q_2,q_3)\) gives existence and uniqueness.
+\end{solution}
+
+\exercise{15.5.C}
+\begin{solution}
+\begin{enumerate}
+\item The matrix
+\[
+  A=\begin{pmatrix}0&-1\\ 1&-1\end{pmatrix}
+\]
+satisfies \(A^3=I\), while neither \(A\) nor \(A^2\) is scalar.  Hence its
+class in \(\operatorname{PGL}_2(k)\) has order exactly \(3\).
+\item If \(\operatorname{char}k\neq3\), a representative of an order \(3\)
+element has, after scaling, minimal polynomial \(T^2+T+1\).  The rational
+canonical form is therefore unique, so all such elements are conjugate in
+\(\operatorname{PGL}_2(k)\).  If \(\operatorname{char}k=3\), an order \(3\)
+element is nontrivial unipotent; all nontrivial unipotent elements of
+\(\operatorname{PGL}_2(k)\) are conjugate to \(t\mapsto t+1\).  Hence in every
+characteristic there is one conjugacy class of order \(3\) elements.
+\end{enumerate}
+\end{solution}
+
+\exercise{15.5.D}
+\begin{solution}
+Choose nonzero lifts \(v_i\in k^{n+1}\) of \(p_i\).  Since no \(n+1\) of the
+points lie on a hyperplane, \(v_0,\ldots,v_n\) form a basis, and
+\[
+  v_{n+1}=\sum_{i=0}^n a_i v_i
+\]
+with every \(a_i\neq0\).  There is a unique linear automorphism up to common
+scalar sending \(a_i v_i\) to the \(i\)-th coordinate vector.  It sends
+\(v_{n+1}\) to \((1,\ldots,1)\).  Passing to projective space gives the
+required unique projective transformation.
+\end{solution}
+
+\exercise{15.5.E}
+\begin{solution}
+After base change to an algebraic closure, dimensions and constancy of the
+map are unchanged, so assume \(k\) algebraically closed and infinite.  Embed
+\(X\) in some \(\Pp^N\), and write \(\pi^*\OO_{\Pp^N}(1)\simeq\OO_{\Pp^n}(d)\).
+If the image has dimension \(r<n\), choose \(r+1\leq n\) hyperplanes in
+\(\Pp^N\) whose intersection misses the image.  If \(d>0\), their pullbacks
+are nonempty hypersurfaces in \(\Pp^n\), and any at most \(n\) nonempty
+hypersurfaces in \(\Pp^n\) have nonempty intersection, contradiction.  Hence
+\(d=0\).  Then the coordinate sections of \(\pi^*\OO(1)\simeq\OO\) are
+constant and not all zero, so the map to \(\Pp^N\), and hence to \(X\), is
+constant.  Otherwise the image has dimension \(n\).
+\end{solution}
+
+\exercise{15.5.F}
+\begin{solution}
+For a test scheme \(T\), a \(T\)-point of \(\operatorname{GL}_n\) is an
+automorphism of \(\OO_T^n\).  A \(T\)-point of \(\Pp^{n-1}\) is a line bundle
+\(L\) with \(n\) generating sections, equivalently a surjection
+\(\OO_T^n\to L\).  Given \(g\in\operatorname{GL}_n(T)\), send
+\(\OO_T^n\to L\) to the composite
+\[
+  \OO_T^n \xrightarrow{g^{-1}} \OO_T^n \to L.
+\]
+This is functorial in \(T\), respects multiplication in \(\operatorname{GL}_n\),
+and is nontrivial already on \(T=\Spec k\), where it is ordinary matrix
+multiplication on homogeneous coordinates.
+\end{solution}
+
+\exercise{15.5.G}
+\begin{solution}
+Let \(H\) be the hyperplane class.  Since \(Y\) has degree \(d\), its class in
+\(\operatorname{Cl}\Pp^n_k\simeq\Z H\) is \(dH\).  The excision sequence gives
+\[
+  \Z[Y]\to \operatorname{Cl}\Pp^n_k\to \operatorname{Cl}(\Pp^n_k-Y)\to0,
+\]
+so \(\operatorname{Cl}(\Pp^n_k-Y)\simeq \Z/(d)\).  The open complement is
+regular, hence factorial locally, so \(\operatorname{Pic}\to\operatorname{Cl}\)
+is an isomorphism.  Therefore
+\(\operatorname{Pic}(\Pp^n_k-Y)\simeq\Z/(d)\).
+\end{solution}
+
+\exercise{15.5.H}
+\begin{solution}
+Let \(F\) be the homogeneous equation of \(Y\).  Then
+\(\Pp^n-Y=D_+(F)\), so it is affine.  Moreover
+\[
+  \Pp^n-Y-H_i=D_+(F)\cap D_+(x_i)
+\]
+is a distinguished open subset of \(D_+(F)\), and the \(H_i\)'s have empty
+intersection, so these opens cover \(\Pp^n-Y\).  In the chart \(x_i\neq0\),
+this open is the complement of one hypersurface in \(\A^n\), hence is the
+spectrum of a localization of a polynomial ring; its coordinate ring is a UFD,
+and its Picard group is \(0\).  But by Exercise 15.5.G,
+\(\operatorname{Pic}(\Pp^n-Y)\simeq\Z/(d)\neq0\).  Since the affine scheme
+\(\Pp^n-Y\) is regular, a UFD coordinate ring would have trivial Picard group.
+Thus its coordinate ring is not a UFD, although the distinguished affine cover
+has UFD coordinate rings.
+\end{solution}
+
+\exercise{15.5.I}
+\begin{solution}
+The restriction of \(H_i\) to \(U=\Pp^n-Y\) is locally cut out by the single
+linear equation \(x_i=0\), and \(x_i\) is a nonzerodivisor on the regular
+scheme \(U\); hence it is an effective Cartier divisor.  Its class in
+\(\operatorname{Pic}U\simeq\Z/(d)\) is the image of the hyperplane class, a
+generator.  If it were cut out by one global equation, it would be principal
+and hence trivial in the class group, contradicting \(d>1\).
+\end{solution}
+
+\exercise{15.5.J}
+\begin{solution}
+Let \(C\subset\Pp^2_\R\) be the smooth projective conic
+\(X^2+Y^2=Z^2\).  It has an \(\R\)-point, so \(C\simeq\Pp^1_\R\).  The affine
+scheme \(\Spec A\) is \(C\setminus D\), where \(D\) is the degree \(2\) closed
+point at infinity \(Z=0\).  Excision gives
+\[
+  \operatorname{Pic}(\Spec A)\simeq \Z/(2),
+\]
+so the regular affine ring \(A\) is not a UFD.
+
+After tensoring with \(\C\), set \(u=x+iy\) and \(v=x-iy\).  Then
+\[
+  A\otimes_\R\C\simeq \C[u,v]/(uv-1)\simeq \C[u,u^{-1}],
+\]
+which is a UFD.
+\end{solution}
+
+\exercise{15.5.K}
+\begin{solution}
+The complement of \(L\cup M\) is
+\[
+  (\Pp^1-\{\infty\})\times(\Pp^1-\{\infty\})\simeq\A^2.
+\]
+Since \(\operatorname{Cl}\A^2=0\), excision gives a surjection
+\(\Z[L]\oplus\Z[M]\twoheadrightarrow\operatorname{Cl}X\).  The surface is
+smooth, so \(\operatorname{Pic}X\simeq\operatorname{Cl}X\).
+
+The divisor \(L\) has trivial restriction to \(L\) and degree \(1\) restriction
+to \(M\); similarly \(M\) restricts trivially to \(M\) and as \(\OO(1)\) to
+\(L\).  If \(aL+bM\) is principal, its associated line bundle restricts
+trivially to both \(L\) and \(M\), forcing \(b=0\) and \(a=0\).  Hence the
+surjection is injective, and \(\operatorname{Pic}X\simeq\Z\oplus\Z\).
+\end{solution}
+
+\exercise{15.5.L}
+\begin{solution}
+The surfaces \(\Pp^2_k\) and \(\Pp^1_k\times\Pp^1_k\) are birational because
+both contain a dense open subscheme isomorphic to \(\A^2_k\).  They are not
+isomorphic: by Exercise 15.4.I, \(\operatorname{Pic}\Pp^2_k\simeq\Z\), while
+by Exercise 15.5.K,
+\(\operatorname{Pic}(\Pp^1_k\times\Pp^1_k)\simeq\Z^2\).  Picard groups are
+isomorphism invariants.
+\end{solution}
+
+\exercise{15.5.M}
+\begin{solution}
+Let \(Z=V(x,z)\).  On \(D(x)\), the equation gives \(y=z^2/x\), so
+\[
+  D(x)\simeq \Spec k[x,z]_x,
+\]
+an open subscheme of \(\A^2_k\).  Thus \(\operatorname{Cl}D(x)=0\), and
+excision shows that \([Z]\) generates \(\operatorname{Cl}X\).  By Exercise
+15.4.K, \(\operatorname{div}(x)=2[Z]\), so the class has order dividing \(2\);
+also \(Z\) is not principal, so the order is exactly \(2\).  Hence
+\(\operatorname{Cl}X\simeq\Z/2\).  The only nonzero class is not locally
+principal, again by Exercise 15.4.K, so the subgroup coming from
+\(\operatorname{Pic}X\) is zero.  Therefore \(\operatorname{Pic}X=0\).
+\end{solution}
+
+\exercise{15.5.N}
+\begin{solution}
+Suppose some nonzero \(n[Z]\) were locally principal.  Replacing \(n\) by
+\(-n\) if necessary, we would get an effective Cartier divisor with support
+\(Z\) near the vertex.  The complement of an effective Cartier divisor in an
+affine scheme is affine, since locally it is a distinguished open and these
+glue by Proposition 8.3.4.  Hence \(X-Z\) would be affine near the vertex.
+
+Intersect \(X-Z\) with the closed subscheme \(V(y,z)\).  This gives the
+\(wx\)-plane with the origin removed, which is not affine.  But a closed
+subscheme of an affine scheme is affine, a contradiction.  Thus no nonzero
+multiple of \([Z]\) is locally principal.  If \(Z\) were locally set-theoretically
+cut out by one equation, the divisor of that equation would have support a
+nonzero multiple of \(Z\), again impossible.
+\end{solution}
+
+\exercise{15.5.O}
+\begin{solution}
+For a number ring \(\OO_K\), the codimension-one points of \(\Spec\OO_K\) are
+the nonzero prime ideals.  Thus Weil divisors are finite sums
+\(\sum n_\mathfrak p[\mathfrak p]\), equivalently fractional ideals
+\(\prod\mathfrak p^{\,n_\mathfrak p}\).  For \(\alpha\in K^\times\),
+\[
+  \operatorname{div}(\alpha)=\sum_\mathfrak p v_\mathfrak p(\alpha)[\mathfrak p],
+\]
+which corresponds exactly to the principal fractional ideal \((\alpha)\).
+Quotienting Weil divisors by principal divisors is therefore the usual ideal
+class group of \(\OO_K\).
+\end{solution}
+
+\exercise{15.5.P}
+\begin{solution}
+If \(A\) is a UFD, then it is integrally closed, and every height-one prime is
+principal; hence every Weil divisor is principal and \(\operatorname{Cl}\Spec
+A=0\).
+
+Conversely, assume \(A\) is integrally closed and \(\operatorname{Cl}\Spec A=0\).
+Let \(\mathfrak p\) be a height-one prime.  Since \([\mathfrak p]\) is
+principal, choose \(f\in K(A)^\times\) with
+\(\operatorname{div}(f)=[\mathfrak p]\).  Then \(f\in A\).  If
+\(a\in\mathfrak p\), all height-one valuations of \(a/f\) are nonnegative:
+at \(\mathfrak p\) this uses \(v_\mathfrak p(a)\geq1\), and elsewhere it is
+obvious from the divisor of \(f\).  By normality and algebraic Hartogs,
+\(a/f\in A\).  Hence \(\mathfrak p=(f)\).  All height-one primes are
+principal, so \(A\) is a UFD.
+\end{solution}
+
+\exercise{15.5.Q}
+\begin{solution}
+First prove that \(A\) is normal.  Let \(T\in K(A)\) be integral over \(A\).
+Since \(A_x\) is normal, \(T=r/x^m\) with \(r\in A\), and choose \(m\geq0\)
+minimal.  If \(m>0\), then \(r\notin(x)\).  From an integral equation
+\[
+  T^n+a_{n-1}T^{n-1}+\cdots+a_0=0
+\]
+and multiplication by \(x^{mn}\), we get
+\[
+  r^n\in(x).
+\]
+As \((x)\) is prime, \(r\in(x)\), contradiction.  Thus \(m=0\), so \(T\in A\).
+
+Now the divisor class group is defined for the normal Noetherian domain \(A\).
+Since \(A_x\) is a UFD, \(\operatorname{Cl}\Spec A_x=0\).  The excision
+sequence for the prime divisor \(V(x)\) gives
+\[
+  \Z[V(x)]\to\operatorname{Cl}\Spec A\to0.
+\]
+The class of \(V(x)\) is principal, because \(V(x)=\operatorname{div}(x)\), so
+\(\operatorname{Cl}\Spec A=0\).
+Now Exercise 15.5.P implies that \(A\) is a UFD.
+\end{solution}
+
+\exercise{15.5.R}
+\begin{solution}
+Apply Nagata's lemma with \(x=a\).  The quotient by \((a)\) is
+\[
+  k[b,x_1,\ldots,x_n]/(x_1^2+\cdots+x_\ell^2),
+\]
+which is a domain for \(\ell\geq3\) over an algebraically closed field of
+characteristic not \(2\); hence \((a)\) is prime.  After inverting \(a\),
+\[
+  A_a\simeq k[a,a^{-1},x_1,\ldots,x_n],
+\]
+because \(b=(x_1^2+\cdots+x_\ell^2)/a\).  This is a UFD.  Nagata's lemma
+therefore gives that \(A\) is a UFD.
+\end{solution}
+
+\exercise{15.6.A}
+\begin{solution}
+If the same invertible ideal is generated by \(a\) and by \(b\), then
+\(a=ub\) and \(b=va\) for some local functions \(u,v\).  Hence
+\((1-uv)a=0\).  Since \(a\) is a nonzerodivisor, \(uv=1\), so \(u\) is a unit.
+Thus \(a\) and \(b\) differ by multiplication by an invertible function.
+\end{solution}
+
+\exercise{15.6.B}
+\begin{solution}
+On a normal Noetherian scheme, an effective Cartier divisor locally cut out by
+\(f\) defines the Weil divisor \(\sum_Y v_Y(f)[Y]\); these local definitions
+agree because two local equations differ by a unit.  On such a trivializing
+open, \(I_D=(f)\), so \(I_D^\vee\) is generated by \(f^{-1}\).  The Weil-divisor
+definition of \(\OO(D)\) is also generated by \(f^{-1}\), since its sections
+are rational functions \(t\) with \(\operatorname{div}(t)+\operatorname{div}(f)\geq0\).
+Thus the two definitions agree locally, hence globally.
+\end{solution}
+
+\exercise{15.6.C}
+\begin{solution}
+Work locally with \(I_D=(a)\), where \(a\) is a nonzerodivisor.  Let \(e\) be
+the dual basis of \(I_D^\vee\), so \(e(a)=1\).  The canonical section
+\(\OO\to I_D^\vee\) sends \(1\) to \(ae\).  Under the trivialization
+\(I_D^\vee\simeq\OO\) with basis \(e\), this section is the function \(a\).
+Therefore its zero subscheme is cut out by \((a)=I_D\), namely \(D\).
+\end{solution}
+
+\exercise{15.6.D}
+\begin{solution}
+Trivialize \(L\) on an open affine \(\Spec A\).  The section \(s\) becomes an
+element \(a\in A\), and the hypothesis says \(a\) is a nonzerodivisor.  Thus
+the zero scheme \(V(a)\) is an effective Cartier divisor with ideal \((a)\).
+On this open, \(\OO(D)=(a)^\vee\) is free with dual basis \(e\), and the
+canonical section is \(ae\).  Sending the chosen basis of \(L\) to \(e\)
+identifies \(L\) with \(\OO(D)\) and \(s\) with the canonical section.  These
+local identifications glue.
+\end{solution}
+
+\exercise{15.6.E}
+\begin{solution}
+Localize where \(I=(a)\) and \(J=(b)\) with \(a,b\) nonzerodivisors.  Then
+\(IJ=(ab)\), and \(ab\) is again a nonzerodivisor, so \(IJ\) is an invertible
+ideal sheaf.  Also
+\[
+  \OO(D+D')=(IJ)^\vee\simeq I^\vee\otimes J^\vee
+  =\OO(D)\otimes\OO(D').
+\]
+These local isomorphisms are independent of the chosen generators and hence
+glue.
+\end{solution}
+
+\exercise{15.7.A}
+\begin{solution}
+An element \(m\in M_m\) is homogeneous of degree \(0\) when regarded as an
+element of \(M(m)_0\).  For every \(D_+(f)\), its image \(m/1\in(M(m)_f)_0\)
+defines a section of \(\widetilde{M(m)}\).  These local sections are compatible
+on overlaps, giving an \(S_0\)-linear map
+\[
+  M_m\to\Gamma(\operatorname{Proj}S_\bullet,\widetilde{M(m)}).
+\]
+\end{solution}
+
+\exercise{15.7.B}
+\begin{solution}
+For \(a\in S_r\), view \(a\) as a global section of \(\OO(r)\).  Multiplication
+of sections gives
+\[
+  \OO(r)\otimes F(m)\to F(m+r),
+\]
+and hence maps
+\[
+  S_r\times \Gamma_m(F)\to \Gamma_{m+r}(F).
+\]
+Associativity and the unit follow from multiplication in the graded ring
+\(\bigoplus_r\Gamma(\OO(r))\).  Therefore \(\Gamma_\bullet(F)\) is a graded
+\(S_\bullet\)-module.
+\end{solution}
+
+\exercise{15.7.C}
+\begin{solution}
+The degree \(m\) component of the saturation map is the map of Exercise 15.7.A.
+On \(D_+(f)\), it sends \(u\in M_m\) to \(u/1\in(M_f)_m\).  Multiplication by
+\(a\in S_r\) sends this to \(au/1\in(M_f)_{m+r}\), which is exactly the local
+description of the image of \(au\in M_{m+r}\).  Hence the maps in all degrees
+assemble to a homomorphism of graded \(S_\bullet\)-modules.
+\end{solution}
+
+\exercise{15.7.D}
+\begin{solution}
+Let \(S=k[x]\).  For \(M=k[x]/(x^2)\), localizing at \(x\) gives zero, so
+\(\widetilde M=0\).  The saturation map \(M\to\Gamma_\bullet(\widetilde M)=0\)
+is not injective.
+
+For \(M=xk[x]\), localization at \(x\) identifies \(\widetilde M\) with
+\(\widetilde S\).  Thus its saturation is \(\Gamma_\bullet(\widetilde S)\),
+which contains the degree \(0\) section \(1\), while \(M_0=0\).  The map
+\(xk[x]\to\Gamma_\bullet(\widetilde M)\) is therefore not surjective.
+\end{solution}
+
+\exercise{15.7.E}
+\begin{solution}
+A morphism \(u\colon F\to G\) induces, for each \(m\), a morphism
+\[
+  u(m)\colon F(m)=F\otimes\OO(m)\to G\otimes\OO(m)=G(m).
+\]
+Taking global sections gives
+\[
+  \Gamma_m(F)\to\Gamma_m(G).
+\]
+These maps commute with the \(S_\bullet\)-action because \(u\) is
+\(\OO\)-linear.  They preserve identities and compositions degree by degree, so
+\(\Gamma_\bullet\) is a functor to graded \(S_\bullet\)-modules.
+\end{solution}
+
+\exercise{15.7.F}
+\begin{solution}
+\begin{enumerate}
+\item The saturation map \(S_\bullet\to\Gamma_\bullet(\widetilde S)\) sends a
+homogeneous element to the corresponding global section of \(\OO(m)\).
+Multiplication of homogeneous elements agrees with multiplication of the
+corresponding sections, so it is a ring homomorphism.
+\item Interpreted as a polynomial ring \(k[x_0,\ldots,x_n]\) with \(n\geq1\),
+this is an isomorphism by the computation of global sections of
+\(\OO_{\Pp^n}(m)\): for \(m\geq0\) the sections are \(S_m\), and for \(m<0\)
+they vanish.  If one literally takes \(S=k[x]\), the statement is false:
+\(\operatorname{Proj}S\) is a point and negative twists also have global
+sections.
+\item For \(S=k[x,y]/(xy)\), \(\operatorname{Proj}S\) is the disjoint union of
+the two standard opens \(D_+(x)\) and \(D_+(y)\), each a point.  Hence
+\[
+  \Gamma(\operatorname{Proj}S,\OO)=k\oplus k,
+\]
+whereas \(S_0=k\).  The degree-zero part of the saturation map is the diagonal
+\(k\to k\oplus k\), so it is not an isomorphism.
+\end{enumerate}
+\end{solution}
+
+\exercise{15.7.G}
+\begin{solution}
+On \(D_+(f)\), a section of \(\widetilde{\Gamma_\bullet F}\) is represented by
+\[
+  z/f^n,\qquad z\in\Gamma(\operatorname{Proj}S_\bullet,F(n\deg f)).
+\]
+The section \(f\) trivializes \(\OO(\deg f)\) on \(D_+(f)\), so send this
+fraction to the section of \(F\) on \(D_+(f)\) obtained by restricting \(z\)
+and dividing by \(f^n\).  If two fractions are equivalent, some power of \(f\)
+kills the difference, so their restrictions agree.  On
+\(D_+(f)\cap D_+(g)=D_+(fg)\), this construction is just further localization,
+so the maps are compatible on overlaps.
+\end{solution}
+
+\exercise{15.7.H}
+\begin{solution}
+Fix \(f\).  Surjectivity on \(D_+(f)\) is exactly Exercise 15.4.N applied to
+the invertible sheaf \(\OO(\deg f)\), its section \(f\), and the quasicoherent
+sheaf \(F\): every section of \(F\) on \(D_+(f)\) is \(z/f^n\) for some
+\[
+  z\in \Gamma(\operatorname{Proj}S_\bullet,F(n\deg f)).
+\]
+For injectivity, if \(z/f^n\) maps to zero on \(D_+(f)\), then the same
+exercise says that some power \(f^N z\) is zero globally in the appropriate
+twist.  This is precisely the equivalence relation making \(z/f^n=0\) in
+\(((\Gamma_\bullet F)_f)_0\).  Hence the map is an isomorphism on every
+\(D_+(f)\), and therefore globally.
+\end{solution}
+
+\exercise{15.7.I}
+\begin{solution}
+Let \(Z\hookrightarrow X=\operatorname{Proj}S_\bullet\) have ideal sheaf
+\(I_Z\).  Apply \(\Gamma_\bullet\) to
+\[
+  0\to I_Z\to\OO_X\to\OO_Z.
+\]
+Define the homogeneous ideal
+\[
+  I_\bullet=\ker\bigl(S_\bullet\to
+  \Gamma_\bullet(\OO_X)\to\Gamma_\bullet(\OO_Z)\bigr).
+\]
+Sheafifying and using Exercise 15.7.H gives a morphism
+\(\widetilde{I_\bullet}\to I_Z\).  On each \(D_+(f)\), the kernel of
+\(\OO_X(D_+(f))\to\OO_Z(D_+(f)\cap Z)\) is obtained by degree-zero localization
+of \(I_\bullet\), again by Exercise 15.7.H.  Thus
+\(\widetilde{I_\bullet}=I_Z\), and \(Z\) is the closed subscheme cut out by the
+homogeneous ideal \(I_\bullet\).
+\end{solution}
+
+\exercise{15.7.J}
+\begin{solution}
+\begin{enumerate}
+\item A graded map \(M_\bullet\to\Gamma_\bullet F\) localizes to maps
+\[
+  ((M_\bullet)_f)_0\to ((\Gamma_\bullet F)_f)_0
+\]
+for every \(f\in S_+\), and these commute with further localization.  Conversely,
+compatible maps on all \(D_+(f)\)'s recover the image of each homogeneous
+element \(m\in M_d\) by applying the map after localizing and checking the
+compatible local sections glue.  This gives the claimed bijection.
+\item By Exercise 15.7.H,
+\[
+  ((\Gamma_\bullet F)_f)_0\simeq \Gamma(D_+(f),F),
+\]
+while
+\[
+  ((M_\bullet)_f)_0=\Gamma(D_+(f),\widetilde M).
+\]
+Thus the compatible maps in part (a) are exactly compatible homomorphisms
+\[
+  \Gamma(D_+(f),\widetilde M)\to\Gamma(D_+(f),F).
+\]
+Compatibility on inclusions of distinguished opens is precisely the sheaf
+condition for a morphism \(\widetilde M\to F\).  Therefore
+\[
+  \Hom_{S_\bullet}(M_\bullet,\Gamma_\bullet F)
+  \simeq \Hom_{\OO_{\operatorname{Proj}S}}(\widetilde M,F),
+\]
+naturally in both variables.
+\end{enumerate}
+\end{solution}

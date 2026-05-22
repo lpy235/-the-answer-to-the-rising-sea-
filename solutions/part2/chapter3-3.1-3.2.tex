@@ -1,0 +1,457 @@
+\subsection{Motivation and Manifolds}
+
+\exercise{3.1.A}
+\begin{solution}
+Smoothness is local on both source and target, so work in charts.  Let
+$V\subseteq Y$ be a coordinate patch with coordinates $y_1,\dots,y_n$, and let
+$U\subseteq X$ be a coordinate patch contained in $\pi^{-1}(V)$.  By hypothesis, the
+pullback of every smooth function on $V$ is smooth on $U$.  In particular each
+coordinate function pulls back to a smooth function
+\[
+  y_i\circ \pi|_U \colon U\to \R .
+\]
+In these charts the map $\pi|_U$ is therefore the tuple
+\[
+  (y_1\circ \pi|_U,\dots,y_n\circ \pi|_U),
+\]
+and a map between open subsets of Euclidean spaces is smooth exactly when its
+coordinate functions are smooth.  Hence $\pi$ is smooth on every coordinate patch,
+and so $\pi$ is smooth.
+\end{solution}
+
+\exercise{3.1.B}
+\begin{solution}
+For a smooth function $f$ defined near $q\in Y$, define
+\[
+  \pi^\#_p([f]_q)=[f\circ \pi]_p\in \OO_{X,p}.
+\]
+This is well-defined on germs: if $f$ and $g$ agree on a neighborhood of $q$, then
+$f\circ\pi$ and $g\circ\pi$ agree on the inverse image of that neighborhood, which
+is a neighborhood of $p$.  The construction respects addition and multiplication,
+so it is a ring homomorphism
+\[
+  \pi^\#_p\colon \OO_{Y,q}\to \OO_{X,p}.
+\]
+If $[f]_q\in \mathfrak m_{Y,q}$, then $f(q)=0$.  Since $\pi(p)=q$, we have
+$(f\circ\pi)(p)=f(q)=0$, so $[f\circ\pi]_p\in \mathfrak m_{X,p}$.  Thus
+\[
+  \pi^\#_p(\mathfrak m_{Y,q})\subseteq \mathfrak m_{X,p}.
+\]
+\end{solution}
+
+\subsection{The Underlying Set of an Affine Scheme}
+
+\exercise{3.2.A}
+\begin{solution}
+\begin{enumerate}
+\item In $k[\epsilon]/(\epsilon^2)$ the class of $\epsilon$ is nilpotent, hence it
+lies in every prime ideal.  The ideal $(\epsilon)$ is prime because the quotient is
+$k$.  Therefore it is the only prime ideal, and the spectrum consists of one point.
+The element $\epsilon$ is nonzero, but its value at this unique point is zero.
+
+\item Let $\mathfrak q$ be a prime ideal of $k[x]_{(x)}$ and let
+$\mathfrak p$ be its contraction in $k[x]$.  Since every polynomial not divisible
+by $x$ is inverted in $k[x]_{(x)}$, the prime $\mathfrak p$ is contained in $(x)$.
+The only prime ideals of $k[x]$ contained in $(x)$ are $(0)$ and $(x)$.  Their
+extensions to $k[x]_{(x)}$ are prime, so $\Spec k[x]_{(x)}$ has exactly two
+points.
+\end{enumerate}
+\end{solution}
+
+\exercise{3.2.B}
+\begin{solution}
+Let $q=x^2+ax+b$ be irreducible over $\R$.  Its discriminant is negative, so
+\[
+  q=\left(x+\frac a2\right)^2+c^2
+\]
+for some real $c>0$.  In $\R[x]/(q)$ the element
+\[
+  i=\frac{x+a/2}{c}
+\]
+satisfies $i^2=-1$.  Hence the map
+\[
+  \C=\R[t]/(t^2+1)\longrightarrow \R[x]/(q),\qquad t\longmapsto i
+\]
+is an isomorphism: both sides are two-dimensional real vector spaces and the map
+is a nonzero homomorphism of fields.
+\end{solution}
+
+\exercise{3.2.C}
+\begin{solution}
+Since $\Q[x]$ is a principal ideal domain, its prime ideals are $(0)$ and the ideals
+$(f)$ where $f\in \Q[x]$ is irreducible.  Thus
+\[
+  \A^1_\Q=\{[(0)]\}\cup \{[(f)] : f\in \Q[x]\text{ irreducible}\}.
+\]
+The linear polynomials $x-a$ give the usual rational points $a\in\Q$.  An
+irreducible polynomial of degree $d>1$ gives one point whose residue field is
+\[
+  \Q[x]/(f)\cong \Q(\alpha),
+\]
+where $\alpha$ is a root of $f$; geometrically this point packages the Galois
+conjugates of $\alpha$ together.  The point $[(0)]$ is the generic point.
+\end{solution}
+
+\exercise{3.2.D}
+\begin{solution}
+Suppose there were only finitely many irreducible polynomials in $k[x]$, say
+$f_1,\dots,f_r$, chosen nonconstant.  Consider
+\[
+  g=x f_1\cdots f_r+1.
+\]
+This is a nonconstant polynomial, so it has an irreducible factor.  But no $f_i$
+divides $g$, since $g\equiv 1\pmod{f_i}$ for every $i$.  This contradicts the
+assumption that the $f_i$ were all the irreducibles.  Hence $k[x]$ has infinitely
+many irreducible polynomials, and $\Spec k[x]$ has infinitely many points.
+\end{solution}
+
+\exercise{3.2.E}
+\begin{solution}
+Let $\mathfrak p$ be a prime ideal of $\C[x,y]$.  If $\mathfrak p=(0)$, it is already
+on the list.  If $\mathfrak p$ is a nonzero principal ideal, say $\mathfrak p=(f)$,
+then $f$ is irreducible, since $\C[x,y]$ is a UFD and $(f)$ is prime.
+
+It remains to consider the case where $\mathfrak p$ is not principal.  Choose a
+nonzero element of $\mathfrak p$, and then an irreducible factor $f$ of it.  Since
+$\mathfrak p$ is prime, $f\in\mathfrak p$.  Because $\mathfrak p\ne (f)$, choose
+$g\in\mathfrak p\setminus (f)$.  Since $f$ is irreducible and $g\notin(f)$, the
+polynomials $f$ and $g$ have no common factor in $\C[x,y]$.  By Gauss's lemma
+they remain coprime when viewed as polynomials in $y$ over the fraction field
+$\C(x)$.
+
+View $f$ and $g$ as elements of the Euclidean domain $\C(x)[y]$.  They are
+coprime there, so there are $u,v\in\C(x)[y]$ such that $uf+vg=1$.  Clearing
+denominators gives a nonzero polynomial $h(x)\in \C[x]$ with
+\[
+  h(x)\in (f,g)\subseteq \mathfrak p.
+\]
+Since $\C$ is algebraically closed, $h(x)$ factors into linear factors, and primality
+implies $x-a\in\mathfrak p$ for some $a\in\C$.
+
+Now pass to the quotient by $(x-a)$.  The image of $\mathfrak p$ is a prime ideal of
+\[
+  \C[x,y]/(x-a)\cong \C[y].
+\]
+Since $\mathfrak p$ is not the principal ideal $(x-a)$, this image is nonzero, hence
+is generated by some $y-b$.  Thus $(x-a,y-b)\subseteq\mathfrak p$.  The ideal
+$(x-a,y-b)$ is maximal, so equality holds.  Therefore the prime ideals are exactly
+\[
+  (0),\qquad (f)\text{ for irreducible }f\in\C[x,y],\qquad (x-a,y-b).
+\]
+\end{solution}
+
+\exercise{3.2.F}
+\begin{solution}
+Assume $k$ is algebraically closed, and let $\mathfrak m$ be a maximal ideal of
+$k[x_1,\dots,x_n]$.  By the Nullstellensatz, the residue field
+$K=k[x_1,\dots,x_n]/\mathfrak m$ is a finite extension of $k$.  Since $k$ is
+algebraically closed, $K=k$.  Let $a_i$ be the image of $x_i$ in this copy of $k$.
+Then each $x_i-a_i$ lies in $\mathfrak m$, so
+\[
+  (x_1-a_1,\dots,x_n-a_n)\subseteq \mathfrak m.
+\]
+The ideal on the left is maximal because its quotient is $k$, hence equality holds.
+Conversely, every such ideal has quotient $k$, so it is maximal.
+\end{solution}
+
+\exercise{3.2.G}
+\begin{solution}
+Let $0\ne x\in A$.  Multiplication by $x$,
+\[
+  \mu_x\colon A\to A,\qquad a\mapsto xa,
+\]
+is injective because $A$ is an integral domain.  Since $A$ is finite-dimensional as a
+$k$-vector space, every injective $k$-linear endomorphism of $A$ is surjective.
+Thus $1$ lies in the image of $\mu_x$, so there is some $y\in A$ with $xy=1$.
+Every nonzero element of $A$ is invertible, hence $A$ is a field.
+\end{solution}
+
+\exercise{3.2.H}
+\begin{solution}
+The first pair of conjugate points satisfies $y=x$ and $x^2=2$, so the corresponding
+maximal ideal is
+\[
+  (y-x,\ x^2-2)\subseteq \Q[x,y].
+\]
+The quotient is naturally $\Q[x]/(x^2-2)\cong \Q(\sqrt 2)$.
+
+The second pair satisfies $y=-x$ and $x^2=2$, so the corresponding maximal ideal is
+\[
+  (y+x,\ x^2-2),
+\]
+again with residue field $\Q[x]/(x^2-2)\cong \Q(\sqrt 2)$.
+\end{solution}
+
+\exercise{3.2.I}
+\begin{solution}
+\begin{enumerate}
+\item The image is the kernel of
+\[
+  \Q[x,y]\longrightarrow \C,\qquad x\mapsto \pi,\quad y\mapsto \pi^2.
+\]
+It contains $y-x^2$.  Conversely, if $F(x,y)$ maps to zero, then the image of $F$ in
+\[
+  \Q[x,y]/(y-x^2)\cong \Q[x]
+\]
+is a polynomial in $x$ vanishing at $\pi$.  Since $\pi$ is transcendental over
+$\Q$, this polynomial is zero.  Hence the kernel is
+\[
+  (y-x^2).
+\]
+
+\item Let $\mathfrak p\subseteq \Q[x,y]$ be a prime ideal.  Then
+\[
+  R=\Q[x,y]/\mathfrak p
+\]
+is an integral domain finitely generated over $\Q$.  Its fraction field $K$ is a
+finitely generated field extension of $\Q$, and any such field embeds in $\C$: choose
+a transcendence basis $t_1,\dots,t_r$ of $K/\Q$, send it to algebraically
+independent complex numbers, and then extend the embedding from
+$\Q(t_1,\dots,t_r)$ across the remaining finite algebraic extension using that
+$\C$ is algebraically closed.
+
+Composing $\Q[x,y]\to R\subseteq K$ with such an embedding $K\into\C$ sends
+$x,y$ to some pair $(z_1,z_2)\in\C^2$.  The kernel of the resulting map
+$\Q[x,y]\to\C$ is exactly $\mathfrak p$, because the map $R\to K\to\C$ is
+injective.  Thus every prime ideal occurs in the image.
+\end{enumerate}
+\end{solution}
+
+\exercise{3.2.J}
+\begin{solution}
+Let $\varphi\colon A\to A/I$ be the quotient map.  If $\mathfrak q$ is a prime ideal
+of $A/I$, then $\varphi^{-1}(\mathfrak q)$ is prime in $A$ and contains $I$.
+Conversely, if $\mathfrak p$ is a prime ideal of $A$ containing $I$, then
+$\mathfrak p/I$ is a prime ideal of $A/I$, since
+\[
+  (A/I)/(\mathfrak p/I)\cong A/\mathfrak p
+\]
+is an integral domain.  These two constructions are inverse to each other, and both
+preserve inclusions.
+\end{solution}
+
+\exercise{3.2.K}
+\begin{solution}
+Let $\lambda\colon A\to S^{-1}A$ be the localization map.  If $\mathfrak q$ is a prime
+ideal of $S^{-1}A$, then $\lambda^{-1}(\mathfrak q)$ is a prime ideal of $A$ and it
+does not meet $S$, because every element of $S$ becomes a unit in $S^{-1}A$.
+
+Conversely, if $\mathfrak p\subseteq A$ is prime and $\mathfrak p\cap S=\varnothing$,
+then
+\[
+  S^{-1}\mathfrak p=\{a/s:a\in\mathfrak p,\ s\in S\}
+\]
+is a prime ideal of $S^{-1}A$.  Indeed,
+\[
+  S^{-1}A/S^{-1}\mathfrak p\cong S^{-1}(A/\mathfrak p),
+\]
+and this is a nonzero localization of the domain $A/\mathfrak p$.
+
+Contraction and extension are inverse in this situation:
+\[
+  \lambda^{-1}(S^{-1}\mathfrak p)=\mathfrak p,\qquad
+  S^{-1}(\lambda^{-1}\mathfrak q)=\mathfrak q.
+\]
+For the first equality, if $a/1\in S^{-1}\mathfrak p$, then some $s\in S$ has
+$sa\in\mathfrak p$; since $s\notin\mathfrak p$ and $\mathfrak p$ is prime, we get
+$a\in\mathfrak p$.  For the second, if $a/s\in\mathfrak q$, then
+$a/1=(s/1)(a/s)\in\mathfrak q$ because $s/1$ is a unit, so
+$a\in\lambda^{-1}\mathfrak q$.
+Thus the desired order-preserving bijection is
+\[
+  \Spec S^{-1}A
+  \longleftrightarrow
+  \{\mathfrak p\in\Spec A:\mathfrak p\cap S=\varnothing\}.
+\]
+\end{solution}
+
+\exercise{3.2.L}
+\begin{solution}
+Let $B=\C[x,y]/(xy)$.  The homomorphism
+\[
+  B\longrightarrow \C[x]_x,\qquad x\mapsto x,\quad y\mapsto 0
+\]
+sends the class of $x$ to a unit, hence induces a map
+\[
+  B_x\longrightarrow \C[x]_x.
+\]
+In the other direction, the natural map $\C[x]\to B_x$ sends $x$ to a unit, so it
+induces a map
+\[
+  \C[x]_x\longrightarrow B_x.
+\]
+The composite $\C[x]_x\to B_x\to\C[x]_x$ is the identity.  For the other composite,
+it suffices to check the generators $x$ and $y$ of $B_x$.  The element $x$ is fixed,
+and $y$ maps to $0$; but $xy=0$ in $B$ and $x$ is invertible in $B_x$, so $y=0$ in
+$B_x$.  Hence the two maps are inverse isomorphisms.
+\end{solution}
+
+\exercise{3.2.M}
+\begin{solution}
+Let $\varphi\colon B\to A$ be a ring map and let $\mathfrak p\subseteq A$ be prime.
+The preimage $\varphi^{-1}(\mathfrak p)$ is a proper ideal, since $1$ cannot map
+into $\mathfrak p$.  If $bb'\in \varphi^{-1}(\mathfrak p)$, then
+\[
+  \varphi(b)\varphi(b')=\varphi(bb')\in\mathfrak p.
+\]
+Since $\mathfrak p$ is prime, $\varphi(b)\in\mathfrak p$ or
+$\varphi(b')\in\mathfrak p$, so $b\in\varphi^{-1}(\mathfrak p)$ or
+$b'\in\varphi^{-1}(\mathfrak p)$.  Thus $\varphi^{-1}(\mathfrak p)$ is prime.
+\end{solution}
+
+\exercise{3.2.N}
+\begin{solution}
+\begin{enumerate}
+\item For the quotient map $B\to B/I$, the induced map on spectra sends a prime
+$\mathfrak q\subseteq B/I$ to its inverse image in $B$.  By Exercise 3.2.J, these are
+exactly the prime ideals of $B$ containing $I$.  This is precisely the inclusion
+described for quotients.
+
+\item For the localization map $B\to S^{-1}B$, the induced map sends a prime ideal
+of $S^{-1}B$ to its contraction in $B$.  By Exercise 3.2.K, these are exactly the prime
+ideals of $B$ disjoint from $S$.  This is precisely the inclusion described for
+localizations.
+\end{enumerate}
+\end{solution}
+
+\exercise{3.2.O}
+\begin{solution}
+The map on spectra is induced by
+\[
+  \C[y]\longrightarrow \C[x],\qquad y\longmapsto x^2.
+\]
+The fiber over the point $[(y-a)]$ consists of prime ideals $\mathfrak p\subseteq
+\C[x]$ such that
+\[
+  \{g(y):g(x^2)\in\mathfrak p\}=(y-a).
+\]
+Equivalently, $\mathfrak p$ must contain $x^2-a$: this condition makes the
+contraction contain $(y-a)$, and the contraction is a proper prime ideal of
+$\C[y]$, so it is exactly the maximal ideal $(y-a)$.
+
+If $a\ne 0$ and $b^2=a$, then
+\[
+  x^2-a=(x-b)(x+b),
+\]
+so the primes containing $x^2-a$ are $(x-b)$ and $(x+b)$.  Their contractions are
+both $(y-a)$.  If $a=0$, then $x^2-a=x^2$, and the only prime containing it is
+$(x)$.  Thus the fiber is the expected pair $\pm\sqrt a$, with the two points
+coinciding when $a=0$.
+\end{solution}
+
+\exercise{3.2.P}
+\begin{solution}
+\begin{enumerate}
+\item Since $\varphi(J)\subseteq I$, the homomorphism $\varphi$ descends to
+\[
+  \bar\varphi\colon k[y_1,\dots,y_n]/J\longrightarrow k[x_1,\dots,x_m]/I.
+\]
+Taking inverse images of prime ideals under $\bar\varphi$ gives a map
+\[
+  \Spec k[x_1,\dots,x_m]/I\longrightarrow \Spec k[y_1,\dots,y_n]/J.
+\]
+
+\item Let
+\[
+  \mathfrak p=(x_1-a_1,\dots,x_m-a_m)\subseteq k[x_1,\dots,x_m],
+\]
+and suppose it defines a point of $\Spec k[x_1,\dots,x_m]/I$.  The contraction of
+$\mathfrak p/I$ under $\bar\varphi$ consists of those classes of polynomials
+$G(y_1,\dots,y_n)$ such that
+\[
+  G(f_1,\dots,f_n)(a_1,\dots,a_m)=0.
+\]
+Since the original point lies on $\Spec k[x_1,\dots,x_m]/I$ and
+$\varphi(J)\subset I$, every element of $J$ vanishes at
+$(f_1(a),\dots,f_n(a))$.  Thus
+$J\subset (y_1-f_1(a),\dots,y_n-f_n(a))$, and the contraction in the quotient
+ring is exactly the maximal ideal
+\[
+  ((y_1-f_1(a),\dots,y_n-f_n(a))+J)/J,
+\]
+where $a=(a_1,\dots,a_m)$.  Hence the induced map sends the usual point $a$ to
+\[
+  (f_1(a),\dots,f_n(a)).
+\]
+\end{enumerate}
+\end{solution}
+
+\exercise{3.2.Q}
+\begin{solution}
+The map is induced by $\Z\to \Z[x_1,\dots,x_n]$.  For an ordinary prime integer
+$p$, the fiber over $[(p)]$ consists of the prime ideals of $\Z[x_1,\dots,x_n]$ whose
+contraction to $\Z$ is $(p)$.  These are exactly the prime ideals containing $(p)$:
+if a prime contains $(p)$, its contraction is a prime ideal of $\Z$ containing $(p)$,
+hence equals $(p)$ since $(p)$ is maximal.  Therefore, by the quotient
+correspondence,
+\[
+  \pi^{-1}([(p)])
+  \cong
+  \Spec \Z[x_1,\dots,x_n]/(p)
+  =
+  \Spec \mathbb F_p[x_1,\dots,x_n]
+  =
+  \A^n_{\mathbb F_p}.
+\]
+For the generic point $[(0)]$, the primes in the fiber are those disjoint from
+$\Z\setminus\{0\}$, so by localization they correspond to
+\[
+  \Spec \Q[x_1,\dots,x_n]=\A^n_\Q.
+\]
+\end{solution}
+
+\exercise{3.2.R}
+\begin{solution}
+\begin{enumerate}
+\item By Exercise 3.2.J, $\Spec B/I$ corresponds to the prime ideals of $B$
+containing $I$.  If every element of $I$ is nilpotent and $\mathfrak p$ is prime, then
+for each $a\in I$ some $a^n$ is zero, hence lies in $\mathfrak p$; primality implies
+$a\in\mathfrak p$.  Thus every prime ideal contains $I$, and the inclusion
+$\Spec B/I\to \Spec B$ is a bijection on underlying sets.
+
+\item Let $a,b$ be nilpotent, say $a^m=0$ and $b^n=0$.  In the expansion of
+$(a+b)^{m+n-1}$, every term has either at least $m$ factors of $a$ or at least $n$
+factors of $b$, so $(a+b)^{m+n-1}=0$.  Thus $a+b$ is nilpotent.  If $r\in B$, then
+$(ra)^m=r^m a^m=0$, so $ra$ is nilpotent.  Hence the nilpotents form an ideal.
+\end{enumerate}
+\end{solution}
+
+\exercise{3.2.S}
+\begin{solution}
+Every nilpotent lies in every prime ideal: if $x^n=0\in\mathfrak p$, then repeated
+use of primality gives $x\in\mathfrak p$.  Hence the nilradical is contained in the
+intersection of all prime ideals.
+
+Conversely, suppose $x$ is not nilpotent.  Then the multiplicative set
+\[
+  S=\{1,x,x^2,\dots\}
+\]
+does not contain $0$, so $A_x=S^{-1}A$ is not the zero ring.  Choose a maximal
+ideal $\mathfrak m$ of $A_x$.  Its contraction $\mathfrak p\subseteq A$ is prime and
+is disjoint from $S$.  In particular $x\notin\mathfrak p$.  Thus any element lying in
+all prime ideals must be nilpotent.
+\end{solution}
+
+\exercise{3.2.T}
+\begin{solution}
+In $k[x,\epsilon]/(\epsilon^2)$ one has
+\[
+  (x+\epsilon)^n
+  =
+  x^n+n x^{n-1}\epsilon,
+\]
+because all terms involving $\epsilon^2$ vanish.  Therefore, if
+$f(x)=\sum_n a_nx^n$, then
+\[
+  f(x+\epsilon)
+  =
+  \sum_n a_n(x+\epsilon)^n
+  =
+  \sum_n a_nx^n+\left(\sum_n n a_nx^{n-1}\right)\epsilon.
+\]
+Thus
+\[
+  f(x+\epsilon)=f(x)+f'(x)\epsilon.
+\]
+This identity is valid in every characteristic, with the usual formal derivative.
+\end{solution}

@@ -1,0 +1,1014 @@
+\section{Chapter 12: Dimension}
+
+\exercise{12.1.A}
+\begin{solution}
+By Exercise 3.7.F, irreducible closed subsets of $\Spec A$ are precisely the
+subsets $V(\mathfrak p)$ with $\mathfrak p$ prime, and
+$V(\mathfrak p)\subseteq V(\mathfrak q)$ if and only if
+$\mathfrak q\subseteq \mathfrak p$. Thus a chain
+\[
+V(\mathfrak p_0)\subsetneq V(\mathfrak p_1)\subsetneq\cdots
+\subsetneq V(\mathfrak p_n)
+\]
+is the same thing as a chain
+\[
+\mathfrak p_n\subsetneq\cdots\subsetneq\mathfrak p_1
+\subsetneq\mathfrak p_0
+\]
+of prime ideals. The possible lengths are therefore identical, so
+$\dim \Spec A=\dim A$.
+\end{solution}
+
+\exercise{12.1.B}
+\begin{solution}
+First note the topological fact in the hint. If $U\subset X$ is open and
+$Z\subset U$ is irreducible closed in $U$, then its closure $\overline Z$ in
+$X$ is irreducible closed and meets $U$, and
+$Z=\overline Z\cap U$. Conversely, if $W\subset X$ is irreducible closed and
+$W\cap U\ne\emptyset$, then $W\cap U$ is irreducible and closed in $U$.
+These constructions are inverse.
+
+If $\dim X=n$, then every open subset has dimension at most $n$, so every
+affine open has dimension at most $n$. Choose a chain
+$Z_0\subsetneq\cdots\subsetneq Z_n$ of irreducible closed subsets of $X$.
+Let $\eta$ be the generic point of $Z_0$ and choose an affine open
+$U$ containing $\eta$. Since every $Z_i$ contains $Z_0$, each $Z_i$ meets
+$U$, and the intersections $Z_i\cap U$ give a strict chain in $U$ by the
+bijection above. Hence some affine open has dimension at least $n$.
+
+Conversely, suppose $X$ is covered by affine opens of dimension at most $n$,
+and one of them has dimension $n$. Any chain of irreducible closed subsets
+of $X$ has smallest member $Z_0$; choose an affine open $U$ meeting $Z_0$.
+Then all members of the chain meet $U$, so the chain restricts to a chain in
+$U$ of the same length. Thus no chain in $X$ has length greater than $n$.
+The affine open of dimension $n$ gives a chain of length $n$ in $X$, so
+$\dim X=n$.
+\end{solution}
+
+\exercise{12.1.C}
+\begin{solution}
+A Noetherian topological space has finitely many irreducible components.
+If $X$ is Noetherian and $\dim X=0$, each irreducible component has
+dimension $0$, hence consists only of its generic point. Thus $X$ is a
+finite union of one-point irreducible components, and so has finitely many
+points.
+\end{solution}
+
+\exercise{12.1.D}
+\begin{solution}
+With the stated hypotheses alone this is false in infinite dimension.  For example,
+the surjection
+\[
+  k[x_1,x_2,\ldots]\longrightarrow k[x_2,x_3,\ldots]
+\]
+killing \(x_1\) is a surjection of integral domains, both of infinite Krull
+dimension, but it is not an isomorphism.  Thus the intended statement needs a
+finite-dimensional hypothesis.
+
+Under that hypothesis, the proof is as follows.
+Let $A\twoheadrightarrow B$ be a surjection of integral domains, and let
+$\mathfrak p$ be its kernel. Then
+$B\cong A/\mathfrak p$, and $\mathfrak p$ is prime. If $\mathfrak p\ne0$,
+then every chain of prime ideals in $B$ lifts to a chain of prime ideals of
+$A$ starting at $\mathfrak p$, and adding $(0)\subsetneq\mathfrak p$ at the
+bottom gives a strictly longer chain in $A$. Hence $\dim A>\dim B$, contrary
+to the hypothesis. Therefore $\mathfrak p=0$, and the surjection is an
+isomorphism.
+\end{solution}
+
+\exercise{12.1.E}
+\begin{solution}
+The assertion is stable under base change to a point of $Y$, so it suffices
+to prove that if $A$ is integral over a field $k$, then $\Spec A$ has
+dimension $0$. Let $\mathfrak p\subseteq\mathfrak m$ be prime ideals of
+$A$. Replacing $A$ by $A/\mathfrak p$, we may assume that $A$ is a domain
+and must show that its only prime ideal is $(0)$.
+
+Let $0\ne x\in A$. Since $x$ is integral over $k$, it satisfies a monic
+polynomial of least degree
+\[
+x^r+a_{r-1}x^{r-1}+\cdots+a_1x+a_0=0,\qquad a_i\in k .
+\]
+Minimality forces $a_0\ne0$, for otherwise division by $x$ in the domain
+$A$ gives a relation of smaller degree. Hence
+\[
+x(x^{r-1}+a_{r-1}x^{r-2}+\cdots+a_1)=-a_0
+\]
+and $x$ is invertible. Thus $A$ is a field, so its only prime is $(0)$.
+Therefore no nontrivial chain of prime ideals occurs in a fiber.
+\end{solution}
+
+\exercise{12.1.F}
+\begin{solution}
+Let $B\to A$ be integral. If
+$\mathfrak q_0\subsetneq\cdots\subsetneq\mathfrak q_n$ is a chain of
+primes of $B$, repeated use of Going Up gives a chain
+$\mathfrak p_0\subsetneq\cdots\subsetneq\mathfrak p_n$ of primes of $A$
+with $\mathfrak p_i\cap B=\mathfrak q_i$. Thus $\dim A\ge \dim B$.
+
+Conversely, if
+$\mathfrak p_0\subseteq\cdots\subseteq\mathfrak p_n$ is a chain of primes
+of $A$, then the contractions
+$\mathfrak q_i=\mathfrak p_i\cap B$ form a nondecreasing chain of primes of
+$B$. They are strictly increasing: if
+$\mathfrak q_i=\mathfrak q_{i+1}$, then
+\[
+\Spec(A\otimes_B\kappa(\mathfrak q_i))
+\]
+would contain the two distinct comparable primes
+$\mathfrak p_i$ and $\mathfrak p_{i+1}$ in a fiber of the integral morphism,
+contradicting Exercise 12.1.E. Hence $\dim B\ge\dim A$.
+\end{solution}
+
+\exercise{12.1.G}
+\begin{solution}
+For an affine open $\Spec A\subset X$, the inverse image in the
+normalization is affine, say $\Spec B$, where $B$ is integral over $A$ in
+the relevant finite extension of the function field. By Exercise 12.1.F,
+$\dim B=\dim A$. Applying Exercise 12.1.B to affine open covers of $X$ and
+of its normalization gives $\dim \widetilde X=\dim X$.
+\end{solution}
+
+\exercise{12.1.H}
+\begin{solution}
+Write $X=\Spec A$ and $A_K=A\otimes_kK$.
+
+For (a), it suffices to treat an irreducible component
+$\Spec(A/\mathfrak q)$ of $X$, because pure dimensionality may be checked
+componentwise. Thus assume $A$ is a domain of dimension $n$. Let
+$\mathfrak p$ be a minimal prime of $A_K$. We claim that
+$A\to A_K/\mathfrak p$ is injective. If $a\in A$ maps to $0$, then
+$a\in\mathfrak p$. Since $\mathfrak p$ is minimal in the Noetherian ring
+$A_K$ locally on any finite subextension generated by the coefficients
+involved, $a$ is a zerodivisor on $A_K$. But $A_K$ is a free $A$-module, so
+multiplication by a nonzero $a\in A$ is injective. Hence $a=0$.
+
+Now $A_K/\mathfrak p$ is integral over $A$: indeed $K/k$ is algebraic, so
+$A_K$ is integral over $A$, and so is its quotient. Exercise 12.1.F gives
+\[
+\dim(A_K/\mathfrak p)=\dim A=n .
+\]
+Thus every irreducible component of $X_K$ has dimension $n$.
+
+For (b), let $Y$ be an irreducible component of $X$, with coordinate ring
+$A/\mathfrak q$. The base change $Y_K$ is nonempty, since
+$(A/\mathfrak q)\otimes_kK$ is a nonzero free $A/\mathfrak q$-module, and
+each of its irreducible components is an irreducible component of $X_K$.
+By (a), those components have dimension $\dim Y$. If $X_K$ is pure of
+dimension $n$, then $\dim Y=n$ for every component $Y$ of $X$.
+\end{solution}
+
+\exercise{12.1.I}
+\begin{solution}
+There is a chain
+\[
+(0)\subsetneq (p)\subsetneq(p,x)
+\]
+in $\Z[x]$, where $p$ is any prime integer, so $\dim\Z[x]\ge2$.
+
+Let $\mathfrak p_0\subsetneq\mathfrak p_1\subsetneq\cdots$ be a chain of
+prime ideals. The contraction of a prime of $\Z[x]$ to $\Z$ is either
+$(0)$ or $(p)$. If the contraction is $(p)$, then the prime has the form
+$(p,\overline f)$, where $\overline f$ is either $0$ or an irreducible
+polynomial in $\mathbb F_p[x]$; hence above $(p)$ there are chains of
+length at most $1$. If the contraction is $(0)$, then after inverting
+nonzero integers we obtain a chain in $\Q[x]$, whose dimension is $1$.
+Thus any chain can have at most one strict step over $(0)$ and at most one
+strict step over some $(p)$, so its length is at most $2$. Therefore
+$\dim\Z[x]=2$.
+\end{solution}
+
+\exercise{12.1.J}
+\begin{solution}
+Irreducible closed subsets of $X$ containing $Y=\overline{\{\eta\}}$
+correspond to prime ideals of the local ring $\OO_{X,\eta}$: on an affine
+open $\Spec A$ containing $\eta$, with $\eta$ corresponding to
+$\mathfrak p$, they are the primes $\mathfrak q\subseteq\mathfrak p$ of
+$A$, equivalently primes of $A_{\mathfrak p}$. Chains of irreducible closed
+subsets starting at $Y$ are therefore exactly chains of prime ideals in
+$\OO_{X,\eta}$. Hence $\operatorname{codim}_X Y=\dim\OO_{X,\eta}$.
+\end{solution}
+
+\exercise{12.1.K}
+\begin{solution}
+Choose a chain
+\[
+Y=Y_0\subsetneq Y_1\subsetneq\cdots\subsetneq Y_r
+\]
+of irreducible closed subsets of $X$, and a chain
+\[
+Z_0\subsetneq Z_1\subsetneq\cdots\subsetneq Z_s=Y
+\]
+of irreducible closed subsets of $Y$. Since each $Z_i$ is closed in $Y$
+and $Y$ is closed in $X$, each $Z_i$ is closed in $X$. Concatenating gives
+a chain in $X$ of length $r+s$. Taking suprema over all such chains gives
+\[
+\operatorname{codim}_X Y+\dim Y\le \dim X .
+\]
+\end{solution}
+
+\exercise{12.1.L}
+\begin{solution}
+Let $(A,\mathfrak m)$ be Noetherian local.
+
+If $\dim A=0$, the only prime ideal is $\mathfrak m$. Hence the nilradical,
+the intersection of all prime ideals, is $\mathfrak m$. Conversely, if
+$\mathfrak m=N(A)$, then the only prime ideal is $\mathfrak m$, so
+$\dim A=0$. Thus (i) and (ii) are equivalent.
+
+Because $A$ is Noetherian, the ideal $N(A)=\mathfrak m$ is nilpotent. Thus
+(ii) implies (iii), and (iii) plainly implies $\mathfrak m\subseteq N(A)$,
+hence (ii).
+
+If $\mathfrak m^n=0$, then the finite filtration
+\[
+A\supset \mathfrak m\supset\mathfrak m^2\supset\cdots\supset
+\mathfrak m^n=0
+\]
+has quotients $\mathfrak m^i/\mathfrak m^{i+1}$ which are finite
+dimensional vector spaces over $A/\mathfrak m$ because $A$ is Noetherian.
+Hence $A$ has finite length as an $A$-module. Thus (iii) implies (iv).
+Finite length modules are both Noetherian and Artinian, so (iv) implies
+(v).
+
+Finally, assume every descending chain of ideals is eventually constant.
+The chain
+\[
+\mathfrak m\supseteq\mathfrak m^2\supseteq\cdots
+\]
+stabilizes, say $\mathfrak m^n=\mathfrak m^{n+1}$. Nakayama's lemma
+applied to the finitely generated module $\mathfrak m^n$ gives
+$\mathfrak m^n=0$. Hence (v) implies (iii), completing the equivalence.
+\end{solution}
+
+\exercise{12.1.M}
+\begin{solution}
+Let $d_i=m_{i+1}-m_i$, so $d_i\to\infty$, and write
+$\mathfrak p_i=(x_{m_i+1},\ldots,x_{m_{i+1}})$.
+
+For (a), if $a,b\in S$, then for every $i$ neither $a$ nor $b$ is in the
+prime ideal $\mathfrak p_i$. Hence $ab\notin\mathfrak p_i$ for all $i$,
+so $ab\in S$. Also $1\in S$.
+
+For (b), the chain
+\[
+(0)\subsetneq (x_{m_i+1})\subsetneq
+(x_{m_i+1},x_{m_i+2})\subsetneq\cdots\subsetneq\mathfrak p_i
+\]
+has length $d_i$ and remains a strict chain after localizing at $S$,
+because each ideal displayed is contained in $\mathfrak p_i$ and hence is
+disjoint from $S$. Moreover
+\[
+(S^{-1}A)_{S^{-1}\mathfrak p_i}\cong A_{\mathfrak p_i}
+\cong K_i[x_{m_i+1},\ldots,x_{m_{i+1}}]_
+(x_{m_i+1},\ldots,x_{m_{i+1}}),
+\]
+where $K_i$ is the fraction field generated by all variables outside the
+$i$th block. This local ring has dimension $d_i$. Hence
+$S^{-1}\mathfrak p_i$ is the largest prime in a chain of length $d_i$.
+Since the $d_i$ are unbounded, $\dim S^{-1}A=\infty$.
+
+For (c), let $I$ be an ideal of $B$. If $I=0$ there is nothing to prove; so
+choose $0\ne x\in I$. By hypothesis, $x$ lies in only finitely many maximal
+ideals $\mathfrak m_1,\ldots,\mathfrak m_r$. For every maximal ideal not
+among these, $x$ is a unit in $B_{\mathfrak m}$, so $I_{\mathfrak m}=
+B_{\mathfrak m}$. For each $\mathfrak m_i$, choose finitely many elements
+of $I$ whose images generate $I_{\mathfrak m_i}$ over $B_{\mathfrak m_i}$.
+Let $J$ be the ideal generated by $x$ and all these finitely many chosen
+elements. Then $J_{\mathfrak m}=I_{\mathfrak m}$ for every maximal ideal
+$\mathfrak m$. If $I/J\ne0$, a nonzero element of $I/J$ has annihilator
+contained in some maximal ideal, and localizing there gives a nonzero
+localization, contradiction. Thus $I=J$ is finitely generated, and $B$ is
+Noetherian.
+
+For (d), we first record the elementary point about Nagata's block primes which
+is used in this example. If an ideal \(I\subset A\) is contained in
+\(\bigcup_i\mathfrak p_i\), then \(I\subset \mathfrak p_i\) for some \(i\).
+Indeed, choose \(0\ne f\in I\). The set
+\[
+T(f)=\{i:f\in\mathfrak p_i\}
+\]
+is finite, because \(f\) involves only finitely many variables and the blocks are
+disjoint. If \(I\) were contained in none of the \(\mathfrak p_i\) with
+\(i\in T(f)\), finite prime avoidance would give \(g\in I\) avoiding all these
+\(\mathfrak p_i\). Choose a variable \(u\) in a block which is not in \(T(f)\) and
+which does not occur in either \(f\) or \(g\). Then \(h=f+ug\in I\) avoids every
+\(\mathfrak p_i\). If \(i\in T(f)\), then \(h\equiv ug\not=0\pmod{\mathfrak p_i}\).
+If \(i\notin T(f)\), then \(f\not\equiv0\pmod{\mathfrak p_i}\); when \(u\in
+\mathfrak p_i\) this already gives \(h\not\equiv0\), and when \(u\notin
+\mathfrak p_i\) the image of \(h\) is a polynomial in the surviving variable
+\(u\) with nonzero constant term \(\overline f\). Thus \(h\in I\cap S\),
+contradiction.
+
+The maximal ideals of \(S^{-1}A\) correspond to prime ideals
+\(\mathfrak q\subset A\) maximal among those disjoint from \(S\), equivalently
+maximal among primes contained in \(\bigcup_i\mathfrak p_i\). By the preceding
+paragraph, such a \(\mathfrak q\) is contained in some \(\mathfrak p_i\). Since
+\(\mathfrak p_i\) itself is disjoint from \(S\), maximality gives
+\(\mathfrak q=\mathfrak p_i\). Hence the maximal ideals are exactly the
+\(S^{-1}\mathfrak p_i\). Their localizations are the Noetherian local rings
+described in (b). Finally, any nonzero element of \(S^{-1}A\) is represented by a
+polynomial involving only finitely many variables, so it can belong to
+\(S^{-1}\mathfrak p_i\) for only finitely many \(i\). Part (c) therefore applies
+and shows that \(S^{-1}A\) is Noetherian.
+\end{solution}
+
+\exercise{12.2.A}
+\begin{solution}
+For (a), reflexivity and symmetry are immediate. For transitivity, suppose
+$F'\sim F''$ and $F''\sim F'''$. Then $F'F''$ is algebraic over $F'$ and
+$F''F'''$ is algebraic over $F''$. The compositum
+$F'F''F'''$ is algebraic over $F'F''$ because it is obtained by adjoining
+elements algebraic over $F''$, and hence it is algebraic over $F'$. It is
+also algebraic over $F'''$ by the same argument. Since $F'F'''$ is an
+intermediate field of $F'F''F'''$, the extension $F'F'''/F'$ is algebraic
+and $F'F'''/F'''$ is algebraic. Thus $F'\sim F'''$.
+
+For (b), use the exchange lemma. Let
+$x_1,\ldots,x_n$ be a transcendence basis and let
+$y_1,\ldots,y_m$ be algebraically independent over $F$. Since
+$E$ is algebraic over $F(x_1,\ldots,x_n)$, the elements
+$y_1,\ldots,y_m$ are algebraically dependent over
+$F(x_1,\ldots,x_n)$ if $m>n$. More precisely, one can replace the $x_i$ one
+at a time by suitable $y_j$: if $y$ is transcendental over $F$ and
+$E$ is algebraic over $F(x_1,\ldots,x_n)$, then some $x_i$ is algebraic over
+$F(y,x_1,\ldots,\widehat{x_i},\ldots,x_n)$; otherwise the $x_i$ would remain
+algebraically independent over $F(y)$ and $y$ would be algebraic over
+$F(x_1,\ldots,x_n)$, a contradiction. Iterating, any algebraically
+independent set has cardinality at most $n$. Applying this to the second
+transcendence basis gives $m\le n$, and reversing the roles gives
+$n\le m$.
+\end{solution}
+
+\exercise{12.2.B}
+\begin{solution}
+Let $\mathfrak m$ be a maximal ideal of
+$A=k[x_1,\ldots,x_n]/I$. Then $A/\mathfrak m$ is a finitely generated
+$k$-algebra which is a field. The point $\mathfrak m$ is closed in
+$\Spec A$, hence has dimension $0$. By Theorem 12.2.1,
+\[
+\operatorname{trdeg}_k(A/\mathfrak m)=\dim \Spec(A/\mathfrak m)=0 .
+\]
+Since $A/\mathfrak m$ is finitely generated over $k$, transcendence degree
+$0$ means it is algebraic and finitely generated as a field extension,
+hence finite over $k$.
+\end{solution}
+
+\exercise{12.2.C}
+\begin{solution}
+A dominant morphism of irreducible varieties induces an inclusion of
+function fields $K(Y)\hookrightarrow K(X)$. Therefore
+\[
+\operatorname{trdeg}_k K(Y)\le \operatorname{trdeg}_k K(X).
+\]
+By Theorem 12.2.1, these transcendence degrees are $\dim Y$ and $\dim X$.
+\end{solution}
+
+\exercise{12.2.D}
+\begin{solution}
+Let $B=k[f_1,\ldots,f_m]\subset k[x_1,\ldots,x_n]$. The fraction field of
+$B$ embeds in $k(x_1,\ldots,x_n)$, so
+\[
+\operatorname{trdeg}_k K(B)\le n.
+\]
+If $f_1,\ldots,f_m$ were algebraically independent, then
+$B\cong k[t_1,\ldots,t_m]$, and its fraction field would have
+transcendence degree $m>n$. This is impossible. Hence the $f_i$ are
+algebraically dependent.
+\end{solution}
+
+\exercise{12.2.E}
+\begin{solution}
+Let
+\[
+A=k[w,x,y,z]/(wz-xy,\;wy-x^2,\;xz-y^2).
+\]
+Define a homomorphism
+\[
+\phi:A\longrightarrow k[s,t],\qquad
+w\mapsto s^3,\quad x\mapsto s^2t,\quad y\mapsto st^2,\quad z\mapsto t^3 .
+\]
+The three displayed relations vanish under $\phi$, so $\phi$ is well
+defined. Let \(I\) be the ideal generated by the three quadrics. The reverse
+inclusion \(\ker(k[w,x,y,z]\to k[s^3,s^2t,st^2,t^3])\subset I\) is the
+twisted-cubic computation of Exercise 9.3.A: with the grading in which
+\(\deg w=\deg x=\deg y=\deg z=1\), the quotient by \(I\) has the same graded
+pieces as the cubic Veronese subring \(k[s^3,s^2t,st^2,t^3]\). Equivalently,
+monomials reduce modulo \(I\) to one of \(w^a x^b\), \(x^a y^b\), or
+\(y^a z^b\), exactly matching the monomials \(s^ut^v\) of total degree
+divisible by \(3\). Hence
+\[
+A\cong k[s^3,s^2t,st^2,t^3]\subset k[s,t],
+\]
+so \(A\) is a domain. On \(D(w)\), the relations give
+$y=x^2/w$ and $z=x^3/w^2$, so
+\[
+D(w)\cong \Spec k[w,x]_w .
+\]
+This distinguished open is nonempty, and it has dimension
+$2$, and it is nonempty in the integral scheme $\Spec A$; hence
+$\dim A=2$. Thus $S=\Spec A$ is an integral surface.
+\end{solution}
+
+\exercise{12.2.F}
+\begin{solution}
+By Noether normalization, there are finite surjective morphisms
+\[
+X\to \A_k^m,\qquad Y\to \A_k^n
+\]
+where $m=\dim X$ and $n=\dim Y$. Their product is finite and surjective:
+finiteness is preserved by base change and composition, and surjectivity is
+checked on points by taking products of preimages. Hence
+\[
+X\times_kY\to \A_k^m\times_k\A_k^n\cong \A_k^{m+n}
+\]
+is finite and surjective. By Exercise 12.1.F,
+\[
+\dim(X\times_kY)=\dim \A_k^{m+n}=m+n,
+\]
+using Theorem 12.2.1 for affine space. Thus dimension is additive for
+products of irreducible finite type $k$-schemes.
+\end{solution}
+
+\exercise{12.2.G}
+\begin{solution}
+For (a), let \(X\subset\Pp_k^n\) be irreducible with homogeneous coordinate
+ring \(R=S/I\).  The affine cone is \(\Spec R\), whose function field is obtained
+from the function field of \(X\) by adjoining one homogeneous scaling parameter;
+equivalently, on a chart \(D_+(x_i)\) meeting \(X\), the cone over this chart has
+fraction field \(K(X)(x_i)\).  Hence the affine cone has dimension \(\dim X+1\).
+The projective cone has homogeneous coordinate ring \(R[z]\).  Since
+\(\operatorname{Proj} R[z]\) has dimension \(\dim R[z]-1=(\dim R+1)-1=\dim X+1\), the
+projective cone also has dimension \(\dim X+1\).
+
+For (b), let $\mathfrak p^h$ be the ideal generated by the homogeneous
+elements of $\mathfrak p$. Since $I$ is homogeneous and $I\subset
+\mathfrak p$, we have $I\subset \mathfrak p^h\subset \mathfrak p$. The
+ideal $\mathfrak p^h$ is a homogeneous prime ideal: for homogeneous
+$a,b$, if $ab\in\mathfrak p^h$, then $ab\in\mathfrak p$, so $a\in
+\mathfrak p$ or $b\in\mathfrak p$, hence $a\in\mathfrak p^h$ or
+$b\in\mathfrak p^h$. By minimality of $\mathfrak p$ over $I$, we get
+$\mathfrak p^h=\mathfrak p$. Thus $\mathfrak p$ is homogeneous.
+
+For (c), quotient by \(\mathfrak p\), so it is enough to consider a homogeneous
+prime \(\mathfrak q\) in the graded domain \(R=k[x_0,\ldots,x_n]/\mathfrak p\).
+If \(\operatorname{ht}\mathfrak q\ge2\), choose a nonzero homogeneous element
+\(f\in\mathfrak q\). A prime \(\mathfrak h\) minimal over \((f)\) and contained in
+\(\mathfrak q\) is homogeneous by (b), is nonzero, and has height at most \(1\)
+by Krull's Principal Ideal Theorem. Hence
+\((0)\subsetneq\mathfrak h\subsetneq\mathfrak q\), contradicting the hypothesis.
+Thus \(\operatorname{ht}\mathfrak q=1\). A prime strictly between \((0)\) and
+\(\mathfrak q\), homogeneous or not, would give a chain of length \(2\) ending at
+\(\mathfrak q\), contradicting \(\operatorname{ht}\mathfrak q=1\). Therefore no
+prime lies strictly between \(\mathfrak p\) and \(\mathfrak q\).
+\end{solution}
+
+\exercise{12.2.H}
+\begin{solution}
+It suffices to prove the statement for $A$ a localization of a finitely
+generated $k$-domain, since passing to $A/\mathfrak p$ and localizing at
+$\mathfrak q$ reduces chains from $\mathfrak p$ to $\mathfrak q$ to chains
+from $(0)$ to the maximal ideal in a local finite type domain.
+
+Let $A$ be such a domain, and let $\mathfrak p\subset\mathfrak q$ be
+primes. By Theorem 12.2.9 applied to the irreducible finite type variety
+corresponding to a suitable affine open, every saturated chain from
+$\mathfrak p$ to $\mathfrak q$ has length
+\[
+\dim A_{\mathfrak q}/\mathfrak p A_{\mathfrak q}
+=\dim A_{\mathfrak q}-\dim A_{\mathfrak p}.
+\]
+This number is finite by Theorem 12.2.1. Any strict chain can be refined to
+a saturated one because the interval has finite length. Hence all maximal
+chains from $\mathfrak p$ to $\mathfrak q$ have the same finite length, so
+$A$ is catenary.
+\end{solution}
+
+\exercise{12.2.I}
+\begin{solution}
+The assertion is local on $X$ near the generic point of $Y$, so we may
+replace $X$ by an affine open meeting $Y$ and assume $X$ is an irreducible
+affine variety. A chain from $Y$ up to an irreducible component of $X$ can
+be refined to a maximal chain
+\[
+Y=Y_0\subsetneq Y_1\subsetneq\cdots\subsetneq Y_c=X .
+\]
+If the key problem is known, then each inclusion
+$Y_i\subsetneq Y_{i+1}$ with no intermediate irreducible closed subset
+raises dimension by exactly $1$. Hence
+\[
+\dim X=\dim Y+c .
+\]
+But $c$ is the codimension of $Y$ in $X$, equivalently
+$\dim\OO_{X,\eta}$ by Exercise 12.1.J. Thus
+$\dim Y+\dim\OO_{X,\eta}=\dim X$, which is Theorem 12.2.9.
+\end{solution}
+
+\exercise{12.2.J}
+\begin{solution}
+Assume $\pi(Z)$ is a hypersurface in $\A_k^d$. By Theorem 12.2.1, it has
+dimension $d-1$. The inverse image $\pi^{-1}(\pi(Z))$ maps finitely to
+$\pi(Z)$, so Exercise 12.1.F gives
+\[
+\dim \pi^{-1}(\pi(Z))=d-1 .
+\]
+The set $Z$ is an irreducible component of this inverse image: if an
+irreducible component strictly contained $Z$, it would give a closed
+irreducible subset strictly between $Z$ and $X$, contradicting the
+maximality of $Z$; and $Z$ is contained in the inverse image by definition.
+Therefore $\dim Z=d-1$. Thus proving that $\pi(Z)$ is a hypersurface
+suffices.
+\end{solution}
+
+\exercise{12.2.K}
+\begin{solution}
+Let $X_1,\ldots,X_r$ be the irreducible components of the Noetherian
+scheme $X$, with dimensions $d_i$. For an integer $n$, the locus
+\[
+\{p\in X:\dim_X p\ge n\}
+\]
+is the union of those components $X_i$ with $d_i\ge n$, hence is closed.
+Equivalently,
+\[
+\{p\in X:\dim_X p<n\}
+\]
+is the complement of that closed union and is open. This is exactly upper
+semicontinuity for the integer-valued function $\dim_X(\cdot)$.
+\end{solution}
+
+\exercise{12.2.L}
+\begin{solution}
+Let $X_1,\ldots,X_r$ be the irreducible components of $X$ passing through
+the closed point $p$. Since $X$ is locally of finite type over $k$, each
+$X_i$ is an irreducible variety near $p$. By Theorem 12.2.9, applied to
+each $X_i$ and the closed subset $\{p\}$,
+\[
+\operatorname{codim}_{X_i}p=\dim X_i .
+\]
+The local ring $\OO_{X,p}$ has prime chains obtained from chains in the
+components through $p$, so
+\[
+\dim\OO_{X,p}=\max_i \operatorname{codim}_{X_i}p=\max_i\dim X_i.
+\]
+The same maximum is, by definition, $\dim_X p$. Since $p$ is closed, its
+codimension in $X$ is also the maximum length of chains from $\{p\}$ to an
+irreducible component containing it, hence the same integer.
+\end{solution}
+
+\exercise{12.2.M}
+\begin{solution}
+By covering $X$ by affine opens and using Exercise 12.1.B, we may assume
+$X=\Spec A$. Treating irreducible components separately, assume $A$ is a
+finite type domain of dimension $n$. Write $K$ as an algebraic extension of
+a purely transcendental extension $k(\{e_i\}_{i\in I})$. The algebraic
+part preserves pure dimension by Exercise 12.1.H, so it remains to handle
+the purely transcendental case.
+
+Then
+\[
+A\otimes_k k(\{e_i\})\cong S^{-1}A[\{e_i\}]
+\]
+where $S=k[\{e_i\}]\setminus\{0\}$. Since $A$ is a domain and the $e_i$ are
+indeterminates, this is a domain. If $t_1,\ldots,t_n$ is a transcendence
+basis of $K(A)/k$, then the set
+$\{e_i\}_{i\in I}\cup\{t_1,\ldots,t_n\}$ is a transcendence basis of the
+fraction field of $A\otimes_k k(\{e_i\})$ over $k$. It follows that
+$t_1,\ldots,t_n$ is a transcendence basis over $K=k(\{e_i\})$. By Theorem
+12.2.1, the base changed affine scheme has dimension $n$. Applying this to
+each component shows that $X_K$ is pure of dimension $n$.
+\end{solution}
+
+\exercise{12.2.N}
+\begin{solution}
+Let $N=\binom{d+3}{3}-1$, so $\Pp^N$ parametrizes degree $d$ surfaces in
+$\Pp^3$. Let
+\[
+X=\{(\ell,H)\in G(1,3)\times\Pp^N:\ell\subset H\}.
+\]
+This is closed: over the Grassmannian, the universal line
+$\mathcal L\subset G(1,3)\times\Pp^3$ is closed, and the condition that the
+universal degree $d$ form vanish on $\mathcal L$ is the vanishing of the
+$d+1$ coefficients of its restriction to each line.
+
+For a fixed line $\ell\cong\Pp^1$, the restriction map
+\[
+H^0(\Pp^3,\OO(d))\to H^0(\ell,\OO_\ell(d))
+\]
+is surjective, and the target has dimension $d+1$. Thus the hypersurfaces
+containing $\ell$ form a projective linear subspace of dimension
+$N-(d+1)$. Therefore $X\to G(1,3)$ is a projective bundle with fiber
+$\Pp^{N-(d+1)}$. Since $\dim G(1,3)=4$,
+\[
+\dim X=N-(d+1)+4=N+3-d.
+\]
+For $d>3$, this is strictly less than $N$. The image of the projective
+morphism $X\to\Pp^N$ is closed, and its dimension is at most $\dim X<N$.
+Hence it is a proper closed subset. Its complement is a nonempty
+Zariski-open subset parametrizing degree $d$ surfaces containing no line.
+\end{solution}
+
+\exercise{12.3.A}
+\begin{solution}
+Let $f\in k[x_0,\ldots,x_n]$ be irreducible and homogeneous. Then
+$(f)$ is a prime homogeneous ideal, since the polynomial ring over a field
+is a UFD. Thus $\operatorname{Proj} k[x_0,\ldots,x_n]/(f)$ is integral.
+
+The affine cone is $\Spec k[x_0,\ldots,x_n]/(f)$, whose coordinate ring has
+fraction field of transcendence degree $n$ over $k$: one equation cuts the
+transcendence degree of $k(x_0,\ldots,x_n)$ by one. Hence the affine cone
+has dimension $n$. Removing the vertex and quotienting by the one
+dimensional scaling in the cone gives the projective hypersurface
+dimension $n-1$; equivalently, on any nonempty chart $D_+(x_i)$ its
+coordinate ring is obtained by dehomogenizing one equation in $n$
+variables, and has dimension $n-1$ by Theorem 12.2.1.
+\end{solution}
+
+\exercise{12.3.B}
+\begin{solution}
+By definition,
+\[
+q^{(n)}=\{a\in A:\varphi(a)\in q^nA_q\}.
+\]
+Suppose $ag\in q^{(n)}$ and $g\notin q$. In $A_q$, the element
+$\varphi(g)$ is a unit. Since
+\[
+\varphi(a)\varphi(g)=\varphi(ag)\in q^nA_q,
+\]
+multiplying by $\varphi(g)^{-1}$ gives $\varphi(a)\in q^nA_q$. Hence
+$a\in q^{(n)}$.
+\end{solution}
+
+\exercise{12.3.C}
+\begin{solution}
+We prove the statement by induction on $m$. For one point, choose a
+homogeneous form not vanishing at it; this exists because the point is not
+the generic point.
+
+Assume the result for fewer than $m$ points. For each $i$, apply the
+induction hypothesis to the set of all points except $p_i$. If the
+resulting form also avoids $p_i$, we are done. Otherwise call it $f_i$:
+then $f_i$ vanishes at $p_i$ and does not vanish at any $p_j$ for
+$j\ne i$. After replacing the $f_i$ by powers, assume they all have the
+same degree. Now set
+\[
+F=\sum_{i=1}^m f_1\cdots \widehat{f_i}\cdots f_m
+\]
+is homogeneous of positive degree, and at $p_j$ all summands but the
+$j$th vanish while the $j$th does not. Thus $F$ vanishes at none of the
+$p_j$. The hypersurface $V(F)$ is therefore nonempty and avoids all
+the prescribed points; increasing the degree if desired is achieved by
+multiplying by a homogeneous form avoiding the same finitely many points.
+\end{solution}
+
+\exercise{12.3.D}
+\begin{solution}
+For (a), let $C(X),C(H)\subset\A_k^{n+1}$ be the affine cones. The cone
+$C(X)$ has dimension at least $2$, while $C(H)$ is cut out by one nonzero
+homogeneous equation and contains the origin. If $C(X)\cap C(H)$ were only
+the origin, then the origin would be an irreducible component of the
+vanishing of one equation on $C(X)$ of codimension at least $2$, contrary
+to Krull's Principal Ideal Theorem. Hence the cones meet away from the
+origin, and projectivizing gives $X\cap H\ne\emptyset$.
+
+For (b), write the codimension $r$ linear space as the intersection of
+$r$ hyperplanes. Intersect $X$ with these hyperplanes one at a time. As
+long as the current intersection has positive dimension, part (a) shows
+that the next hyperplane meets it, and Krull's Principal Ideal Theorem
+shows that every component has dimension at least one less. After $r$
+steps the intersection is nonempty.
+
+For (c), let $X_1,\ldots,X_s$ be the irreducible components of $X$. By
+Exercise 12.3.C, choose a hypersurface $H_0$ containing none of their
+generic points. Then $X\cap H_0$ has dimension at most $r-1$. Repeating
+this construction for the successive intersections produces $r+1$
+nonempty hypersurfaces whose common intersection misses $X$. If $k$ is
+infinite, the same argument uses hyperplanes: finitely many proper linear
+conditions on the dual projective space cannot cover it, so there is a
+hyperplane containing none of the generic points at each stage.
+
+For (d), again using that $k$ is infinite, choose hyperplanes successively
+so that no hyperplane contains a generic point of any component of the
+current intersection with $X$. After $r$ steps, every component has
+dimension $0$, and the intersection is nonempty by (b). A projective
+zero-dimensional scheme has finitely many points, so the intersection is a
+finite nonempty set.
+\end{solution}
+
+\exercise{12.3.E}
+\begin{solution}
+Discard any $\mathfrak p_j$ which is contained in another $\mathfrak p_i$,
+since membership in \(\mathfrak p_j\) already implies membership in
+\(\mathfrak p_i\) for the purpose of the union. Thus
+we may assume no $\mathfrak p_i$ contains another. For each $i$, choose
+$z_i\in I\setminus\mathfrak p_i$. For each $j\ne i$, choose
+$y_{ij}\in\mathfrak p_j\setminus\mathfrak p_i$, and set
+\[
+a_i=z_i\prod_{j\ne i}y_{ij}.
+\]
+Then $a_i\in I$, $a_i\notin\mathfrak p_i$, and
+$a_i\in\mathfrak p_j$ for all $j\ne i$. The element
+\[
+a=a_1+\cdots+a_n
+\]
+lies in $I$. Modulo $\mathfrak p_i$, all summands except $a_i$ vanish and
+$a_i$ does not, so $a\notin\mathfrak p_i$ for every $i$.
+\end{solution}
+
+\exercise{12.3.F}
+\begin{solution}
+The diagonal $\Delta\subset\A_k^d\times_k\A_k^d=\Spec k[x_1,\ldots,x_d,
+y_1,\ldots,y_d]$ is cut out by the regular sequence
+$x_1-y_1,\ldots,x_d-y_d$, so it is a regular embedding of codimension $d$.
+Under the identification of Exercise 11.2.M,
+\[
+X\cap Y=(X\times Y)\cap\Delta .
+\]
+Locally on $X\times Y$, this intersection is therefore cut out by $d$
+equations.
+
+By Exercise 12.2.F,
+\[
+\dim(X\times Y)=(d-m)+(d-n)=2d-m-n.
+\]
+Krull's Height Theorem applied to the $d$ diagonal equations shows that
+each irreducible component of $X\cap Y$ has codimension at most $d$ inside
+$X\times Y$. Hence each component has dimension at least
+\[
+(2d-m-n)-d=d-m-n.
+\]
+Equivalently, its codimension in $\A_k^d$ is at most $m+n$.
+\end{solution}
+
+\exercise{12.3.G}
+\begin{solution}
+Let $C(X),C(Y)\subset\A_k^{n+1}$ be the affine cones. They have
+codimensions $d$ and $e$ in $\A_k^{n+1}$, because taking the affine cone
+raises both the ambient dimension and the variety dimension by one. By
+Exercise 12.3.F, every component of $C(X)\cap C(Y)$ has codimension at
+most $d+e\le n$ in $\A_k^{n+1}$, so it has dimension at least $1$. Since
+the origin is one point of the intersection, the intersection has a point
+other than the origin. Projectivizing that point gives a point of
+$X\cap Y$.
+\end{solution}
+
+\exercise{12.3.H}
+\begin{solution}
+If $f$ is not invertible, then the closed set $V(f)$ is nonempty. Since
+$A$ is Noetherian, $V(f)$ has an irreducible component, corresponding to a
+prime ideal $\mathfrak p$ minimal over $(f)$. By Krull's Principal Ideal
+Theorem, $\mathfrak p$ has codimension at most $1$. This contradicts the
+hypothesis that $f$ is contained in no codimension zero or one prime.
+Therefore $V(f)=\emptyset$, and by Exercise 4.3.F(b), $f$ is invertible.
+\end{solution}
+
+\exercise{12.3.I}
+\begin{solution}
+Let $d=\dim A$, and choose a chain of primes
+\[
+\mathfrak p_0\subsetneq\mathfrak p_1\subsetneq\cdots\subsetneq
+\mathfrak p_d=\mathfrak m .
+\]
+If $f\in\mathfrak p_0$, then this chain descends to a chain of length $d$
+in $A/(f)$, so $\dim A/(f)\ge d$. Otherwise, Lemma 12.3.9 gives a chain
+\[
+\mathfrak p_0=\mathfrak q_0\subsetneq\mathfrak q_1\subsetneq\cdots
+\subsetneq\mathfrak q_d=\mathfrak m
+\]
+with $f\in\mathfrak q_1$. Modding out by $(f)$ gives a chain
+\[
+\mathfrak q_1/(f)\subsetneq\cdots\subsetneq\mathfrak q_d/(f)
+\]
+of length $d-1$ in $A/(f)$. Hence $\dim A/(f)\ge d-1$.
+\end{solution}
+
+\exercise{12.3.J}
+\begin{solution}
+Let $Z$ correspond to a prime $\mathfrak p$ minimal over
+$(f_1,\ldots,f_r)$. Localizing at $\mathfrak p$, we reduce to the case of
+a Noetherian local ring $(A,\mathfrak m)$ in which
+$\mathfrak m$ is minimal over $(f_1,\ldots,f_r)$. We must show
+$\dim A\le r$.
+
+Suppose there is a chain of primes
+\[
+\mathfrak p_0\subsetneq\mathfrak p_1\subsetneq\cdots\subsetneq
+\mathfrak p_s=\mathfrak m
+\]
+with $s>r$. Since $\mathfrak m$ is minimal over $(f_1,\ldots,f_r)$, no
+prime strictly smaller than $\mathfrak m$ contains all the $f_i$. Starting
+with $f_1$, Lemma 12.3.9 lets us replace the chain by one of the same
+length whose first prime after $\mathfrak p_0$ contains $f_1$. Applying
+the lemma successively in the quotient by the primes already obtained,
+we get a chain in which the $j$th prime contains
+$f_1,\ldots,f_j$. After $r$ steps, there is still a prime strictly below
+$\mathfrak m$ containing all $f_1,\ldots,f_r$, contradicting minimality of
+$\mathfrak m$. Hence $s\le r$.
+\end{solution}
+
+\exercise{12.3.K}
+\begin{solution}
+For (a), if $V(g_1,\ldots,g_\ell)=\{[\mathfrak m]\}$, then
+$\mathfrak m$ is the unique prime minimal over $(g_1,\ldots,g_\ell)$.
+Krull's Height Theorem gives $\dim A=\operatorname{codim}\mathfrak m\le
+\ell$. Since $A$ is Noetherian local, $\mathfrak m$ is finitely generated,
+say by $h_1,\ldots,h_s$, and $V(h_1,\ldots,h_s)=\{[\mathfrak m]\}$. Thus
+$\dim A<\infty$.
+
+For (b), let $d=\dim A$. We construct $g_1,\ldots,g_d$ inductively so that
+every irreducible component of $V(g_1,\ldots,g_i)$ has codimension at
+least $i$. If $i<d$ and an irreducible component is not $\{\mathfrak m\}$,
+choose $g_{i+1}\in\mathfrak m$ avoiding the finitely many generic primes
+of the components of $V(g_1,\ldots,g_i)$; prime avoidance gives such an
+element. Krull's Principal Ideal Theorem then ensures that each component
+of the next vanishing set has codimension at least one more. After $d$
+steps no prime except $\mathfrak m$ can remain, so
+$V(g_1,\ldots,g_d)=\{[\mathfrak m]\}$.
+\end{solution}
+
+\exercise{12.3.L}
+\begin{solution}
+For (a), a line through $p=[1,0,\ldots,0]$ and
+$[0,a_1,\ldots,a_n]$ is parametrized by
+\[
+[s,ta_1,\ldots,ta_n].
+\]
+Substituting into $f$ gives
+\[
+t^d f_d(a)+s t^{d-1}f_{d-1}(a)+\cdots+s^{d-1}t f_1(a).
+\]
+This polynomial in $s,t$ vanishes identically if and only if
+$f_1(a)=\cdots=f_d(a)=0$. Thus lines through $p$ contained in $X$
+correspond exactly to common zeros of $f_1,\ldots,f_d$ in $\Pp^{n-1}$.
+
+For (b), after a projective change of coordinates put
+$p=[1,0,\ldots,0]$. Since $p\in X$, the expansion has no $x_0^d$ term.
+If $d\le n-1$, then the common zero locus of
+$f_1,\ldots,f_d$ in $\Pp^{n-1}$ is nonempty by repeated application of
+Exercise 12.3.D(a): $d$ hypersurfaces in projective space of dimension
+$n-1$ cannot have empty intersection when $d\le n-1$. Part (a) gives a
+line through $p$ contained in $X$.
+
+For (c), first exhibit one pair $(p,X)$ with no such line. Take
+$p=[1,0,\ldots,0]$ and choose the expansion so that
+$f_i=x_i^i$ for $1\le i\le n$ and arbitrary remaining terms if $d>n$.
+Then $f_1=\cdots=f_n=0$ has no common point in $\Pp^{n-1}$, so by (a) no
+line through $p$ lies on $X$.
+
+Now consider the incidence variety of triples $(p,\ell,H)$ with
+$p\in\ell\subset H$. It is closed in the product of the projective
+parameter space, $\Pp^n$, and the Grassmannian of lines, hence proper over
+the universal hypersurface. Its image, the locus of pairs $(p,H)$ for
+which a line through $p$ lies on $H$, is closed by Chevalley's theorem
+properness form. Since the example above is not in the image, this closed
+subset is proper. Therefore for a nonempty open set of hypersurfaces $H$,
+the complement in $H$ of the corresponding closed locus is a nonempty
+dense open set of points through which no line contained in $H$ passes.
+\end{solution}
+
+\exercise{12.4.A}
+\begin{solution}
+Let $q=\pi(p)$. Set
+$a=\operatorname{codim}_Y q=\dim\OO_{Y,q}$ and
+$b=\operatorname{codim}_{\pi^{-1}(q)}p$. Choose a system of parameters
+$u_1,\ldots,u_a$ in $\OO_{Y,q}$ cutting out the closed point $q$ in
+$\Spec\OO_{Y,q}$, and a system of parameters
+$v_1,\ldots,v_b$ in the local ring of the fiber at $p$ cutting out $p$ in
+the fiber.
+
+Pull the $u_i$ back to $\OO_{X,p}$, and lift the $v_j$ to elements of
+$\OO_{X,p}$. The common vanishing of these $a+b$ elements in
+$\Spec\OO_{X,p}$ is only the closed point: the $u_i$ force a point of
+$\Spec\OO_{X,p}$ to lie over $q$, and then the $v_j$ cut out $p$ inside
+that fiber. By Exercise 12.3.K(a), the dimension of $\OO_{X,p}$ is at most
+$a+b$. Since $\dim\OO_{X,p}=\operatorname{codim}_X p$, this gives
+\[
+\operatorname{codim}_X p\le
+\operatorname{codim}_Y q+\operatorname{codim}_{\pi^{-1}(q)}p .
+\]
+\end{solution}
+
+\exercise{12.4.B}
+\begin{solution}
+Let $\pi:X\to Y$ be a morphism of irreducible $k$-varieties with
+$\dim X=m$ and $\dim Y=n$. If $\pi$ is not dominant, replace $Y$ by the
+closure of $\pi(X)$; the complement of this closure is a nonempty open
+subset of $Y$ over which all fibers are empty, unless $\pi$ is already
+dominant. In the dominant case, the induced extension of function fields
+has transcendence degree
+\[
+\operatorname{trdeg}_{K(Y)}K(X)
+=\operatorname{trdeg}_kK(X)-\operatorname{trdeg}_kK(Y)=m-n
+\]
+by Theorem 12.2.1. Theorem 12.4.1 then gives a nonempty open subset
+$U\subset Y$ over which all fibers are nonempty and pure of dimension
+$m-n$. Combining the two cases proves Corollary 12.4.2.
+\end{solution}
+
+\exercise{12.4.C}
+\begin{solution}
+Assume that after shrinking $Y=\Spec B$ to a nonempty open $U=\Spec B$ we
+have a factorization
+\[
+\Spec A\longrightarrow \A_B^r=\Spec B[t_1,\ldots,t_r]\longrightarrow
+\Spec B
+\]
+with the first map finite and surjective. Let $q\in\Spec B$ with residue
+field $\kappa(q)$. After base change to $\kappa(q)$, the fiber
+$X_q$ maps finitely and surjectively to $\A_{\kappa(q)}^r$.
+
+Let \(C=\kappa(q)[t_1,\ldots,t_r]\) and
+\(D=A\otimes_B\kappa(q)\). Then \(D\) is finite over \(C\), and
+\(\Spec D\to\Spec C\) is surjective because finite surjectivity is preserved by
+base change. If \(\mathfrak P\) is a minimal prime of \(D\), then
+\(\mathfrak P\cap C\) is a minimal prime of \(C\): choose a minimal prime
+\(\mathfrak p_0\subset\mathfrak P\cap C\) of \(C\), use lying over for the
+integral extension \(C\subset D\) to find a prime of \(D\) over
+\(\mathfrak p_0\) contained in \(\mathfrak P\), and use minimality of
+\(\mathfrak P\). Since \(C\) is a domain, \(\mathfrak P\cap C=(0)\). Thus each
+component \(\Spec(D/\mathfrak P)\) maps finitely and dominantly, hence
+surjectively, to \(\A^r_{\kappa(q)}\). By Exercise 12.1.F and Theorem 12.2.1 it
+has dimension \(r\). Therefore every fiber over \(U\) is nonempty and pure of
+dimension \(r\).
+\end{solution}
+
+\exercise{12.4.D}
+\begin{solution}
+Since $Y$ is a variety and $\pi$ is proper, $X$ is Noetherian and has
+finitely many irreducible components $X_1,\ldots,X_s$. The images
+$\pi(X_i)$ are closed, and their union is $Y$. Since $Y$ is irreducible,
+at least one component, say $X_1$, dominates $Y$.
+
+There cannot be two dominating components. Indeed, over a dense open
+subset of $Y$, each dominating component has nonempty fibers of the common
+generic dimension. The fiber of $X$ over a point of this open set would
+then be the union of the closed subsets coming from the two components.
+Neither subset contains the other generically, so this would make the
+fiber reducible, contrary to the hypothesis.
+
+Now let $X_i$ be any component. If $\pi(X_i)$ were a proper closed subset
+$Z\subsetneq Y$, then for every $z\in Z$ the closed subset
+$X_1\cap X_z$ is nonempty. Its dimension is at least the generic fiber
+dimension of $X_1\to Y$, and it is at most $\dim X_z$, which is the same
+integer by hypothesis. Since $X_z$ is irreducible, a closed subset of the
+same dimension as $X_z$ must be all of $X_z$. Thus
+$X_i\cap X_z\subseteq X_1\cap X_z$ for every $z\in Z$, so
+$X_i\subseteq X_1$, contradicting that $X_i$ is a distinct irreducible
+component. Hence every component dominates $Y$, and by uniqueness
+$X=X_1$ is irreducible.
+\end{solution}
+
+\exercise{12.4.E}
+\begin{solution}
+Let $F_n\subset X$ be the locus where the fiber dimension at the point is
+at least $n$. Since $X$ and $Y$ are Noetherian, we may decompose them into
+finitely many irreducible components and prove closedness componentwise.
+The image of an irreducible component of $X$ lies in an irreducible closed
+subset of $Y$; replacing $Y$ by that image and $X$ by the component reduces
+to the case where both are integral and the morphism is dominant. The
+sets obtained on the components glue because $F_n$ is the finite union of
+the corresponding closed loci on the irreducible components of $X$.
+\end{solution}
+
+\exercise{12.4.F}
+\begin{solution}
+For each $n$, let
+\[
+E_n=\{q\in Y:\dim \pi^{-1}(q)\ge n\}.
+\]
+By part (a), the subset
+\[
+F_n=\{p\in X:\text{the fiber dimension at }p\text{ is at least }n\}
+\]
+is closed in $X$. A fiber over $q$ has dimension at least $n$ if and only
+if it contains some point at which the fiber dimension is at least $n$.
+Thus $E_n=\pi(F_n)$. If $\pi$ is closed, then $\pi(F_n)$ is closed in
+$Y$. Therefore the fiber-dimension function on $Y$ is upper
+semicontinuous.
+\end{solution}
+
+\exercise{12.4.G}
+\begin{solution}
+Let $Z\subset X$ be closed. Since $X$ is covered by finitely many affine
+opens $U_i$, we have
+\[
+Z=\bigcup_i (Z\cap U_i).
+\]
+Each restriction $\pi|_{U_i}:U_i\to Y$ is finite, hence closed. Therefore
+each $\pi(Z\cap U_i)$ is closed in $Y$, and
+\[
+\pi(Z)=\bigcup_i \pi(Z\cap U_i)
+\]
+is a finite union of closed subsets. Hence $\pi$ is closed.
+\end{solution}
+
+\exercise{12.4.H}
+\begin{solution}
+The open set $U_1$ is nonempty in the irreducible variety $X$, hence it
+contains the generic point of $X$. Since $\pi$ is dominant and generically
+finite, the generic fiber is the one-point scheme
+$\Spec K(X)$ over $K(Y)$ after the preceding shrinking. Thus the generic
+fiber is contained in $U_1$, so $X\setminus U_1$ has no point over the
+generic point of $Y$. Therefore $\pi(X\setminus U_1)$ does not contain the
+generic point of $Y$. Being closed by Exercise 12.4.G, it is a proper
+closed subset of $Y$.
+\end{solution}

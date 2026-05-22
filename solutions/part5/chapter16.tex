@@ -1,0 +1,490 @@
+\section*{Chapter 16}
+\addcontentsline{toc}{section}{Chapter 16}
+
+\exercise{16.1.A}
+\begin{solution}
+For an invertible sheaf, the stalk $\mathcal L_p$ is a free rank one
+$\mathcal O_{X,p}$-module. A map $\mathcal O_X^{\oplus I}\to\mathcal L$ is
+surjective at $p$ if and only if at least one of the corresponding global
+sections maps to a generator of the fiber
+$\mathcal L_p/\mathfrak m_p\mathcal L_p$, equivalently does not vanish at
+$p$. Thus global generation is exactly base-point-freeness.
+\end{solution}
+
+\exercise{16.1.B}
+\begin{solution}
+Let $X=\operatorname{Spec} A$ and let $\mathcal F=\widetilde M$. Choose a
+surjection of $A$-modules $A^{\oplus I}\twoheadrightarrow M$; after
+sheafification it gives
+$\mathcal O_X^{\oplus I}\twoheadrightarrow\mathcal F$. If $\mathcal F$ is
+finite type, then $M$ is a finitely generated $A$-module, so $I$ can be
+chosen finite.
+\end{solution}
+
+\exercise{16.1.C}
+\begin{solution}
+Choose maps $\mathcal O_X^{\oplus I}\to\mathcal F$ and
+$\mathcal O_X^{\oplus J}\to\mathcal G$ that are surjective on stalks at $p$.
+Their tensor product factors as
+$\mathcal O_X^{\oplus (I\times J)}\to\mathcal F\otimes\mathcal G$, and on
+the stalk at $p$ it is the tensor product of two surjective maps of modules.
+Tensor product is right exact, so this stalk map is surjective.
+\end{solution}
+
+\exercise{16.1.D}
+\begin{solution}
+\begin{enumerate}
+\item Let $s_1,\ldots,s_r$ be finitely many global sections. The induced
+map $\mathcal O_{X,p}^{\oplus r}\to\mathcal F_p$ is surjective if and only
+if its reduction modulo $\mathfrak m_p$ is surjective, by Nakayama. Since
+$\mathcal F_p$ is finite over the local ring $\mathcal O_{X,p}$, this is
+precisely the stated fiber criterion.
+
+\item By (a), choose global sections whose images span
+$\mathcal F_p/\mathfrak m_p\mathcal F_p$. They define
+$\phi:\mathcal O_X^{\oplus r}\to\mathcal F$. The cokernel is finite type and
+has zero stalk at $p$, hence vanishes on some open neighborhood of $p$.
+Thus $\phi$ is surjective throughout that neighborhood.
+
+\item Let $U$ be the open locus where $\mathcal F$ is globally generated;
+it is open by (b) and contains all closed points. If $X\setminus U$ were
+nonempty, it would be quasicompact and hence would contain a closed point
+of $X$, a contradiction.
+\end{enumerate}
+\end{solution}
+
+\exercise{16.1.E}
+\begin{solution}
+The forward implication is immediate. Conversely, assume $\mathcal F$ is
+globally generated. For each $p\in X$, since $\mathcal F_p$ is finite over
+$\mathcal O_{X,p}$, finitely many global generators suffice at $p$; by
+Exercise 16.1.D(b) they suffice on an open neighborhood of $p$. A finite
+subcover of $X$ gives finitely many finite sets of global sections, whose
+union generates $\mathcal F$ everywhere.
+\end{solution}
+
+\exercise{16.2.A}
+\begin{solution}
+If $\mathcal L\simeq\mathcal O_{\operatorname{Proj} S_\bullet}(1)$ for a
+projective presentation with $S_\bullet$ finitely generated in degree $1$,
+choose homogeneous degree-one generators of $S_\bullet$ over $A$. They give
+sections of $\mathcal L$ with no common zero and the corresponding morphism
+to projective space is the given closed embedding.
+
+Conversely, sections $s_0,\ldots,s_n$ of $\mathcal L$ with no common zero
+give a morphism $f:X\to\mathbb P_A^n$ and an isomorphism
+$\mathcal L\simeq f^*\mathcal O_{\mathbb P_A^n}(1)$ by the functorial
+description of projective space. If $f$ is a closed embedding, then
+$X\simeq\operatorname{Proj} S_\bullet$ for the corresponding homogeneous
+quotient of $A[x_0,\ldots,x_n]$, and $\mathcal L\simeq\mathcal O_X(1)$.
+\end{solution}
+
+\exercise{16.2.B}
+\begin{solution}
+Use Exercise 16.2.A. The sections defining the closed embedding have no
+common zero, so at every point one of them is nonvanishing.
+\end{solution}
+
+\exercise{16.2.C}
+\begin{solution}
+Let $\mathcal L$ define a closed embedding $i:X\hookrightarrow\mathbb P_A^m$
+and let the base-point-free sections of $\mathcal M$ define
+$g:X\to\mathbb P_A^n$. The product $(i,g):X\to\mathbb P_A^m\times_A
+\mathbb P_A^n$ is a closed embedding by cancellation, since its composite
+with the first projection is $i$. Composing with the Segre closed embedding
+gives a closed embedding into projective space. The pulled-back
+$\mathcal O(1)$ is
+$\mathcal L\otimes\mathcal M$, so $\mathcal L\otimes\mathcal M$ is very
+ample. Taking $\mathcal M$ very ample is allowed by Exercise 16.2.B.
+\end{solution}
+
+\exercise{16.2.D}
+\begin{solution}
+Choose closed embeddings $i:X\hookrightarrow\mathbb P_A^m$ and
+$j:Y\hookrightarrow\mathbb P_A^n$ defined by $\mathcal L$ and $\mathcal M$.
+Then $i\times j:X\times_A Y\hookrightarrow\mathbb P_A^m\times_A\mathbb P_A^n$
+is a closed embedding. After the Segre embedding, the pullback of
+$\mathcal O(1)$ is
+$\pi_X^*\mathcal L\otimes\pi_Y^*\mathcal M$, proving very ampleness.
+\end{solution}
+
+\exercise{16.2.E}
+\begin{solution}
+Choose $N>0$ with $\mathcal L^{\otimes N}$ very ample. By Theorem 16.2.2(b),
+for $n\gg0$ the sheaf $\mathcal M\otimes\mathcal L^{\otimes n}$ is globally
+generated, hence base-point-free because it is invertible. For such $n$,
+\[
+\mathcal L^{\otimes (n+N)}\otimes\mathcal M
+\simeq
+\mathcal L^{\otimes N}\otimes
+(\mathcal M\otimes\mathcal L^{\otimes n})
+\]
+is very ample by Exercise 16.2.C. Reindexing gives the claim for all large
+exponents.
+\end{solution}
+
+\exercise{16.2.F}
+\begin{solution}
+Since $X$ is projective over $A$, it has a very ample line bundle
+$\mathcal A$, hence $\mathcal A$ is ample. Apply Exercise 16.2.E to
+$\mathcal A$ and $\mathcal L^{-1}$: for $n\gg0$,
+$\mathcal N:=\mathcal A^{\otimes n}\otimes\mathcal L^{-1}$ is very ample.
+Also $\mathcal M:=\mathcal A^{\otimes n}$ is very ample for $n\gg0$.
+Then $\mathcal L\simeq\mathcal M\otimes\mathcal N^\vee$.
+\end{solution}
+
+\exercise{16.2.G}
+\begin{solution}
+By Theorem 16.2.2(c''), cover $Y$ by affine opens $Y_f$ for sections
+$f\in\Gamma(Y,\mathcal L^{\otimes n})$ with $n>0$. Since $\pi$ is finite,
+$\pi^{-1}(Y_f)$ is affine. But
+\[
+\pi^{-1}(Y_f)=X_{\pi^*f},
+\]
+where $\pi^*f$ is a section of $(\pi^*\mathcal L)^{\otimes n}$. These affine
+opens cover $X$, so Theorem 16.2.2(c'') implies that $\pi^*\mathcal L$ is
+ample.
+\end{solution}
+
+\exercise{16.2.H}
+\begin{solution}
+If $\mathcal M$ is base-point-free, choose $N>0$ such that
+$\mathcal L^{\otimes N}$ is very ample. Then
+$(\mathcal L\otimes\mathcal M)^{\otimes N}
+=\mathcal L^{\otimes N}\otimes\mathcal M^{\otimes N}$ is very ample by
+Exercise 16.2.C, since $\mathcal M^{\otimes N}$ is base-point-free. Hence
+$\mathcal L\otimes\mathcal M$ is ample. If $\mathcal M$ is ample, then some
+$\mathcal M^{\otimes N}$ is very ample, and the same argument applies.
+\end{solution}
+
+\exercise{16.2.I}
+\begin{solution}
+Choose positive integers $r,s$ such that $\mathcal L^{\otimes r}$ and
+$\mathcal M^{\otimes s}$ are very ample. On $X\times_A Y$,
+\[
+(\pi_X^*\mathcal L\otimes\pi_Y^*\mathcal M)^{\otimes rs}
+\simeq
+\pi_X^*(\mathcal L^{\otimes rs})\otimes
+\pi_Y^*(\mathcal M^{\otimes rs}).
+\]
+The two factors inside the pullbacks are very ample by Exercise 16.2.C
+iterated, so the displayed line bundle is very ample by Exercise 16.2.D.
+Thus $\mathcal L\boxtimes\mathcal M$ is ample.
+\end{solution}
+
+\exercise{16.2.J}
+\begin{solution}
+Argue by induction on $m$. For one point, apply Theorem 16.2.2(b) to
+$\mathcal M$ to get global generation of
+$\mathcal L^{\otimes N}\otimes\mathcal M$ for all $N\gg0$.
+
+First discard any \(q_i\) whose closure contains another \(q_j\): if a section is
+nonzero at \(q_j\), then its nonvanishing open contains every generization of
+\(q_j\), hence contains \(q_i\). After this reduction no remaining point lies in the
+closure of another.
+
+For each remaining \(q_i\), let \(Z_i\) be the reduced closed subset
+\(\overline{\{q_j:j\ne i\}}\), with ideal sheaf \(\mathcal I_i\). Since
+\((\mathcal I_i)_{q_i}=\OO_{X,q_i}\), Theorem 16.2.2(b) applied to
+\(\mathcal I_i\otimes\mathcal M\) shows that, for every sufficiently large \(N\),
+there is a section
+\[
+s_i\in \Gamma(X,\mathcal I_i\otimes\mathcal L^{\otimes N}\otimes\mathcal M)
+\]
+whose image at \(q_i\) is nonzero. Viewed as a section of
+\(\mathcal L^{\otimes N}\otimes\mathcal M\), it vanishes at all \(q_j\) with
+\(j\ne i\). The sum \(s=\sum_i s_i\) is then nonzero at each \(q_i\), because at
+\(q_i\) all summands except \(s_i\) vanish. This works over finite fields as well
+as infinite fields and for all \(N\gg0\).
+\end{solution}
+
+\exercise{16.2.K}
+\begin{solution}
+Let $T$ be the finite set consisting of the $q_i$ and the nonregular points
+of $C$. By Exercise 16.2.F, write
+$\mathcal L\simeq\mathcal M\otimes\mathcal N^\vee$ with $\mathcal M$ and
+$\mathcal N$ very ample. For $\mathcal M$ and for $\mathcal N$, Exercise
+16.2.J gives sections nonvanishing at every point of $T$. The zero loci of
+these sections are effective Cartier divisors supported on regular closed
+points disjoint from $T$; write them as $\sum a_jp_j$ and $\sum b_jr_j$.
+Then
+\[
+\mathcal M\simeq\mathcal O_C\Big(\sum a_jp_j\Big),\qquad
+\mathcal N\simeq\mathcal O_C\Big(\sum b_jr_j\Big),
+\]
+so $\mathcal L\simeq\mathcal O_C(\sum a_jp_j-\sum b_jr_j)$, with all points
+regular and distinct from the prescribed $q_i$.
+\end{solution}
+
+\exercise{16.2.L}
+\begin{solution}
+\begin{enumerate}
+\item If $\mathcal L$ is ample, then the sections of powers of
+$\mathcal L^{\otimes n}$ are among the sections of powers of $\mathcal L$,
+and the usual proof of Theorem 16.2.2(c)$\Rightarrow$(c'') gives an affine
+cover by opens cut out by powers divisible by $n$; hence
+$\mathcal L^{\otimes n}$ is ample. The converse is immediate because powers
+of $\mathcal L^{\otimes n}$ are powers of $\mathcal L$.
+
+\item Let $z\in Z$ and let $V\subset Z$ be open. Write $V=Z\cap U$ with
+$U\subset X$ open. Since $\mathcal L$ is ample, there is a section $f$ of a
+positive power of $\mathcal L$ such that
+$z\in X_f\subset U$. Restricting $f$ to $Z$ gives
+$z\in Z_{f|Z}\subset V$. Thus the corresponding opens form a base on $Z$.
+\end{enumerate}
+\end{solution}
+
+\exercise{16.3.A}
+\begin{solution}
+Let $C$ be a regular proper curve over $k$. If $C$ is reducible, its
+connected components are open and closed regular proper curves, so it
+suffices to treat the integral case. Choose a nonempty affine open
+$U\subset C$. By Theorem 16.3.2, $U$ embeds as an open subscheme of a
+regular projective curve $\overline U$. The identity on $U$ gives a rational
+map $C\dashrightarrow\overline U$, which extends to a morphism
+$C\to\overline U$ by the curve-to-projective extension theorem. It is an
+isomorphism on the dense open $U$ and hence birational. A birational
+morphism between regular proper curves is finite of degree $1$, hence an
+isomorphism. Therefore $C$ is projective.
+\end{solution}
+
+\exercise{16.3.B}
+\begin{solution}
+The inclusions of classes of maps give functors
+(i)$\to$(ii)$\to$(iii)$\to$(iv). The proof of Theorem 16.3.3 constructs a
+functor back to (i): normalize an integral curve, take its regular
+projective compactification, and extend dominant rational maps by the
+curve-to-projective extension theorem. The resulting morphism is surjective
+because its image is closed and contains the generic point. These
+constructions are inverse up to unique isomorphism, since regular projective
+models of the same function field are isomorphic by extending the identity
+rational map in both directions. Hence (i)--(iv) are equivalent.
+\end{solution}
+
+\exercise{16.3.C}
+\begin{solution}
+Let $\eta$ be the generic point of the integral regular curve $C'$. The rank
+of $\pi_*\mathcal O_C$ is the dimension of its fiber at $\eta$:
+\[
+(\pi_*\mathcal O_C)_\eta\otimes_{\mathcal O_{C',\eta}}K(C')
+\simeq \Gamma(C_\eta,\mathcal O_{C_\eta}).
+\]
+Since $C$ is integral and $\pi$ is finite dominant, the generic fiber is
+$\operatorname{Spec} K(C)$ over $K(C')$. Thus the displayed dimension is
+$[K(C):K(C')]$, the degree of the rational map.
+\end{solution}
+
+\exercise{16.3.D}
+\begin{solution}
+\begin{enumerate}
+\item By flat base change for the fiber of the finite locally free sheaf
+$\pi_*\mathcal O_C$,
+\[
+\Gamma(\pi^{-1}(p),\mathcal O_{\pi^{-1}(p)})
+\simeq
+(\pi_*\mathcal O_C)\otimes_{\mathcal O_{C'}}\kappa(p).
+\]
+This is a $\kappa(p)$-vector space of dimension $\deg\pi$, hence a
+$k$-vector space of dimension $(\deg\pi)[\kappa(p):k]$.
+
+\item The fiber over $p$ is cut out on $C$ by $\pi^*t$. Since $C$ is regular
+one-dimensional, at each $p_i$ the length of
+$\mathcal O_{C,p_i}/(\pi^*t)$ equals
+$\operatorname{val}_{p_i}(\pi^*t)$. Therefore the $\kappa(p)$-dimension of
+the coordinate algebra of the fiber is
+\[
+\sum_i \operatorname{val}_{p_i}(\pi^*t)[\kappa(p_i):\kappa(p)].
+\]
+By the same finite locally free computation as in (a), this dimension is
+$\deg\pi$.
+\end{enumerate}
+\end{solution}
+
+\exercise{16.3.E}
+\begin{solution}
+The nonzero rational function $s$ defines a nonconstant morphism
+$f:C\to\mathbb P_k^1$ after interpreting its poles as the preimage of
+$\infty$. Apply Exercise 16.3.D(b) to the closed points $0,\infty\in
+\mathbb P_k^1$. The degree of $f$ computed over $0$ is the number of zeros
+of $s$ with multiplicity, and the degree computed over $\infty$ is the
+number of poles with multiplicity. Both are equal to $\deg f$.
+\end{solution}
+
+\exercise{16.4.A}
+\begin{solution}
+For an open cover $\{B_i\}$ of $B$, quotient maps
+$\mathcal O_{B_i}^{\oplus n}\twoheadrightarrow Q_i$ that agree on overlaps
+glue uniquely: locally free sheaves glue, homomorphisms glue, and
+surjectivity is local on the target. Isomorphisms of such quotients also
+glue uniquely. Thus the Grassmannian functor satisfies the sheaf axiom for
+the Zariski topology.
+\end{solution}
+
+\exercise{16.4.B}
+\begin{solution}
+\begin{enumerate}
+\item For a quotient
+$\phi:\mathcal O_B^{\oplus n}\twoheadrightarrow Q$, let
+$\phi_I:\mathcal O_B^{\oplus k}\to Q$ be the map from the summands indexed
+by $I$. The condition defining $G(k,n)_I$ is that $\det(\phi_I)$ be a
+nowhere-vanishing section of $\det Q$. This is open, and it is invariant
+under changing a local trivialization of $Q$ because the determinant is
+multiplied by a unit.
+
+\item Surjectivity of $\phi$ can be checked on fibers. At any point, some
+$k$ of the $n$ images form a basis of the $k$-dimensional quotient vector
+space, so the corresponding determinant is nonzero in a neighborhood of the
+point. Hence the subfunctors $G(k,n)_I$ cover.
+\end{enumerate}
+\end{solution}
+
+\exercise{16.4.C}
+\begin{solution}
+For $I=\{1,\ldots,k\}$, the condition says
+$\phi_1\oplus\cdots\oplus\phi_k:\mathcal O_B^{\oplus k}\to Q$ is an
+isomorphism. Under this trivialization, each remaining section has a unique
+expression
+$\phi_j=\sum_{i=1}^k a_{ij}\phi_i$ with $a_{ij}\in\Gamma(B,\mathcal O_B)$.
+Thus an element of $G(k,n)_I(B)$ gives $k(n-k)$ global functions, hence a
+map $B\to\mathbb A^{k(n-k)}$. Conversely, such functions define the matrix
+$[I_k\; A]$ and hence a surjection
+$\mathcal O_B^{\oplus n}\twoheadrightarrow\mathcal O_B^{\oplus k}$ in
+$G(k,n)_I(B)$. These constructions are inverse and functorial in $B$.
+\end{solution}
+
+\exercise{16.4.D}
+\begin{solution}
+For a $B$-point
+$\mathcal O_B^{\oplus n}\twoheadrightarrow Q$, taking the $k$th exterior
+power gives a quotient
+$\mathcal O_B^{\oplus\binom nk}\twoheadrightarrow\det Q$. By the functorial
+description of projective space, this is a $B$-point of
+$\mathbb P^{\binom nk-1}$. This construction is compatible with pullback in
+$B$, so it is a natural transformation of functors and hence a morphism of
+representing schemes.
+\end{solution}
+
+\exercise{16.4.E}
+\begin{solution}
+The standard basis of $\bigwedge^k\mathcal O_B^{\oplus n}$ is indexed by
+$k$-subsets $I$. The $I$th coordinate of the quotient
+$\bigwedge^k\mathcal O_B^{\oplus n}\twoheadrightarrow\det Q$ is the image
+of $e_{i_1}\wedge\cdots\wedge e_{i_k}$, which is
+$\phi_{i_1}\wedge\cdots\wedge\phi_{i_k}$. After trivializing $Q$, this is
+the determinant of the $k\times k$ matrix formed from the columns indexed
+by $I$. This determinant changes by the same unit as the trivialization of
+$\det Q$, so it defines the projective coordinate intrinsically.
+\end{solution}
+
+\exercise{16.4.F}
+\begin{solution}
+By Exercise 16.4.E, the coordinate $x_I$ of the Plucker map is the
+determinant of $\phi_I:\mathcal O_B^{\oplus k}\to Q$. Its nonvanishing
+locus is therefore exactly the locus where $\phi_I$ is an isomorphism, i.e.
+the subfunctor $G(k,n)_I$. Hence $P^{-1}(U_I)=G(k,n)_I$.
+\end{solution}
+
+\exercise{16.4.G}
+\begin{solution}
+Work on $I=\{1,\ldots,k\}$, where $G(k,n)_I=\operatorname{Spec}
+\mathbb Z[a_{ij}]$. The universal matrix is $[I_k\; A]$. On the affine
+chart $U_I$, the coordinate $x_{I'}/x_I$ pulls back to the determinant of
+the submatrix with columns $I'$. For
+$I'=\{1,\ldots,\widehat i,\ldots,k,j\}$ with $j>k$, this determinant is
+$\pm a_{ij}$. Thus the coordinate ring map from $U_I$ to $G(k,n)_I$ is
+surjective, so $P_I$ is a closed embedding. Since the $U_I$ cover the
+projective space and the $G(k,n)_I$ cover the Grassmannian, the Plucker map
+is a closed embedding.
+\end{solution}
+
+\exercise{16.4.H}
+\begin{solution}
+A nonzero decomposable tensor $v_1\wedge\cdots\wedge v_k$ determines the
+$k$-dimensional subspace $W=\langle v_1,\ldots,v_k\rangle$: a vector
+$u$ lies in $W$ if and only if
+$u\wedge v_1\wedge\cdots\wedge v_k=0$. Hence the two displayed wedges
+determine the same subspace. Write $w_j=\sum_i a_{ij}v_i$. Then
+$w_1\wedge\cdots\wedge w_k=(\det A)v_1\wedge\cdots\wedge v_k$, so the
+given equality implies $\det A=1$.
+\end{solution}
+
+\exercise{16.4.I}
+\begin{solution}
+Choose a basis $e_1,e_2$ of $V$ and identify $\bigwedge^2V$ with the
+one-dimensional vector space spanned by $e_1\wedge e_2$. Write
+$v_i=(a_i,b_i)$ and let $[ij]=a_ib_j-a_jb_i$. Then the claimed identity is
+\[
+[12][34]-[13][24]+[14][23]=0.
+\]
+Expanding gives cancellation term by term. Intrinsically, the products are
+taken after identifying each $v_i\wedge v_j$ with its scalar coordinate in
+the one-dimensional line $\bigwedge^2V$.
+\end{solution}
+
+\exercise{16.4.J}
+\begin{solution}
+\begin{enumerate}
+\item Exercise 16.4.I shows that the displayed quadratic vanishes on the
+image. On the affine chart $x_{12}\ne0$, set $x_{12}=1$; then the equation
+solves for $x_{34}=x_{13}x_{24}-x_{14}x_{23}$, leaving four free
+coordinates, exactly the chart $G(2,4)_{\{1,2\}}$. The same argument on the
+six standard charts shows that the hypersurface is covered by the
+Grassmannian charts, so it is precisely the image.
+
+\item Over an algebraically closed field of characteristic not $2$, a smooth
+quadric hypersurface in $\mathbb P^5$ is projectively equivalent to the
+zero locus of a nondegenerate quadratic form. All nondegenerate quadratic
+forms of rank $6$ are equivalent, and
+$x_{12}x_{34}-x_{13}x_{24}+x_{14}x_{23}$ is nondegenerate. Thus any smooth
+quadric in $\mathbb P^5$ is projectively isomorphic to the Plucker quadric,
+hence to $G(2,4)$.
+\end{enumerate}
+\end{solution}
+
+\exercise{16.4.K}
+\begin{solution}
+Interpreting $G(2,4)$ as the variety of lines in $\mathbb P^3$, one ruling
+is obtained by fixing a point $p\in\mathbb P^3$ and taking all lines through
+$p$; this family is a $\mathbb P^2$ linearly embedded in the Plucker
+quadric. The other ruling is obtained by fixing a plane
+$H\subset\mathbb P^3$ and taking all lines contained in $H$; again this is
+a $\mathbb P^2$ in $G(2,4)$.
+
+Indeed, after choosing coordinates with $p=[1:0:0:0]$, the lines through
+$p$ have Plucker coordinates satisfying $x_{23}=x_{24}=x_{34}=0$, a plane
+contained in the quadric. If $H$ is given by $x_0=0$, the lines contained
+in $H$ have $x_{01}=x_{02}=x_{03}=0$, another plane contained in the
+quadric. Varying $p$ and varying $H$ each gives a $3$-dimensional family.
+These two families are disjoint as families and are exchanged by projective
+duality; they are the two maximal linear rulings of the smooth Plucker
+quadric.
+\end{solution}
+
+\exercise{16.4.L}
+\begin{solution}
+For a scheme $B$, an element $g\in\operatorname{GL}_n(B)$ is an automorphism
+of $\mathcal O_B^{\oplus n}$. Send a quotient
+$\phi:\mathcal O_B^{\oplus n}\twoheadrightarrow Q$ to
+$\phi\circ g^{-1}:\mathcal O_B^{\oplus n}\twoheadrightarrow Q$. This
+respects isomorphism classes of quotients, is functorial in $B$, and
+satisfies the identity and associativity axioms because composition of
+automorphisms does. Hence it defines an action of the group scheme
+$\operatorname{GL}_n$ on $G(k,n)$.
+\end{solution}
+
+\exercise{16.4.M}
+\begin{solution}
+Define a functor on $X$-schemes by sending $T\to X$ to isomorphism classes
+of quotients
+\[
+f^*\mathcal F\twoheadrightarrow Q
+\]
+where $Q$ is locally free of rank $k$ on $T$. On an open set $U\subset X$
+where $\mathcal F|_U\simeq\mathcal O_U^{\oplus n}$, this functor is
+represented by $G(k,n)_U$. On overlaps, the transition functions of
+$\mathcal F$ induce the corresponding $\operatorname{GL}_n$-actions on
+$G(k,n)$, so the local Grassmannians glue. The resulting $X$-scheme
+$G(k,\mathcal F)$ represents the functor. Since the functor is defined by
+pulling back $\mathcal F$, the construction commutes with arbitrary base
+change.
+\end{solution}

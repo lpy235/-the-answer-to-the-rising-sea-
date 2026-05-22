@@ -1,0 +1,708 @@
+\section{Chapter 11: Separated and Proper Morphisms, and Varieties}
+
+\exercise{11.1.A}
+\begin{solution}
+Let $\gamma:X\to X\times_ZY$ be the graph of $\pi$, so
+$\gamma=(\id_X,\pi)$ and $\pi=\operatorname{pr}_2\circ\gamma$. The projection
+$\operatorname{pr}_2:X\times_ZY\to Y$ is the base change of
+$\tau:X\to Z$ by $\rho:Y\to Z$, hence is in $P$. It remains to show that
+$\gamma$ is in $P$.
+
+Consider the morphism $X\times_ZY\to Y\times_ZY$ given by
+$(x,y)\mapsto(\pi(x),y)$. The morphism $\gamma$ is the base change of
+$\delta_\rho:Y\to Y\times_ZY$ along this morphism: a point of the fiber
+product is a pair $(x,y)$ with
+$\pi(x)=y$, equivalently just $x$. Since $\rho$ is in $P_\delta$,
+$\delta_\rho$ is in $P$, and therefore its base change $\gamma$ is in $P$.
+Thus $\pi$ is a composition of two morphisms in $P$, so $\pi$ is in $P$.
+\end{solution}
+
+\exercise{11.1.B}
+\begin{solution}
+Let $f:X\to Y$ and $g:Y\to Z$ be morphisms in $P_\delta$. We must show that
+$g\circ f$ is in $P_\delta$. The diagonal of $g\circ f$ factors as
+\[
+X \xrightarrow{\delta_f} X\times_YX
+\xrightarrow{j} X\times_ZX .
+\]
+Here $j$ is induced by the natural map $X\times_YX\to X\times_ZX$.
+The map $j$ is a base change of $\delta_g:Y\to Y\times_ZY$ along
+$X\times_ZX\to Y\times_ZY$, $(x_1,x_2)\mapsto(f(x_1),f(x_2))$. Hence $j$ is
+in $P$. Also $\delta_f$ is in $P$. Their composition is $\delta_{g\circ f}$,
+so $\delta_{g\circ f}$ is in $P$.
+\end{solution}
+
+\exercise{11.1.C}
+\begin{solution}
+Let $V=X\times_YW$. We claim that the natural square relating
+$\delta_{V/W}:V\to V\times_WV$ and $\delta_{X/Y}:X\to X\times_YX$ is
+Cartesian, i.e. that $\delta_{V/W}$ is the base change of $\delta_{X/Y}$
+along $V\times_WV\to X\times_YX$. Indeed, after testing against an
+arbitrary scheme $T$, a
+$T$-point of the fiber product on the lower right is a $T$-point $v_1$ of
+$V$ and a $T$-point $x$ of $X$ such that the two induced $T$-points of
+$X\times_YX$ are equal. Since the map $V\to X$ sends $v_1$ to that first
+point, equality forces $x$ to be its image. The remaining compatibility is
+exactly the condition defining the diagonal of $V$ over $W$. Thus the
+diagonal of the base change is a base change of the original diagonal. If
+$X\to Y$ is in $P_\delta$, then $\delta_{X/Y}$ is in $P$, so
+$\delta_{V/W}$ is in $P$.
+\end{solution}
+
+\exercise{11.1.D}
+\begin{solution}
+Let $f:X\to Y$, and let $\{U_i\to Y\}$ be an open cover such that
+$V_i:=X\times_YU_i\to U_i$ lies in $P_\delta$ for all $i$. By Exercise
+11.1.C, the diagonal
+\[
+V_i\to V_i\times_{U_i}V_i
+\]
+is the base change of $\delta_f:X\to X\times_YX$ by the open subscheme
+$V_i\times_{U_i}V_i\to X\times_YX$. The opens
+$V_i\times_{U_i}V_i$ cover $X\times_YX$, because any point of
+$X\times_YX$ has two projections to $X$ with the same image in $Y$, hence
+that common image lies in some $U_i$. Since $P$ is local on the target and
+each such base change of $\delta_f$ is in $P$, the morphism $\delta_f$ is in
+$P$. Thus $f$ is in $P_\delta$.
+\end{solution}
+
+\exercise{11.1.E}
+\begin{solution}
+Let $f:X\to S$ be the structure morphism. The morphism
+$(\rho,\sigma):X\to Y\times_SZ$ factors as
+\[
+X \xrightarrow{\delta_f} X\times_SX
+\xrightarrow{\rho\times\sigma} Y\times_SZ .
+\]
+The first map is in $P$ because $f$ is in $P_\delta$. The second map is in
+$P$ because $P$ is preserved by products: this follows from base change and
+composition. Hence $(\rho,\sigma)$ is a composition of morphisms in $P$.
+\end{solution}
+
+\exercise{11.1.F}
+\begin{solution}
+We use the affine-local criterion for finite presentation: a morphism
+$f:X\to Y$ is finitely presented if, after restricting to affine opens
+$\operatorname{Spec}B\subset Y$ and affine opens
+$\operatorname{Spec}C\subset f^{-1}\operatorname{Spec}B$, the $B$-algebra
+$C$ is finitely presented, and the inverse image of each affine open of
+$Y$ is quasicompact.
+
+Composition is affine-local on source and target. If $A\to B$ and
+$B\to C$ are finitely presented ring maps, then $C$ has a presentation over
+$A$ obtained by adjoining the finitely many generators and relations for
+$B$ over $A$ and then those for $C$ over $B$; hence $A\to C$ is finitely
+presented. Quasicompactness is also preserved by composition.
+
+Base change is equally affine-local: if
+$C\cong B[x_1,\ldots,x_n]/(r_1,\ldots,r_m)$, then after any base change
+$B\to B'$,
+\[
+C\otimes_BB'\cong B'[x_1,\ldots,x_n]/(r_1',\ldots,r_m')
+\]
+is finitely presented over $B'$. Quasicompactness is preserved by base
+change.
+
+Finally, finite presentation is local on the target. For the algebra part
+this is the usual fact that finite generation of an algebra and finite
+generation of the relation ideal may be checked after localizing on an
+open cover of the base; for the quasicompactness part, quasicompactness of
+the inverse image of an affine open is checked on a finite affine
+refinement of the base cover. Thus finitely presented morphisms satisfy
+the three axioms of reasonableness.
+\end{solution}
+
+\exercise{11.1.G}
+\begin{solution}
+Let $\pi:X\to Y$ and let $\delta:X\to X\times_YX$ be the diagonal.
+Suppose first that $\delta$ is quasicompact. Let $\operatorname{Spec}A$ be
+an affine open of $Y$, and let $U,V\subset X$ be affine open subsets
+mapping to $\operatorname{Spec}A$. Then $U\times_{\operatorname{Spec}A}V$
+is an affine open subscheme of $X\times_YX$, and by the
+diagonal-base-change square,
+\[
+\delta^{-1}(U\times_{\operatorname{Spec}A}V)=U\cap V .
+\]
+Since $\delta$ is quasicompact, this inverse image is quasicompact. Every
+quasicompact scheme has a finite affine open cover, so $U\cap V$ is a
+finite union of affine open subsets.
+
+Conversely, assume the stated intersection condition. To prove that
+$\delta$ is quasicompact, it suffices to check the inverse image of an
+affine open cover of $X\times_YX$. Such a cover is obtained by taking
+affine opens $\operatorname{Spec}A\subset Y$ and affine opens $U,V\subset X$
+mapping to $\operatorname{Spec}A$, and using the affine opens
+$U\times_{\operatorname{Spec}A}V$. The inverse image of each of these opens
+is $U\cap V$, which is quasicompact by hypothesis. Hence $\delta$ is
+quasicompact, and the two definitions agree.
+\end{solution}
+
+\exercise{11.2.A}
+\begin{solution}
+The class of locally closed embeddings is reasonable: it is stable under
+composition and base change, and being locally closed may be checked on an
+open cover of the target. If $X\to Y$ and $X\to Z$ are locally closed
+embeddings, then Exercise 11.1.E, applied over $\operatorname{Spec}\Z$ to
+the class of locally closed embeddings, shows that
+$X\to Y\times Z$ is a locally closed embedding. The extra hypothesis in
+Exercise 11.1.E is satisfied because the diagonal of any morphism of
+schemes is a locally closed embedding by Proposition 11.2.1.
+\end{solution}
+
+\exercise{11.2.B}
+\begin{solution}
+Let $\Delta\subset X\times X$ be the diagonal. If $X$ is Hausdorff and
+$(x,y)\notin\Delta$, choose disjoint open neighborhoods $U$ of $x$ and $V$
+of $y$. Then $U\times V$ is an open neighborhood of $(x,y)$ disjoint from
+$\Delta$, so the complement of $\Delta$ is open and $\Delta$ is closed.
+
+Conversely, if $\Delta$ is closed and $x\ne y$, then $(x,y)$ lies in the
+open set $(X\times X)\setminus\Delta$. By the definition of the product
+topology, there are open neighborhoods $U$ of $x$ and $V$ of $y$ such that
+$U\times V$ is contained in this complement. Then $U\cap V=\emptyset$.
+Thus $X$ is Hausdorff.
+\end{solution}
+
+\exercise{11.2.C}
+\begin{solution}
+If $\pi:X\to Y$ is a monomorphism, then its diagonal
+$\delta_\pi:X\to X\times_YX$ is an isomorphism. An isomorphism is a closed
+embedding, so $\pi$ is separated.
+
+A locally closed embedding is a composition of an open embedding and a
+closed embedding, and both open and closed embeddings are monomorphisms.
+Therefore every locally closed embedding is a monomorphism, hence is
+separated.
+\end{solution}
+
+\exercise{11.2.D}
+\begin{solution}
+If $\pi:X\to Y$ is separated, then
+$\delta_\pi:X\to X\times_YX$ is a closed embedding. Closed embeddings are
+affine, hence quasicompact. Therefore the diagonal is quasicompact, so
+$\pi$ is quasiseparated.
+\end{solution}
+
+\exercise{11.2.E}
+\begin{solution}
+Let $X$ be an $A$-scheme. The morphism
+$\operatorname{Spec}A\to\operatorname{Spec}\Z$ is affine, hence separated.
+If $X\to\operatorname{Spec}A$ is separated, then the composite
+$X\to\operatorname{Spec}\Z$ is separated.
+
+Conversely, suppose $X\to\operatorname{Spec}\Z$ is separated. In the
+commutative triangle
+\[
+X\to\operatorname{Spec}A\to\operatorname{Spec}\Z,
+\]
+the diagonal of $X\to\operatorname{Spec}A$ is the base change of the
+diagonal of $X\to\operatorname{Spec}\Z$ along
+$X\times_{\operatorname{Spec}A}X\to X\times_{\operatorname{Spec}\Z}X$.
+Since closed embeddings are preserved by base change, the former diagonal
+is a closed embedding. Thus $X\to\operatorname{Spec}A$ is separated.
+\end{solution}
+
+\exercise{11.2.F}
+\begin{solution}
+Let $\tau=\rho\circ\pi$.
+
+For locally closed embeddings, consider the graph
+$\gamma_\pi:X\to X\times_ZY$ of $\pi$ with respect to $\tau:X\to Z$ and
+$\rho:Y\to Z$. The graph is a locally closed embedding. The projection
+$X\times_ZY\to Y$ is the base change of the locally closed embedding
+$\tau:X\to Z$, hence is a locally closed embedding. Since
+$\pi=\operatorname{pr}_2\circ\gamma_\pi$, $\pi$ is a locally closed
+embedding.
+
+If $\tau$ is locally of finite type, then $\pi$ is locally of finite type:
+on affine rings, if $A\to B\to C$ and $C$ is a finitely generated
+$A$-algebra, then the same generators make $C$ a finitely generated
+$B$-algebra.
+
+If $\tau$ is separated, then $\delta_\pi$ is the base change of
+$\delta_\tau:X\to X\times_ZX$ by the natural morphism
+$X\times_YX\to X\times_ZX$. Thus $\delta_\pi$ is a closed embedding, so
+$\pi$ is separated.
+
+For (b), the statement is Exercise 8.3.B(a): if $\tau$ is quasicompact and
+$Y$ is Noetherian, then $\pi$ is quasicompact. For (c), Exercise 8.3.B(b)
+gives the analogous cancellation statement for quasiseparated morphisms.
+\end{solution}
+
+\exercise{11.2.G}
+\begin{solution}
+View $Z$ as an $X$-scheme via $\mu$, and view $X$ as an $X$-scheme by the
+identity. Then
+\[
+X\times_XZ\cong Z,
+\]
+and under this identification the graph morphism of $\sigma:X\to Z$ is
+exactly $\sigma$. Hence Proposition 11.2.6 shows that $\sigma$ is always a
+locally closed embedding. If $\mu$ is separated, the same proposition makes
+the graph a closed embedding. If $\mu$ is quasiseparated, it makes the
+graph quasicompact.
+
+For the promised example, let $Z$ be the affine line with doubled origin
+over a field $k$, and let $\mu:Z\to\A^1_k$ be the natural morphism obtained
+by identifying both copies with $\A^1_k$. The inclusion of one copy
+$\sigma:\A^1_k\to Z$ is a section of $\mu$. Its image is open, but it is not
+closed: the punctured affine line is dense in both copies, so the closure of
+one copy also contains the other origin. Thus a section of a nonseparated
+morphism need not be closed.
+\end{solution}
+
+\exercise{11.2.H}
+\begin{solution}
+Let $f:X\to Y$ be in $P$. The composite
+$X_{\operatorname{red}}\to X\to Y$ is in $P$, because
+$X_{\operatorname{red}}\to X$ is a closed embedding and closed embeddings
+are in $P$. The closed embedding $Y_{\operatorname{red}}\to Y$ is a
+monomorphism, so its diagonal is an isomorphism, hence is in $P$; therefore
+$Y_{\operatorname{red}}\to Y$ lies in $P_\delta$. Applying the Cancellation
+Theorem to
+\[
+X_{\operatorname{red}}\to Y_{\operatorname{red}}\to Y
+\]
+shows that $f_{\operatorname{red}}:X_{\operatorname{red}}\to
+Y_{\operatorname{red}}$ is in $P$.
+\end{solution}
+
+\exercise{11.2.I}
+\begin{solution}
+Let $X$ be obtained by gluing two copies $U=\operatorname{Spec}k[t]$ and
+$V=\operatorname{Spec}k[t]$ along $D(t)$. In the open subset
+$U\times_kV\cong\A^2_k$ of $X\times_kX$, with coordinates $u$ and $v$, the
+diagonal meets $U\times_kV$ in the locus $u=v$ and $u\ne0$; equivalently it
+is $D(u)\cap V(u-v)$ inside $\A^2_k$. Its closure in $U\times_kV$ contains
+the point $(u,v)=(0,0)$.
+
+That point represents the ordered pair consisting of the origin of $U$ and
+the origin of $V$, which are distinct points of the doubled-origin line.
+Hence $(0,0)$ is not in the image of the diagonal. Therefore the image of
+the diagonal is not closed, and $X$ is not separated.
+\end{solution}
+
+\exercise{11.2.J}
+\begin{solution}
+Let $f:X\to Y$ be a morphism of $k$-varieties. The composite
+$X\to\operatorname{Spec}k$ is finite type and separated. By Exercise
+11.2.F, $f$ is locally of finite type and separated. Since $X$ is finite
+type over a field, it is Noetherian, hence quasicompact; since $Y$ is
+Noetherian as well, this implies $f$ is quasicompact. Thus $f$ is finite
+type, and it is separated by the previous sentence.
+\end{solution}
+
+\exercise{11.2.K}
+\begin{solution}
+Let $X$ be a complex algebraic variety. Cover $X$ by affine opens
+$U_i=\operatorname{Spec}A_i$, where each $A_i$ is a reduced finitely
+generated $\C$-algebra; since \(X\) is Noetherian and quasicompact, take this
+cover finite. Choosing a presentation
+$A_i\cong \C[z_1,\ldots,z_n]/I_i$, the analytification $U_i^{\operatorname{an}}$
+is the common zero locus of the polynomials in $I_i$ inside $\C^n$, with
+its reduced analytic structure. Hence each $U_i^{\operatorname{an}}$ is a
+complex analytic variety.
+
+On overlaps, analytification is compatible with open immersions and with
+the restrictions of regular functions, so the analytic spaces
+$U_i^{\operatorname{an}}$ glue along analytic open subsets. The separatedness
+of $X$ says that the algebraic diagonal is closed; after analytification
+this closed embedding becomes a closed analytic subspace of
+\((X\times_\C X)^{\operatorname{an}}\).  Analytification is compatible with
+products, so this is the diagonal in
+\(X^{\operatorname{an}}\times X^{\operatorname{an}}\).  A space with closed
+diagonal is Hausdorff, and a finite affine analytic cover gives second
+countability. Thus
+$X^{\operatorname{an}}$ is a complex analytic variety.
+\end{solution}
+
+\exercise{11.2.L}
+\begin{solution}
+Let $X$ and $Y$ be connected $k$-varieties, with $k$ algebraically closed.
+They are Noetherian, so each has finitely many irreducible components:
+$X=\bigcup_i X_i$ and $Y=\bigcup_j Y_j$. By Proposition 11.2.11(b), each
+$X_i\times_kY_j$ is irreducible, and these finitely many closed subsets
+cover $X\times_kY$.
+
+The incidence graph of the irreducible components of a Noetherian space is
+connected exactly when the space is connected. Since $X$ and $Y$ are
+connected, the graphs for the $X_i$ and the $Y_j$ are connected. If
+$X_i\cap X_{i'}\ne\emptyset$, then
+\[
+(X_i\times Y_j)\cap (X_{i'}\times Y_j)
+=(X_i\cap X_{i'})\times Y_j
+\]
+is nonempty; similarly intersections among components of $Y$ connect
+$X_i\times Y_j$ to $X_i\times Y_{j'}$. Hence the incidence graph of the
+components $X_i\times Y_j$ is connected. Therefore $X\times_kY$ is
+connected.
+\end{solution}
+
+\exercise{11.2.M}
+\begin{solution}
+The intersection $\Delta\cap (U\times_AV)$ is the fiber product
+\[
+X\times_{X\times_AX}(U\times_AV),
+\]
+where $X\to X\times_AX$ is the diagonal. A $T$-point of this fiber product
+is a $T$-point of $U$, a $T$-point of $V$, and the assertion that their
+images in $X$ are equal. This is exactly a $T$-point of $U\cap V$. Thus the
+functors of points agree, and
+\[
+\Delta\cap (U\times_AV)\cong U\cap V .
+\]
+\end{solution}
+
+\exercise{11.2.N}
+\begin{solution}
+Let $\delta:X\to X\times_AX$ be the diagonal. If $X$ is separated over
+$A$, then for affine opens $U,V\subset X$ the scheme
+$U\times_AV$ is affine and
+\[
+\delta^{-1}(U\times_AV)=U\cap V
+\]
+by Exercise 11.2.M. Since $\delta$ is a closed embedding,
+$U\cap V$ is a closed subscheme of the affine scheme $U\times_AV$, hence is
+affine. On coordinate rings the closed embedding is precisely the
+surjection
+\[
+\OO(U)\otimes_A\OO(V)=\OO(U\times_AV)\longrightarrow \OO(U\cap V).
+\]
+
+Conversely, assume the stated condition for all affine opens $U,V$ of $X$.
+The affine opens $U\times_AV$ cover $X\times_AX$. On each such open, the
+restriction of $\delta$ is the morphism
+$U\cap V\to U\times_AV$, which is a closed embedding because
+$U\cap V$ is affine and the displayed ring map is surjective. Since being a
+closed embedding is local on the target, $\delta$ is a closed embedding.
+Thus $X$ is separated over $A$.
+
+It is enough to check this on an affine cover $X=\bigcup U_i$, because the
+opens $U_i\times_AU_j$ cover $X\times_AX$, and closedness of the diagonal
+is local on the target.
+\end{solution}
+
+\exercise{11.2.O}
+\begin{solution}
+The diagonal commutes with arbitrary base change. If $\delta_\pi$ is
+surjective, then for every $T\to Y$ the diagonal of
+$X_T:=X\times_YT$ over $T$ is surjective. Since a diagonal is always
+injective on underlying points, this says that two points of $X_T$ with the
+same image in $T$ must be equal. Thus $X_T\to T$ is injective for every
+$T\to Y$, so $\pi$ is universally injective.
+
+Conversely, suppose $\pi$ is universally injective. Let
+$w\in X\times_YX$. Pulling back to $\operatorname{Spec}\kappa(w)$ gives two
+$\kappa(w)$-points of $X$ with the same image in $Y$. By universal
+injectivity, after this base change there is only one point over
+$\operatorname{Spec}\kappa(w)$; hence the two projections agree and the
+map $\operatorname{Spec}\kappa(w)\to X\times_YX$ factors through the
+diagonal. Therefore $w$ lies in the image of $\delta_\pi$. Thus
+$\delta_\pi$ is surjective.
+\end{solution}
+
+\exercise{11.2.P}
+\begin{solution}
+For any base change $T\to Y$, the morphism
+$X\times_YT\to T$ is the base change of the composite
+$X\to Z$ along the map $T\to Y\to Z$. Since $\rho\circ\pi$ is universally
+injective, this base change is injective on points. Hence $\pi$ is
+universally injective.
+\end{solution}
+
+\exercise{11.2.Q}
+\begin{solution}
+(a) By Exercise 11.2.O, a universally injective morphism has surjective
+diagonal. The diagonal is always a locally closed embedding. A surjective
+locally closed embedding has closed image, namely the entire target, and
+therefore is a closed embedding. Hence the morphism is separated.
+
+(b) One direction is immediate: a universally injective morphism is
+injective after every base change, hence in particular on closed points.
+
+Conversely, let $f:X\to Y$ be a morphism of finite type schemes over an
+algebraically closed field $k$, and assume that $f$ is injective on closed
+points. Consider the diagonal
+$\delta:X\to X\times_YX$. It is a locally closed embedding, so its image is
+a locally closed subset. Every closed point of $X\times_YX$ is a pair of
+closed points of $X$ mapping to the same closed point of $Y$; the residue
+fields are all $k$, so injectivity on closed points forces the two points
+to be equal. Thus the image of $\delta$ contains all closed points of
+$X\times_YX$.
+
+If the complement of the image were nonempty, then, being a locally
+constructible subset of a finite type $k$-scheme, it would contain a closed
+point. This is impossible. Hence $\delta$ is surjective. By Exercise
+11.2.O, $f$ is universally injective.
+\end{solution}
+
+\exercise{11.3.A}
+\begin{solution}
+Let $V$ be the fiber product
+\[
+V:=X\times_{Y\times_ZY}Y,
+\]
+where $X\to Y\times_ZY$ is $(\pi,\pi')$ and
+$Y\to Y\times_ZY$ is $\delta_{Y/Z}$.
+Since the diagonal of $Y\to Z$ is a locally closed embedding, its base
+change $i:V\to X$ is a locally closed embedding. If $Y\to Z$ is separated,
+then the diagonal is a closed embedding, and so is $i$.
+
+By construction, the two morphisms $\pi\circ i$ and $\pi'\circ i$ agree:
+the map $V\to Y$ is the common value. Now let $\mu:W\to X$ be any morphism
+such that $\pi\circ\mu=\pi'\circ\mu$. Then the composite
+$W\to X\to Y\times_ZY$ factors through the diagonal
+$Y\to Y\times_ZY$. By the universal property of the above fiber product,
+$\mu$ factors uniquely through $V$. This gives the required universal
+property of the agreement locus.
+\end{solution}
+
+\exercise{11.3.B}
+\begin{solution}
+As stated over an arbitrary field, equality on the underlying closed points alone
+is not enough: over \(\R\), the identity and complex conjugation
+\(\Spec\C\to\Spec\C\) agree on the unique closed point but are distinct
+\(\R\)-morphisms.  Thus one needs either the usual algebraically closed-field
+hypothesis or the stronger condition that the two maps agree on closed points
+including the induced residue-field maps.
+
+Under that intended hypothesis, let
+Let $V\hookrightarrow X$ be the agreement locus of $\pi$ and $\pi'$ from
+Exercise 11.3.A. Since $Y$ is a variety, it is separated over $k$, so
+$V\hookrightarrow X$ is a closed embedding. By hypothesis, every closed
+point of $X$ lies in $V$. Closed points are dense in every closed subset of
+a finite type $k$-scheme, so the underlying closed subset of $V$ is all of
+$X$.
+
+Because $X$ is reduced, a closed subscheme of $X$ with underlying set all
+of $X$ must be $X$ itself: its defining ideal sheaf has radical zero, hence
+is zero. Thus $V=X$, and $\pi=\pi'$.
+\end{solution}
+
+\exercise{11.3.C}
+\begin{solution}
+Let $X$ be the affine line with doubled origin, obtained from two copies
+$U,V\cong\A^1_k$ glued along $D(t)$. Let $W=\A^1_k$, and define
+$\pi:W\to X$ using the inclusion of $W$ as $U$, while $\pi':W\to X$ uses
+the inclusion of $W$ as $V$. These morphisms agree on the dense open
+$D(t)$, where the two copies have been identified. They do not agree at
+the origin, because the two origins of $X$ are distinct.
+
+Thus the agreement locus in $W$ is $D(t)$, which is not closed in
+$\A^1_k$. If $X$ were separated, Exercise 11.3.A would make every agreement
+locus closed. Therefore $X$ is not separated.
+\end{solution}
+
+\exercise{11.3.D}
+\begin{solution}
+First drop reducedness of the source. Let
+$W=\operatorname{Spec}k[x,y]/(y^2,xy)$ and let $\pi,\pi':W\to\A^1_k$ be
+given on coordinate rings by $t\mapsto x$ and $t\mapsto x+y$. These maps
+are different because $y\ne0$ in $k[x,y]/(y^2,xy)$. On $D(x)$, however,
+the relation $xy=0$ implies $y=0$, so the two maps agree on the dense open
+$D(x)$. The target $\A^1_k$ is separated, so reducedness of the source is
+essential.
+
+Now drop separatedness of the target. Let $X$ be the affine line with
+doubled origin, and let $W=\A^1_k$. The two maps $W\to X$ landing in the
+two copies agree on the dense open $D(t)$ but not at the origin, as in
+Exercise 11.3.C. Thus separatedness of the target is essential.
+\end{solution}
+
+\exercise{11.3.E}
+\begin{solution}
+Let $\xi':U\to Y$ and $\xi:V\to Y$ be two representatives of the same
+rational map. Replacing $V$ by the largest domain of definition and then
+shrinking, we may assume $U\subset V$ and $\xi'=\xi|_U$. It is therefore
+enough to compare the graph of a morphism $\xi:V\to Y$ with the graph of
+its restriction to a dense open $U\subset V$. By replacing $X$ with $V$, it
+suffices to handle the case where the rational map is represented by a
+morphism $\xi:X\to Y$.
+
+In that case the graph morphism $\gamma_\xi:X\to X\times Y$ is a locally
+closed embedding, and since $Y$ is separated it is a closed embedding. Thus
+its image is isomorphic to $X$. The graph of $\xi|_U$ is the open subscheme
+of this graph corresponding to $U\subset X$. Since $X$ is reduced and
+$U$ is dense, the scheme-theoretic closure of $U$ in $X$ is all of $X$.
+Transporting this statement through the graph isomorphism shows that the
+scheme-theoretic closure of the graph of $\xi|_U$ is the graph of $\xi$.
+Hence the graph is independent of the chosen representative.
+\end{solution}
+
+\exercise{11.3.F}
+\begin{solution}
+On $D(x)\subset\A^2_k$, the rational map is $[1,y/x]$, and on
+$D(y)$ it is $[x/y,1]$. Suppose it extended to a morphism
+$f:\A^2_k\to\Pp^1_k$. The origin would have an open neighborhood mapping
+into one of the standard affine opens of $\Pp^1$. If it mapped into
+$U_0$, then the coordinate on $U_0$ would pull back near the origin to
+$y/x$, which is not an element of the local ring $k[x,y]_{(x,y)}$. If it
+mapped into $U_1$, we would similarly need $x/y\in k[x,y]_{(x,y)}$. Both
+are impossible. Thus no extension exists.
+
+Let $\Pp^1_k$ have homogeneous coordinates $[s:t]$. The graph over
+$\A^2_k\setminus\{(0,0)\}$ is cut out in
+$\A^2_k\times\Pp^1_k$ by
+\[
+xt=ys .
+\]
+Indeed, away from the origin this equation forces $[s:t]=[x:y]$. The
+closed subscheme $B=V(xt-ys)\subset\A^2_k\times\Pp^1_k$ is exactly the
+scheme described in Exercise 10.3.F: on $s\ne0$ it is
+$\operatorname{Spec}k[x,u]$ with $y=xu$, and on $t\ne0$ it is
+$\operatorname{Spec}k[v,y]$ with $x=vy$, glued in the evident way. Since
+$B$ is the closure of the graph over the domain of definition, the graph
+of the rational map is this blow-up.
+\end{solution}
+
+\exercise{11.3.G}
+\begin{solution}
+Let $f,g:X\to Y$ be two extensions of the same morphism
+$X\setminus D\to Y$. Since $Y$ is separated over $Z$, the agreement locus
+of $f$ and $g$ is a closed subscheme of $X$. It contains $X\setminus D$.
+It remains to show that the scheme-theoretic image of $X\setminus D$ in
+$X$ is all of $X$.
+
+This is local on $X$, so take $X=\operatorname{Spec}A$ and let
+$D=V(t)$, where $t$ is a nonzerodivisor. Then
+$X\setminus D=D(t)=\operatorname{Spec}A_t$. The scheme-theoretic image is
+defined by the kernel of $A\to A_t$. Because $t$ is a nonzerodivisor, this
+localization map is injective. Hence the scheme-theoretic image is all of
+$X$. Therefore the agreement locus is all of $X$, and $f=g$.
+\end{solution}
+
+\exercise{11.3.H}
+\begin{solution}
+Let $V\hookrightarrow U$ be the agreement locus of $\pi$ and $\pi'$. Since
+$Z$ is separated over $S$, this is a closed subscheme of $U$. We must show
+that its defining ideal sheaf is zero.
+
+The question is local on $U$, so write $U=\operatorname{Spec}A$, with
+$A$ Noetherian, and let $I\subset A$ define $V$. The hypothesis says that
+$I$ restricts to zero on an open neighborhood of every associated point of
+$A$. If $I\ne0$, then the $A$-module $I$ has an associated prime
+$\mathfrak p$. Since $I$ is a submodule of $A$, this prime is also an
+associated prime of $A$. But $I$ is zero in a neighborhood of
+$\mathfrak p$, contradicting $\mathfrak p\in\operatorname{Supp}I$. Hence
+$I=0$, so $V=U$ and $\pi=\pi'$.
+\end{solution}
+
+\exercise{11.4.A}
+\begin{solution}
+Base change is built into the definition: any base change of a universally
+closed morphism is universally closed. For composition, if
+$X\to Y$ and $Y\to Z$ are universally closed, then after any base change
+$Z'\to Z$ the induced maps $X'\to Y'$ and $Y'\to Z'$ are closed, so their
+composition $X'\to Z'$ is closed.
+
+It remains to check locality on the target. Suppose $\{U_i\}$ is an open
+cover of $Y$ and $f^{-1}(U_i)\to U_i$ is universally closed for all $i$.
+For any base change $Y'\to Y$, the inverse images $U_i'$ cover $Y'$. If
+$C\subset X\times_YY'$ is closed, then
+$f'(C)\cap U_i'$ is the image of the closed subset
+$C\cap f'^{-1}(U_i')$ under the closed map
+$f'^{-1}(U_i')\to U_i'$, hence is closed in $U_i'$. Since closedness may
+be checked on an open cover, $f'(C)$ is closed in $Y'$. Thus $f$ is
+universally closed.
+\end{solution}
+
+\exercise{11.4.B}
+\begin{solution}
+The map $\A^1_\C\to\operatorname{Spec}\C$ is closed because the target has
+only two subsets.
+
+It is not universally closed. Base change by $\Pp^1_\C\to\operatorname{Spec}\C$
+gives the projection
+$\A^1_\C\times_\C\Pp^1_\C\to\Pp^1_\C$. With coordinate $t$ on $\A^1$ and
+homogeneous coordinates $[u:v]$ on $\Pp^1$, the closed subset
+\[
+Z=V(tu-v)\subset \A^1_\C\times\Pp^1_\C
+\]
+has image $\{[u:v]:u\ne0\}$: if $u\ne0$ there is a unique $t=v/u$, while
+if $u=0$ the equation becomes $v=0$, impossible in projective space. This
+image is $\A^1_\C\subset\Pp^1_\C$, which is not closed. Therefore
+$\A^1_\C\to\operatorname{Spec}\C$ is not universally closed, and hence is
+not proper.
+\end{solution}
+
+\exercise{11.4.C}
+\begin{solution}
+Let $W\hookrightarrow Y$ be the scheme-theoretic image of $\pi$. Since
+$\rho:Y\to Z$ is separated and $\tau:X\to Z$ is proper, Proposition
+11.4.4(e) shows that $\pi:X\to Y$ is proper. In particular $\pi$ is closed,
+and it is quasicompact.  By Corollary 9.4.5 and §9.4.6, the underlying set of
+the scheme-theoretic image is the closed set \(\pi(X)\), and
+$X\to W$ is surjective on underlying topological spaces.
+
+The morphism $W\to Z$ is separated and finite type because it is the
+composition of the closed embedding $W\hookrightarrow Y$ with the separated
+finite type morphism $Y\to Z$. It remains to prove that $W\to Z$ is
+universally closed. Let $Z'\to Z$ be any base change. Write
+$X'=X\times_ZZ'$ and $W'=W\times_ZZ'$. The map $X'\to W'$ is still
+surjective. If $C\subset W'$ is closed, then its inverse image in $X'$ is
+closed, and its image in $Z'$ is closed because $X'\to Z'$ is proper. By
+surjectivity $C$ and its inverse image have the same image in $Z'$. Hence
+the image of $C$ is closed. Thus $W\to Z$ is universally closed, and
+therefore proper.
+\end{solution}
+
+\exercise{11.4.D}
+\begin{solution}
+Take $X=\A^1_k$, $Y=\A^1_k$, $Z=\A^1_k$, and $p=q=0$. Define
+\[
+\alpha:X\times Y=\A^2_k\to Z=\A^1_k
+\]
+by the regular function $xy$. On $X\times\{0\}$ this morphism is constant
+equal to $0$. But for $q'\ne0$, the restriction to $X\times\{q'\}$ is the
+nonconstant function $x\mapsto q'x$. Thus $\alpha$ does not factor through
+the projection $X\times Y\to Y$. The failure is exactly that $\A^1_k$ is
+not proper.
+\end{solution}
+
+\exercise{11.4.E}
+\begin{solution}
+By the choice of $V$, the image of $X\times V$ under $\alpha$ lies in the
+affine open $U\subset Z$. Let $\gamma:\operatorname{Spec}K\to V$ be a
+geometric point, and let $X_K=X\times_k\operatorname{Spec}K$ be the fiber.
+Because $X$ is proper and geometrically integral, $X_K$ is connected,
+reduced, and proper over the algebraically closed field $K$.
+
+The restricted morphism $\alpha_K:X_K\to U_K$ is a morphism from such a
+scheme to an affine $K$-scheme. If $U_K=\operatorname{Spec}B$, then
+$\alpha_K$ corresponds to a $K$-algebra map
+$B\to\Gamma(X_K,\OO_{X_K})$. By the result of Section 11.4.7,
+$\Gamma(X_K,\OO_{X_K})=K$. Hence $\alpha_K$ factors through
+$\operatorname{Spec}K$, i.e. it maps $X_K$ to a single point of $U_K$ and
+therefore to a single point of $Z$.
+\end{solution}
+
+\exercise{11.4.F}
+\begin{solution}
+Let $E\hookrightarrow X\times V$ be the agreement locus of
+$\alpha|_{X\times V}$ and $\beta|_{X\times V}$. By Exercise 11.3.A, $E$ is
+a closed subscheme representing the functor of points on which the two
+morphisms agree. Exercise 11.4.E shows that for every geometric point
+$\gamma:\operatorname{Spec}K\to V$, the restriction $\alpha_K$ is constant
+on $X_K$. Since $\beta_K$ is the constant map with the same value at the
+point $p_K$, we have $\alpha_K=\beta_K$.
+
+Thus every geometric point of $X\times V$ factors through $E$. The scheme
+$X\times V$ is reduced: $X$ is geometrically reduced and $V$ is a variety.
+A closed subscheme of a reduced scheme that contains all geometric points
+has zero defining ideal. Hence $E=X\times V$, so
+$\alpha=\beta$ on $\operatorname{pr}^{-1}(V)$.
+\end{solution}
+
+\exercise{11.4.G}
+\begin{solution}
+Let $A$ be an abelian variety, and apply Corollary 11.4.13 to the inversion
+morphism $i:A\to A$. Since $i(e)=e$, the translation appearing in the
+corollary is trivial, so $i$ is a group homomorphism.
+
+For any group object, inversion satisfies
+$i(ab)=i(b)i(a)$. Since $i$ is also a homomorphism, $i(ab)=i(a)i(b)$.
+Therefore the two morphisms $A\times A\to A$ given by
+$(a,b)\mapsto i(a)i(b)$ and $(a,b)\mapsto i(b)i(a)$ agree. Applying
+inversion again gives $ab=ba$ as morphisms $A\times A\to A$. Hence the
+group law on $A$ is commutative, so $A$ is an abelian group variety.
+\end{solution}

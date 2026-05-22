@@ -1,0 +1,1611 @@
+\section{Chapter 10: Fibered Products of Schemes, and Base Change}
+
+\exercise{10.1.A}
+\begin{solution}
+Let $W$ be a scheme. By Exercise 7.3.G and the universal property of tensor
+products,
+\[
+\Hom(W,\Spec(A\otimes_C B))
+=\Hom(A\otimes_C B,\Gamma(W,\OO_W))
+\]
+is naturally the set of pairs of ring maps
+\[
+A\to \Gamma(W,\OO_W),\qquad B\to \Gamma(W,\OO_W)
+\]
+whose restrictions to $C$ agree. This is precisely
+\[
+\Hom(W,\Spec A)\times_{\Hom(W,\Spec C)}\Hom(W,\Spec B).
+\]
+The bijection is functorial in $W$, so $\Spec(A\otimes_C B)$ represents the
+fibered product functor. Hence
+\[
+\Spec(A\otimes_C B)\cong \Spec A\times_{\Spec C}\Spec B.
+\]
+Thus fibered products of affine schemes exist in the category of schemes.
+\end{solution}
+
+\exercise{10.1.B}
+\begin{solution}
+\begin{enumerate}
+\item A morphism $f:X\to Y$ gives a natural transformation
+$h_X\to h_Y$ by postcomposition: a $T$-point $g:T\to X$ is sent to
+$f\circ g:T\to Y$. Conversely, a natural transformation
+$\eta:h_X\to h_Y$ gives the morphism
+\[
+\eta_X(\id_X):X\to Y.
+\]
+These constructions are inverse: naturality applied to $g:T\to X$ says
+\[
+\eta_T(g)=\eta_T(h_X(g)(\id_X))=h_Y(g)(\eta_X(\id_X))
+=\eta_X(\id_X)\circ g.
+\]
+Thus $\Hom(X,Y)\cong \operatorname{Nat}(h_X,h_Y)$, so schemes form a full
+subcategory of the functor category.
+
+\item For $s\in F(X)$ define $\eta^s:h_X\to F$ by
+\[
+\eta^s_T(g:T\to X)=F(g)(s),
+\]
+using the contravariance of $F$. This is natural in $T$. Conversely, a natural
+transformation $\eta:h_X\to F$ gives $\eta_X(\id_X)\in F(X)$. The same
+naturality computation as in (a) shows that these constructions are inverse.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.1.C}
+\begin{solution}
+Let $F=h_X\times_{h_Z}h_Y$. For a scheme $T$ and an open cover
+$T=\bigcup T_i$, an element of $F(T)$ is a pair of morphisms
+$(a:T\to X,b:T\to Y)$ whose composites to $Z$ agree.
+
+Suppose we are given compatible local sections
+$(a_i,b_i)\in F(T_i)$. Since $h_X$ and $h_Y$ are Zariski sheaves, the $a_i$
+glue uniquely to $a:T\to X$, and the $b_i$ glue uniquely to $b:T\to Y$.
+The two composites $T\to Z$ agree locally on each $T_i$, hence agree globally
+because $h_Z$ is a sheaf. Thus $(a,b)\in F(T)$. Uniqueness follows similarly
+from uniqueness of gluing in $h_X$ and $h_Y$. Therefore $F$ is a Zariski
+sheaf.
+\end{solution}
+
+\exercise{10.1.D}
+\begin{solution}
+If $j:W\to Z$ is an open embedding, then for every $T\to Z$ the fibered product
+$T\times_Z W$ is the open subscheme $j^{-1}(T)$ of $T$. Hence
+$h_W\to h_Z$ is an open subfunctor.
+
+Conversely, suppose $h_W\to h_Z$ is an open subfunctor. Apply the definition to
+the element $\id_Z\in h_Z(Z)$. Then
+\[
+h_Z\times_{h_Z}h_W\cong h_W
+\]
+is represented by an open subscheme $U\subset Z$, and the map
+$h_W\to h_Z$ identifies with $h_U\to h_Z$. By Yoneda, $W\cong U$ over $Z$.
+Thus $W\to Z$ is an open embedding.
+\end{solution}
+
+\exercise{10.1.E}
+\begin{solution}
+\begin{enumerate}
+\item Let $h''\subset h'\subset h$ with both inclusions open subfunctors. For
+any $T\to h$, the pullback $T\times_h h'$ is represented by an open
+$U\subset T$. Then
+\[
+T\times_h h''\cong U\times_{h'}h''
+\]
+is represented by an open subscheme of $U$, hence by an open subscheme of
+$T$. Thus $h''\subset h$ is open.
+
+\item Define the intersection by the fibered product
+\[
+h'\cap h'':=h'\times_h h''.
+\]
+For any $T\to h$, if $T\times_h h'$ and $T\times_h h''$ are represented by
+open subschemes $U',U''\subset T$, then
+\[
+T\times_h(h'\times_h h'')\cong U'\cap U'',
+\]
+an open subscheme of $T$. Hence the intersection is an open subfunctor of $h$.
+
+\item For open subschemes $U,V\subset X$, the construction in (b) gives
+\[
+h_U\times_{h_X}h_V.
+\]
+For every $T\to X$ this is represented by the open subset
+$f^{-1}(U)\cap f^{-1}(V)=f^{-1}(U\cap V)$ of $T$. Therefore the intersection is
+$h_{U\cap V}$.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.1.F}
+\begin{solution}
+A $T$-point of $h_X\times_{h_Z}h_Y$ is a pair of maps
+$a:T\to X$ and $b:T\to Y$ with equal composites to $Z$. Define the pullback of
+$h_U\times_{h_W}h_V$ over this $T$-point to be
+\[
+a^{-1}(U)\cap b^{-1}(V)\subset T.
+\]
+This is open. On this open subscheme the two maps land in $U$ and $V$, and
+their common composite to $Z$ lands in $W$, so it gives a $T$-point of
+$h_U\times_{h_W}h_V$. Conversely any such lift must be defined exactly on this
+open subset. Thus $h_U\times_{h_W}h_V$ is an open subfunctor of
+$h_X\times_{h_Z}h_Y$.
+\end{solution}
+
+\exercise{10.1.G}
+\begin{solution}
+Let $T\to h_X\times_{h_Z}h_Y$ be represented by maps
+$a:T\to X$ and $b:T\to Y$ with common composite $c:T\to Z$. For each triple
+$(i,j,k)$ set
+\[
+T_{ijk}:=a^{-1}(X_{ij})\cap b^{-1}(Y_{ik}).
+\]
+Since $X_{ij}$ and $Y_{ik}$ lie over $Z_i$, this is equivalently the open part of
+$c^{-1}(Z_i)$ where $a$ lands in $X_{ij}$ and $b$ lands in $Y_{ik}$. The
+$T_{ijk}$ are open and cover $T$: first the $c^{-1}(Z_i)$ cover $T$, and on each
+of them the affine opens $X_{ij}$ and $Y_{ik}$ cover the two inverse images.
+By Exercise 10.1.F, these opens are precisely the pullbacks of
+$h_{X_{ij}}\times_{h_{Z_i}}h_{Y_{ik}}$. Hence these functors form an open cover
+of $h_X\times_{h_Z}h_Y$.
+\end{solution}
+
+\exercise{10.1.H}
+\begin{solution}
+Let $\{h_i\to h\}$ be an open cover, and let $X_i$ represent $h_i$. For each
+pair $(i,j)$, the intersection
+\[
+h_{ij}:=h_i\times_h h_j
+\]
+is an open subfunctor of both $h_i$ and $h_j$, hence is represented by open
+subschemes $X_{ij}\subset X_i$ and $X_{ji}\subset X_j$. These two schemes
+represent the same functor, so Yoneda gives a unique isomorphism
+$X_{ij}\cong X_{ji}$. On triple overlaps the two possible identifications agree,
+again by uniqueness from Yoneda. Thus the cocycle condition required for gluing
+schemes is satisfied.
+
+Glue the $X_i$ along these open subschemes, and call the resulting scheme $X$.
+We claim $h_X\cong h$. For any scheme $T$, a map $T\to X$ is the same as an
+open cover $T=\bigcup T_i$ together with maps $T_i\to X_i$ compatible on
+overlaps. Translating by the representing isomorphisms $h_{X_i}\cong h_i$, this
+is the same as compatible local sections of the Zariski sheaf $h$. Since $h$ is a
+Zariski sheaf, such local sections glue uniquely to an element of $h(T)$. This
+identification is functorial in $T$, so $h$ is represented by $X$.
+\end{solution}
+
+\exercise{10.2.A}
+\begin{solution}
+For any $B$-algebra $R$,
+\[
+\Hom_B(A\otimes_B B[t],R)
+\]
+is naturally the set of pairs consisting of a $B$-algebra map $A\to R$ and an
+element of $R$. This is the same universal property as $A[t]$ as an $A$-algebra.
+Equivalently, the natural map
+\[
+A[t]\to A\otimes_B B[t],\qquad a\mapsto a\otimes 1,\quad t\mapsto 1\otimes t
+\]
+is an isomorphism, with inverse $a\otimes f(t)\mapsto a f(t)$. Therefore
+$\Spec A[t]\cong \Spec A\times_{\Spec B}\Spec B[t]$.
+\end{solution}
+
+\exercise{10.2.B}
+\begin{solution}
+Tensor the exact sequence $I\to B\to B/I\to 0$ with $A$ over $B$. Right
+exactness gives
+\[
+I\otimes_B A\to A\to A\otimes_B B/I\to 0.
+\]
+The image of $I\otimes_B A\to A$ is the ideal generated by $\varphi(I)$, namely
+$I^e$. Hence
+\[
+A\otimes_B (B/I)\cong A/I^e.
+\]
+The isomorphism sends $a\otimes \overline b$ to $\overline{a\varphi(b)}$.
+\end{solution}
+
+\exercise{10.2.C}
+\begin{solution}
+\begin{enumerate}
+\item If $i_1:Z_1\into X$ and $i_2:Z_2\into X$ are closed embeddings, their
+scheme-theoretic intersection is
+\[
+Z_1\times_X Z_2.
+\]
+On an affine open $\Spec A\subset X$, if $Z_1$ and $Z_2$ are cut out by ideals
+$I$ and $J$, then the fibered product is
+\[
+\Spec(A/I\otimes_A A/J)\cong \Spec(A/(I+J)),
+\]
+which is exactly the previous scheme-theoretic intersection.
+
+\item A locally closed embedding factors as an open embedding followed by a
+closed embedding, or equivalently as a closed embedding into an open subscheme
+of the target. Open and closed embeddings are preserved by base change, so their
+composition is preserved by base change.
+
+\item Define
+\[
+X_1\cap\cdots\cap X_n:=X_1\times_Z\cdots\times_Z X_n.
+\]
+Induct on $n$. The case $n=2$ follows from (b), because
+$X_1\times_Z X_2\to X_2\to Z$ is a composition of locally closed embeddings.
+The induction step is identical.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.2.D}
+\begin{solution}
+First,
+\[
+A[x_1,\ldots,x_m]\otimes_A A[y_1,\ldots,y_n]
+\cong A[x_1,\ldots,x_m,y_1,\ldots,y_n]
+\]
+by repeated use of Exercise 10.2.A. Now quotienting the first factor by $I$ and
+the second by $J$ tensors the above ring by
+$A[x]/I$ and $A[y]/J$, so Exercise 10.2.B gives the quotient by the extended
+ideals generated by $I$ and $J$. Hence
+\[
+A[x_1,\ldots,x_m]/I\otimes_A A[y_1,\ldots,y_n]/J
+\cong A[x_1,\ldots,x_m,y_1,\ldots,y_n]/(I,J).
+\]
+\end{solution}
+
+\exercise{10.2.E}
+\begin{solution}
+The assertion is local on $X$, $Y$, and $\Spec A$. If
+$X=\Spec B$ and $Y=\Spec C$, with $B$ and $C$ finitely generated
+$A$-algebras, then
+\[
+X\times_A Y=\Spec(B\otimes_A C).
+\]
+If $B=A[b_1,\ldots,b_m]$ and $C=A[c_1,\ldots,c_n]$, then $B\otimes_A C$ is
+generated over $A$ by the elements $b_i\otimes 1$ and $1\otimes c_j$. Hence it
+is a finitely generated $A$-algebra. This proves the locally finite type statement.
+If $X$ and $Y$ are finite type over $A$, choose finite affine covers by such
+affines; their pairwise products give a finite affine cover of $X\times_A Y$, so
+the product is finite type over $A$.
+\end{solution}
+
+\exercise{10.2.F}
+\begin{solution}
+For a finite Galois extension $L/\Q$ inside $\overline{\Q}$,
+\[
+\overline{\Q}\otimes_{\Q}L\cong
+\prod_{\sigma\in \Hom_{\Q}(L,\overline{\Q})}\overline{\Q},
+\]
+where $a\otimes \ell$ maps to $(a\,\sigma(\ell))_\sigma$. Thus
+$\Spec(\overline{\Q}\otimes_{\Q}L)$ is the finite discrete set
+$\Hom_{\Q}(L,\overline{\Q})$.
+
+Now write $\overline{\Q}$ as the filtered colimit of its finite Galois
+subextensions $L/\Q$. Then
+\[
+\overline{\Q}\otimes_{\Q}\overline{\Q}
+\cong \varinjlim_L(\overline{\Q}\otimes_{\Q}L).
+\]
+Prime ideals of a filtered colimit are the same as compatible systems of prime
+ideals in the rings in the system, so
+\[
+\Spec(\overline{\Q}\otimes_{\Q}\overline{\Q})
+\cong \varprojlim_L \Hom_{\Q}(L,\overline{\Q}).
+\]
+A compatible system of embeddings $L\to\overline{\Q}$ is exactly an element of
+$\operatorname{Gal}(\overline{\Q}/\Q)$. Under this identification, the point
+corresponding to the identity automorphism is the compatible family of factors
+indexed by the inclusions $L\subset \overline{\Q}$.
+
+The Zariski topology is also the inverse-limit topology: the basic clopen subsets
+come from specifying the factor over some finite Galois $L$. These are precisely
+the cosets of the open subgroups
+$\operatorname{Gal}(\overline{\Q}/L)$, which form the usual profinite topology.
+\end{solution}
+
+\exercise{10.2.G}
+\begin{solution}
+The map $A\to \varphi(S)^{-1}A$ and the localization map
+$S^{-1}B\to \varphi(S)^{-1}A$ induce a natural $A$-algebra map
+\[
+A\otimes_B S^{-1}B\to \varphi(S)^{-1}A,\qquad
+a\otimes \frac b s\mapsto \frac{a\varphi(b)}{\varphi(s)}.
+\]
+Conversely, in $A\otimes_B S^{-1}B$ every $\varphi(s)\otimes 1=1\otimes s$
+is invertible, so the universal property of localization gives a map
+$\varphi(S)^{-1}A\to A\otimes_B S^{-1}B$. The two maps are inverse. Thus
+\[
+\varphi(S)^{-1}A\cong A\otimes_B S^{-1}B.
+\]
+\end{solution}
+
+\exercise{10.2.H}
+\begin{solution}
+Let $j:U\to X$ be an open embedding. For any scheme $T$, two maps
+$T\to U$ are equal if and only if their composites to $X$ are equal, because the
+underlying map to $U$ and the sheaf map are both obtained by restricting from
+$X$. Hence $j$ is a monomorphism.
+
+The same argument applies to a closed embedding $i:Z\to X$: locally on affine
+opens it is induced by a surjection $A\onto A/I$, and an $A/I$-algebra structure on
+a ring is uniquely determined by the underlying $A$-algebra structure when it
+exists.
+
+Finally, for a localization $\Spec S^{-1}A\to \Spec A$, a map
+$T\to \Spec A$ lifts to $\Spec S^{-1}A$ if and only if the images of all elements of
+$S$ are invertible on $T$, and such a lift is unique when it exists. Thus it is a
+monomorphism. Since monomorphisms are preserved by composition, any
+composition of these examples is again a monomorphism.
+\end{solution}
+
+\exercise{10.2.I}
+\begin{solution}
+For affine space this is the definition:
+\[
+\A_A^n=\Spec A[x_1,\ldots,x_n]
+\cong \Spec A\times_{\Spec\Z}\Spec\Z[x_1,\ldots,x_n].
+\]
+For projective space, cover $\Pp^n_{\Z}$ by the standard affine opens
+$D_+(x_i)\cong \Spec \Z[x_0/x_i,\ldots,x_n/x_i]$. Base changing by
+$\Spec A\to\Spec\Z$ gives
+\[
+D_+(x_i)\times_{\Spec\Z}\Spec A
+\cong \Spec A[x_0/x_i,\ldots,x_n/x_i],
+\]
+the standard affine opens of $\Pp_A^n$. The transition maps are the usual ones,
+because they are obtained by the same localizations. Therefore the base changed
+scheme is glued from the standard affine cover of $\Pp_A^n$, and
+\[
+\Pp_A^n\cong \Pp_{\Z}^n\times_{\Spec\Z}\Spec A.
+\]
+\end{solution}
+
+\exercise{10.2.J}
+\begin{solution}
+The map $X_\ell:=X\times_k\Spec\ell\to X$ is surjective by Exercise 10.4.G. If
+$\pi_\ell=\rho_\ell$, then $\pi$ and $\rho$ agree on the image of the underlying
+set of $X_\ell$, hence agree on points of $X$.
+
+It remains to check equality on structure sheaves. This is local on $X$ and $Y$,
+so reduce to $X=\Spec A$ and $Y=\Spec B$. Then $\pi$ and $\rho$ correspond to
+$k$-algebra maps $u,v:B\to A$. The equality after base change says
+\[
+u\otimes 1=v\otimes 1:B\otimes_k\ell\to A\otimes_k\ell.
+\]
+For each $b\in B$, $(u(b)-v(b))\otimes 1=0$. The natural map
+$A\to A\otimes_k\ell$ is injective, because $\ell$ is a nonzero free, hence
+faithfully flat, $k$-module. Thus $u(b)=v(b)$ for all $b$, so $\pi=\rho$.
+\end{solution}
+
+\exercise{10.2.K}
+\begin{solution}
+The assertion is local on the target. Since $\pi$ is affine, reduce to
+$Y=\Spec B$ and $X=\Spec A$, with $\pi$ induced by a $k$-algebra map
+$B\to A$. The base change is induced by
+\[
+B\otimes_k\ell\to A\otimes_k\ell.
+\]
+The morphism $\pi$ is a closed embedding if and only if $B\to A$ is surjective.
+Surjectivity is preserved by tensoring, so one direction is immediate. Conversely,
+if $B\otimes_k\ell\to A\otimes_k\ell$ is surjective, then its cokernel is
+$\operatorname{coker}(B\to A)\otimes_k\ell$. Since $\ell/k$ is faithfully flat, this
+vanishes only if $\operatorname{coker}(B\to A)=0$. Hence $B\to A$ is
+surjective, and $\pi$ is a closed embedding.
+\end{solution}
+
+\exercise{10.2.L}
+\begin{solution}
+Let $S_x=k[x]\setminus\{0\}$ and $S_y=k[y]\setminus\{0\}$. Then
+\[
+k(x)\otimes_k k(y)\cong (S_xS_y)^{-1}k[x,y],
+\]
+the localization obtained by inverting all nonzero polynomials in $x$ alone and
+all nonzero polynomials in $y$ alone. This is a nonzero localization of the domain
+$k[x,y]$, hence is a domain. Thus $(0)$ is the unique minimal prime.
+
+The other prime ideals correspond to prime ideals $P\subset k[x,y]$ avoiding
+$S_xS_y$. A maximal ideal cannot avoid $S_xS_y$: by Zariski's lemma, in
+$k[x,y]/P$ the images of $x$ and $y$ are algebraic over $k$, so $P$ contains a
+nonzero polynomial in $x$ and also one in $y$. Therefore every nonzero prime
+surviving the localization has height one. Since $k[x,y]$ is a UFD, such primes
+are principal, say $(f)$ with $f$ irreducible. Avoiding $S_x$ and $S_y$ means that
+$f$ is not a polynomial in $x$ alone and not a polynomial in $y$ alone; equivalently
+$f$ genuinely involves both variables. These are exactly the remaining primes.
+\end{solution}
+
+\exercise{10.2.M}
+\begin{solution}
+As in Exercise 10.2.L,
+\[
+\Q(t)\otimes_{\Q}\C\cong S^{-1}\C[t],
+\qquad S=\Q[t]\setminus\{0\}.
+\]
+Closed points of $\Spec S^{-1}\C[t]$ correspond to maximal ideals $(t-z)$ of
+$\C[t]$ avoiding $S$. Such an ideal avoids $S$ exactly when no nonzero polynomial
+with rational coefficients vanishes at $z$, i.e. exactly when $z$ is transcendental
+over $\Q$. Hence the closed points are naturally indexed by the transcendental
+complex numbers.
+\end{solution}
+
+\exercise{10.3.A}
+\begin{solution}
+Let $f:Y\to Z$ be continuous and let $X=\{p\}$ with its map to $Z$. The
+topological fiber product has underlying set
+\[
+\{(p,y)\in \{p\}\times Y:f(y)=p\},
+\]
+which is naturally $f^{-1}(p)$. Its topology is the subspace topology from
+$\{p\}\times Y$, hence the usual induced topology on the fiber.
+
+For the more general statement, a point of the fiber of $X\times_ZY\to X$ above
+$p\in X$ is a pair $(p,y)$ with $\pi(y)=\tau(p)$, so it is naturally a point of the
+fiber of $Y\to Z$ above $\tau(p)$. The topologies agree by the same subspace
+topology argument.
+\end{solution}
+
+\exercise{10.3.B}
+\begin{solution}
+The question is local on $Y$, so let $Y=\Spec B$, let $p\subset B$ be the prime
+corresponding to the point, and work over an affine open $X=\Spec A$ mapping to
+$Y$. The scheme-theoretic fiber is
+\[
+\Spec(A\otimes_B\kappa(p))
+\cong \Spec(S^{-1}A/pS^{-1}A),
+\qquad S=B\setminus p.
+\]
+Prime ideals of this ring are exactly prime ideals $q\subset A$ such that
+$q\cap B=p$. These are precisely the points of $X$ mapping to $p$. The
+identification is compatible with localization on $X$, so it glues and gives the
+claimed natural identification of topological spaces.
+\end{solution}
+
+\exercise{10.3.C}
+\begin{solution}
+The fiber of $X\times_ZY\to X$ over $p$ is
+\[
+\Spec\kappa(p)\times_X(X\times_ZY).
+\]
+By associativity of fibered products this is canonically
+\[
+\Spec\kappa(p)\times_ZY.
+\]
+Let $q=\tau(p)$. The fiber of $Y\to Z$ over $q$ is
+$\Spec\kappa(q)\times_ZY$, and the morphism $p\to q$ induces
+$\Spec\kappa(p)\to \Spec\kappa(q)$. Therefore
+\[
+\Spec\kappa(p)\times_ZY
+\cong
+\Spec\kappa(p)\times_{\Spec\kappa(q)}
+(\Spec\kappa(q)\times_ZY),
+\]
+which is exactly the base change to $p$ of the fiber of $Y\to Z$ over $q$.
+\end{solution}
+
+\exercise{10.3.D}
+\begin{solution}
+The fiber over a prime of $\Spec\Z$ is computed by tensoring
+$\Z[i]\cong \Z[t]/(t^2+1)$ with the residue field.
+
+Over the generic point $(0)$ the fiber is
+\[
+\Spec(\Q[t]/(t^2+1))=\Spec\Q(i),
+\]
+a single reduced point of degree $2$ over $\Q$.
+
+Over $(2)$ the fiber is
+\[
+\Spec(\mathbb F_2[t]/(t^2+1))
+=\Spec(\mathbb F_2[t]/(t+1)^2),
+\]
+a single nonreduced point.
+
+For an odd prime $p\equiv 1\pmod 4$, $-1$ is a square modulo $p$, so
+\[
+\mathbb F_p[t]/(t^2+1)\cong \mathbb F_p\times \mathbb F_p,
+\]
+and the fiber is two reduced $\mathbb F_p$-points.
+
+For $p\equiv 3\pmod 4$, $t^2+1$ is irreducible over $\mathbb F_p$, so the fiber
+is
+\[
+\Spec \mathbb F_{p^2},
+\]
+a single reduced point of degree $2$ over $\mathbb F_p$.
+\end{solution}
+
+\exercise{10.3.E}
+\begin{solution}
+Write the two copies of $X$ as $\Spec k[s]$ and $\Spec k[t]$. Then
+\[
+X\times_YX=\Spec(k[s]\otimes_{k[u]}k[t])
+=\Spec k[s,t]/(s^2-t^2).
+\]
+If $\operatorname{char}k\neq 2$, then
+\[
+s^2-t^2=(s-t)(s+t),
+\]
+so the two closed subschemes $s=t$ and $s=-t$ are the two irreducible
+components. If $\operatorname{char}k=2$, then $s^2-t^2=(s-t)^2$, so the
+fibered product has one irreducible component, with a nonreduced scheme
+structure.
+\end{solution}
+
+\exercise{10.3.F}
+\begin{solution}
+Let $B=\operatorname{Bl}_{(0,0)}\A_k^2\subset \A_k^2\times\Pp_k^1$ be cut out by
+$xv=yu$.
+
+For a closed point $[a:b]\in\Pp_k^1$, the fiber over $[a:b]$ is the closed
+subscheme of $\A_k^2$ cut out by
+\[
+xb=ya.
+\]
+Thus it is the line through the origin with homogeneous direction $[a:b]$.
+
+Consider the projection $B\to \A_k^2$. On the chart $u\neq 0$, put
+$\lambda=v/u$. The equation is $y=x\lambda$, so this chart is
+$\Spec k[x,\lambda]$, mapping to $\A^2$ by $(x,\lambda)\mapsto (x,x\lambda)$.
+Over $x\neq 0$ the inverse is $\lambda=y/x$. On the chart $v\neq 0$, put
+$\mu=u/v$. The equation is $x=y\mu$, and over $y\neq 0$ the inverse is
+$\mu=x/y$. These two opens cover the complement of the origin in $\A^2$, so
+$B\to\A^2$ is an isomorphism away from $(0,0)$.
+
+The fiber over $(0,0)$ is
+\[
+\{(0,0)\}\times \Pp_k^1\cong \Pp_k^1.
+\]
+On the chart $u\neq 0$, its ideal is $(x,y)=(x,x\lambda)=(x)$ in
+$k[x,\lambda]$; on the chart $v\neq 0$, its ideal is $(y)$. In both charts the
+defining equation is a nonzerodivisor. Hence the exceptional fiber is an effective
+Cartier divisor.
+\end{solution}
+
+\exercise{10.3.G}
+\begin{solution}
+It suffices to work near each generic point of $Y$. Since $Y$ is reduced and
+locally Noetherian, after replacing $Y$ by a sufficiently small affine neighborhood
+of a chosen generic point we may assume $Y=\Spec B$ with $B$ an integral
+domain. Since $\pi$ is affine and finite type, write $X=\Spec A$ with
+\[
+A=B[x_1,\ldots,x_n]/I.
+\]
+Let $K=K(B)$. By generic finiteness, $A\otimes_BK$ is a finite-dimensional
+$K$-vector space. Hence each $x_i$ is algebraic over $K$, so choose a monic
+polynomial $f_i(T)\in K[T]$ with $f_i(x_i)=0$ in $A\otimes_BK$.
+
+Invert one nonzero element $b\in B$ clearing all denominators of the coefficients
+of all $f_i$. Replacing $B$ by $B_b$, assume $f_i(T)\in B[T]$. The equality
+$f_i(x_i)=0$ in $A\otimes_BK$ means that $f_i(x_i)$ is killed by some nonzero
+element of $B$. Invert the product of these finitely many elements. Then
+$f_i(x_i)=0$ already in $A$ for all $i$.
+
+Thus, after shrinking around the chosen generic point, every generator $x_i$ of
+$A$ is integral over $B$. Since $A$ is generated by finitely many integral elements
+over $B$, it is a finite $B$-module. Therefore $\pi$ is finite on an open
+neighborhood of each generic point of $Y$.
+\end{solution}
+
+\exercise{10.3.H}
+\begin{solution}
+First suppose $X=\Spec A$ is affine and
+\[
+A=B[y_1,\ldots,y_n]/(f_1,\ldots,f_r).
+\]
+Only finitely many elements of $B$ occur as coefficients of the $f_i$. Introduce
+indeterminates $c_1,\ldots,c_N$ over $\Z$, one for each such coefficient, and let
+$f_i'$ be the polynomial over $\Z[c_1,\ldots,c_N]$ obtained by replacing each
+coefficient by the corresponding $c_j$. Set
+\[
+X'=\Spec \Z[c_1,\ldots,c_N][y_1,\ldots,y_n]/(f_1',\ldots,f_r').
+\]
+The chosen coefficients define a map
+$\rho:\Spec B\to\Spec\Z[c_1,\ldots,c_N]$, and by construction
+\[
+X\cong X'\times_{\Spec\Z[c_1,\ldots,c_N]}\Spec B.
+\]
+The morphism $X'\to\Spec\Z[c_1,\ldots,c_N]$ is finite type, hence finitely
+presented because the target is Noetherian.
+
+For general finitely presented $X\to\Spec B$, choose a finite affine open cover
+$X=\bigcup U_i$ such that the intersections $U_i\cap U_j$ are covered by
+finitely many affine opens. Finite presentation ensures that the coordinate rings
+of the $U_i$, the affine opens in the intersections, and all restriction maps are
+described using finitely many generators, finitely many relations, and finitely
+many coefficients from $B$. Introduce variables for this finite set of coefficients
+and impose the finitely many algebraic identities expressing the restrictions and
+the cocycle compatibilities. Over the resulting affine scheme
+$S'=\Spec\Z[x_1,\ldots,x_N]$ we obtain a finitely presented scheme $X'\to S'$,
+glued from the corresponding affine pieces. Pulling back along the coefficient map
+$\Spec B\to S'$ recovers the original affine pieces, their overlaps, and their gluing;
+hence recovers $X$. This gives the desired Cartesian diagram.
+\end{solution}
+
+\exercise{10.3.I}
+\begin{solution}
+\begin{enumerate}
+\item Write $A=B[x_1,\ldots,x_n]/(f_1,\ldots,f_r)$. By the affine case of
+Exercise 10.3.H, there are a finite type morphism
+$X'\to S'=\Spec\Z[c_1,\ldots,c_N]$ and a map $\Spec B\to S'$ such that
+$\Spec A\cong X'\times_{S'}\Spec B$. Since $S'$ is Noetherian, Chevalley's
+Theorem 8.4.2 says that the image of $X'\to S'$ is a finite union of locally closed
+subsets. The image of $\Spec A\to\Spec B$ is the inverse image of this subset:
+over a point $b\in\Spec B$, the fiber is obtained from the corresponding fiber of
+$X'\to S'$ by extension of residue fields, and a nonzero algebra remains nonzero
+after field extension. Inverse images of locally closed subsets are locally closed,
+so the image is a finite union of locally closed subsets of $\Spec B$.
+
+\item Cover the quasicompact scheme $Y$ by finitely many affine opens $V_i$.
+Since $\pi$ is quasicompact, each $\pi^{-1}(V_i)$ is quasicompact, and we may
+cover it by finitely many affine opens $U_{ij}$. The restrictions
+$U_{ij}\to V_i$ are of the form treated in (a), so each image is a finite union of
+locally closed subsets of $V_i$, hence of $Y$. The image $\pi(X)$ is the finite
+union of all these images.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.4.A}
+\begin{solution}
+Closed embeddings contain all isomorphisms, are closed under composition, are
+preserved by base change by Exercise 10.2.B, and are local on the target because
+being cut out by a quasicoherent ideal sheaf can be checked on an open cover of
+the target.
+
+Locally closed embeddings are compositions of open and closed embeddings.
+Open embeddings and closed embeddings both satisfy the same four conditions,
+and these conditions are preserved under composition. Hence locally closed
+embeddings are also reasonable.
+\end{solution}
+
+\exercise{10.4.B}
+\begin{solution}
+\begin{enumerate}
+\item The projection $X\times_ZY\to Y$ is the base change of the locally closed
+embedding $X\to Z$, hence is locally closed. The composition
+$X\times_ZY\to Y\to Z$ is therefore a composition of locally closed embeddings,
+so it is locally closed.
+
+\item If $U,V\subset Z$ are open subschemes, then $U\times_ZV$ is represented
+by the open subscheme $U\cap V$. If $X,Y\subset Z$ are closed subschemes, then
+on $\Spec A\subset Z$, with ideals $I$ and $J$, the fibered product is
+$\Spec A/(I+J)$, the usual scheme-theoretic intersection. Thus this definition
+agrees with the earlier open and closed cases.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.4.C}
+\begin{solution}
+The assertion is local on the target. Suppose $Z\subset X=\Spec A$ is cut out by
+a single element $f\in A$, and let $\Spec B\to \Spec A$ be any morphism. Then
+the pullback is
+\[
+\Spec(B\otimes_A A/(f))\cong \Spec(B/(fB)),
+\]
+which is again cut out by one equation. Hence locally principal closed subschemes
+pull back to locally principal closed subschemes.
+\end{solution}
+
+\exercise{10.4.D}
+\begin{solution}
+Let $f:X\to Y$ and $Y'\to Y$ be morphisms, and write
+$X'=X\times_YY'$.
+
+\begin{enumerate}
+\item If $f$ is quasicompact, cover an affine open $V'\subset Y'$ by its image in
+an affine open $V\subset Y$. The inverse image of $V'$ in $X'$ is
+$f^{-1}(V)\times_VV'$. Since $f^{-1}(V)$ is quasicompact, choose a finite affine
+cover; after base change these affines give a finite affine cover. Hence
+$X'\to Y'$ is quasicompact.
+
+\item If $f$ is affine, then over $V=\Spec A\subset Y$ we have
+$f^{-1}(V)=\Spec B$. For $V'=\Spec A'\to V$,
+\[
+f'^{-1}(V')=\Spec(B\otimes_AA'),
+\]
+so $f'$ is affine.
+
+\item A finite morphism is affine, and locally corresponds to a finite ring map
+$A\to B$. After base change this becomes $A'\to B\otimes_AA'$, which is finite
+as an $A'$-module.
+
+\item An integral morphism is affine, and locally corresponds to an integral ring
+map $A\to B$. If $b\in B$ satisfies a monic polynomial over $A$, then
+$b\otimes 1\in B\otimes_AA'$ satisfies the base changed monic polynomial over
+$A'$. Thus $A'\to B\otimes_AA'$ is integral.
+
+\item If $B$ is a finitely generated $A$-algebra, then $B\otimes_AA'$ is generated
+as an $A'$-algebra by the images of the same generators. Thus locally finite type
+is preserved.
+
+\item Combine (a) and (e): finite type means quasicompact and locally finite type.
+
+\item If $B$ is a finitely presented $A$-algebra,
+$B=A[x_1,\ldots,x_n]/(g_1,\ldots,g_r)$, then
+\[
+B\otimes_AA'\cong A'[x_1,\ldots,x_n]/(g_1',\ldots,g_r'),
+\]
+so it is finitely presented over $A'$. Hence locally finite presentation is preserved.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.4.E}
+\begin{solution}
+Each property contains isomorphisms and is preserved by base change by
+Exercise 10.4.D. It remains to note composition and locality on the target.
+
+Quasicompact morphisms are closed under composition, and quasicompactness can
+be checked after an open cover of the target. Affine morphisms are closed under
+composition because the inverse image of an affine is affine, and affineness is
+local on the target. Finite and integral morphisms are affine morphisms whose
+corresponding ring maps are finite or integral; finite and integral ring maps are
+closed under composition and can be checked after localizing on the target.
+Locally finite type and locally finite presentation are local on source and target
+by definition and are closed under composition by composing finite sets of
+generators and relations. Finite type is quasicompact plus locally finite type, so it
+has the same properties.
+\end{solution}
+
+\exercise{10.4.F}
+\begin{solution}
+\begin{enumerate}
+\item Finite type is preserved by base change. It remains to show that the fibers
+of the base change are finite. Let $y'\in Y'$ map to $y\in Y$, and let $k=\kappa(y')$.
+The fiber of $X\times_YY'\to Y'$ over $y'$ is
+\[
+X_y\times_{\Spec\kappa(y)}\Spec k.
+\]
+Since $X\to Y$ is quasifinite, $X_y$ is a finite set and is finite type over the field
+$\kappa(y)$. By Exercise 8.4.D, $X_y\to\Spec\kappa(y)$ is finite. Its base change
+to $k$ is finite, and therefore has finitely many points. Hence the base change is
+quasifinite.
+
+\item Quasifinite morphisms contain isomorphisms and are preserved by base
+change by (a). They are local on the target because finite type and the condition
+that every fiber be finite are both local on the target. They are closed under
+composition: finite type morphisms compose, and the fiber over a point of the
+target of a composite is a finite union of finite fibers.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.4.G}
+\begin{solution}
+\begin{enumerate}
+\item Let $f:Y\to Z$ be surjective and let $X\to Z$ be any morphism. For
+$x\in X$, let $z$ be its image in $Z$. Choose $y\in Y$ mapping to $z$. The fiber
+of $X\times_ZY\to X$ over $x$ contains the scheme
+\[
+\Spec\bigl(\kappa(x)\otimes_{\kappa(z)}\kappa(y)\bigr).
+\]
+If $k_1$ and $k_2$ are fields containing a common field $k_3$, then
+$k_1\otimes_{k_3}k_2$ is nonzero: choose a $k_3$-basis of $k_1$ containing $1$,
+so $k_1\otimes_{k_3}k_2$ is a direct sum of copies of $k_2$ as a $k_2$-vector
+space. By Zorn's Lemma every nonzero ring has a maximal ideal, so the tensor
+product has a prime ideal and the displayed fiber is nonempty. Thus
+$X\times_ZY\to X$ is surjective.
+
+\item Surjective morphisms contain isomorphisms, are closed under composition,
+are preserved by base change by (a), and are local on the target because a map is
+surjective if and only if its restrictions over an open cover of the target are
+surjective.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.4.H}
+\begin{solution}
+As stated without the intended hypothesis that \(k\) is algebraically closed, the
+claim is false: \(\Spec\C\times_{\Spec\R}\Spec\C\cong\Spec(\C\otimes_\R\C)\) is
+not integral.  Under the hypothesis indicated in the surrounding text, namely
+that \(k\) is algebraically closed, finite type was proved in Exercise 10.2.E. It
+remains to show integrality. This is local on $X$ and $Y$, so reduce to
+$X=\Spec A$ and $Y=\Spec B$, where $A$ and $B$ are finitely generated integral
+$k$-algebras.
+
+We show that $A\otimes_kB$ is a domain. Let
+\[
+\alpha=\sum_i a_i\otimes b_i,\qquad
+\beta=\sum_j a'_j\otimes b'_j
+\]
+be nonzero, with the $b_i$ linearly independent over $k$ and the $b'_j$ linearly
+independent over $k$. Choose the expressions so that $a_1\neq 0$ and
+$a'_1\neq 0$. Then $D(a_1a'_1)\subset \Spec A$ is nonempty. By the weak
+Nullstellensatz, it contains a maximal ideal $\mathfrak m$ with residue field $k$.
+Reducing modulo $\mathfrak m$ sends $\alpha$ and $\beta$ to nonzero elements
+of $B$, because the coefficients of $b_1$ and $b'_1$ remain nonzero. If
+$\alpha\beta=0$ in $A\otimes_kB$, then after reduction modulo $\mathfrak m$ we
+get a product of two nonzero elements of the domain $B$ equal to zero, a
+contradiction. Hence $A\otimes_kB$ is a domain.
+\end{solution}
+
+\exercise{10.5.A}
+\begin{solution}
+Let $K=k(u)$ and $F=k(u^p)\subset K$. Then
+\[
+K\otimes_FK\cong K[v]/(v^p-u^p)=K[v]/(v-u)^p.
+\]
+Thus $v-u$ is a nonzero nilpotent element. The morphism
+$\Spec K\to \Spec F$ has reduced source and reduced fiber, but after base
+change by $\Spec K\to\Spec F$ its source is
+$\Spec(K\otimes_FK)$, which is nonreduced. Hence reducedness of fibers is not
+preserved by arbitrary pullback.
+\end{solution}
+
+\exercise{10.5.B}
+\begin{solution}
+Let $f:X\to Y$ have connected, irreducible, integral, or reduced geometric fibers,
+and let $Y'\to Y$ be any morphism. A geometric point of $Y'$ is a morphism
+$\Spec K\to Y'$ with $K$ algebraically closed. The geometric fiber of
+$X\times_YY'\to Y'$ over this point is
+\[
+(X\times_YY')\times_{Y'}\Spec K\cong X\times_Y\Spec K,
+\]
+which is the geometric fiber of $X\to Y$ over the composite
+$\Spec K\to Y$. Therefore it has the same property. This proves preservation
+under base change for all four listed properties.
+\end{solution}
+
+\exercise{10.5.C}
+\begin{solution}
+Let $\Spec K\to \Spec\R$ be a geometric point, so $K$ is algebraically closed and
+contains an image of $\R$. Then
+\[
+\C\otimes_{\R}K\cong K[t]/(t^2+1).
+\]
+Since $K$ is algebraically closed of characteristic $0$, $t^2+1=(t-i)(t+i)$ with
+distinct roots in $K$. Hence
+\[
+K[t]/(t^2+1)\cong K\times K.
+\]
+Thus every geometric fiber consists of two reduced points. In particular
+$\Spec\C$ is geometrically reduced over $\R$, but it is not geometrically
+irreducible over $\R$.
+\end{solution}
+
+\exercise{10.5.D}
+\begin{solution}
+\begin{enumerate}
+\item Let $k=\mathbb F_p(s)$ and let $L=k(\alpha)$ with $\alpha^p=s$. Then
+$\Spec L$ is reduced, but
+\[
+L\otimes_kL\cong L[t]/(t-\alpha)^p
+\]
+is nonreduced, so $\Spec L$ is not geometrically reduced over $k$.
+
+\item $\Spec\C$ is connected over $\R$, but after base change to $\C$ it becomes
+$\Spec(\C\otimes_{\R}\C)\cong \Spec(\C\times\C)$, which is disconnected.
+
+\item The same example $\Spec\C$ over $\R$ is integral, but its base change to
+$\C$ is $\Spec(\C\times\C)$, which is not integral.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.5.E}
+\begin{solution}
+A geometric point of $\A^1_{\Q}$ is a map $\Spec K\to \Spec\Q[x]$ with $K$
+algebraically closed; it is determined by the image $a\in K$ of $x$. The fiber of
+the parabola $\Spec\Q[y]\to\Spec\Q[x]$, $x\mapsto y^2$, over this point is
+\[
+\Spec K[y]/(y^2-a).
+\]
+If $a\neq 0$, then $y^2-a$ has two distinct roots in the algebraically closed field
+$K$ of characteristic $0$, so the fiber is two reduced $K$-points. If $a=0$, then
+the fiber is
+\[
+\Spec K[y]/(y^2),
+\]
+a single nonreduced point. Thus the geometric fibers are two points except over
+the geometric points lying above $0=[(x)]$.
+\end{solution}
+
+\exercise{10.5.F}
+\begin{solution}
+\begin{enumerate}
+\item The map $A\to A\otimes_FE$, $a\mapsto a\otimes 1$, is injective because
+$E$ is a nonzero free, hence faithfully flat, $F$-module. Equivalently, after
+choosing an $F$-basis of $E$ containing $1$, the tensor product is a direct sum of
+copies of $A$ and this map is inclusion into one summand.
+
+\item If $X_K$ were disconnected for some field $K/k$, then after base change to
+an algebraic closure $\overline K$ the inverse images of the two open-and-closed
+pieces would disconnect $X_{\overline K}$. Thus $(C_{K=\overline K})$ implies
+$(C_K)$. The implication $(C_{\overline k})\Rightarrow (C_{k^s})$ follows because
+$X_{\overline k}\to X_{k^s}$ is surjective, and the image of a connected space is
+connected.
+
+\item The same argument works for irreducibility: if $X_K$ were reducible, then
+the surjective base change $X_{\overline K}\to X_K$ would also be reducible.
+Thus $(I_{K=\overline K})$ implies $(I_K)$, and
+$(I_{\overline k})$ implies $(I_{k^s})$.
+
+\item If $X_K$ is nonreduced, then on some affine open there is a nonzero
+nilpotent. By (a), this nilpotent remains nonzero after any field extension, so
+$X_{\overline K}$ is nonreduced. Hence $(R_{K=\overline K})$ implies $(R_K)$.
+Similarly, since $k^p\subset \overline k$ and field extension is faithfully flat,
+reducedness of $X_{\overline k}$ implies reducedness of $X_{k^p}$.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.5.G}
+\begin{solution}
+Let $V=H^0(\Pp_k^2,\OO(4))$, so quartics are parametrized by $\Pp(V)\cong
+\Pp_k^{14}$. Over an algebraic closure, a plane quartic is geometrically integral
+exactly when its defining homogeneous quartic is irreducible. The reducible
+quartics are the union, for $d=1,2,3$, of the images of the multiplication maps
+\[
+\Pp(H^0(\Pp^2,\OO(d)))\times
+\Pp(H^0(\Pp^2,\OO(4-d)))\longrightarrow \Pp(V).
+\]
+These maps are projective, hence have closed images. Therefore the complement
+of their union is open, and it is precisely the locus of geometrically integral
+quartic curves.
+
+The word ``geometrically'' is necessary because integrality of fibers is not stable
+under field extension. Over a non-algebraically closed field, an irreducible quartic
+may factor after extending scalars. Even when $k$ is algebraically closed, points of
+$\Pp_k^{14}$ need not have residue field $k$; geometric integrality asks that the
+fiber remain integral after passing from that residue field to an algebraic closure,
+which is the base-change-stable condition.
+\end{solution}
+
+\exercise{10.5.H}
+\begin{solution}
+\begin{enumerate}
+\item Suppose $x\in E$ is transcendental over $F$. Then $E$ is an extension of
+$F(x)$, so $\Spec E\to \Spec F(x)$ is surjective. Base change the diagram by
+$\Spec F(y)\to \Spec F$. By Exercise 10.2.L,
+\[
+\Spec(F(x)\otimes_FF(y))
+\]
+has more than one point. Since surjectivity is preserved by base change, the
+corresponding base change of $\Spec E\to\Spec F$ has at least two points over the
+unique point of $\Spec F(y)$. Thus $\Spec E\to\Spec F$ is not universally
+injective.
+
+\item Let $x\in E\setminus F$ be algebraic and separable over $F$, with minimal
+polynomial $m(t)$. Base change $\Spec E\to\Spec F$ by
+$\Spec F[t]/(m(t))\to\Spec F$. The resulting source contains
+\[
+\Spec(E\otimes_FF[t]/(m(t)))=\Spec(E[t]/(m(t))).
+\]
+Since $m$ has the root $x$ in $E$, write $m(t)=(t-x)g(t)$ in $E[t]$. Separability
+gives $g(x)=m'(x)\neq 0$, so $(t-x)$ and $g(t)$ are coprime; and $g$ has positive
+degree because $x\notin F$. Hence
+\[
+E[t]/(m(t))\cong E[t]/(t-x)\times E[t]/(g(t))
+\]
+has at least two prime ideals. Thus this base change is not injective on points, so
+$\varphi$ is not universally injective.
+
+\item Suppose $E/F$ is purely inseparable, and let $E'/F$ be any field extension.
+For a finite purely inseparable subextension $F\subset L\subset E$, built by
+adjoining elements whose $p^n$th powers lie in the previous field, the ring
+$L\otimes_FE'$ has exactly one prime: at each simple step it is a quotient of a
+polynomial ring by a polynomial of the form $T^{p^n}-a$, which has only one
+irreducible factor over any field extension. Passing to the filtered colimit over all
+such $L$, primes are compatible systems of primes in the finite stages. Hence
+$E\otimes_FE'$ has precisely one prime.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.5.I}
+\begin{solution}
+Assume first that $\pi$ is universally injective. Then $\pi$ itself is injective. For
+$p\in X$, let $q=\pi(p)$. The morphism of fields
+$\kappa(q)\subset \kappa(p)$ gives $\Spec\kappa(p)\to\Spec\kappa(q)$. If this
+extension were not purely inseparable, Exercise 10.5.H would give a field
+extension of $\kappa(q)$ after which the base change of this one-point fiber has
+more than one point. The same field extension is a base change of $\pi$, violating
+universal injectivity. Thus every $\kappa(p)/\kappa(q)$ is purely inseparable.
+
+Conversely, suppose $\pi$ is injective and all residue field extensions
+$\kappa(p)/\kappa(\pi(p))$ are purely inseparable. Let $Y'\to Y$ be any base
+change, and suppose two points of $X':=X\times_YY'$ map to the same point
+$y'\in Y'$. Their images in $X$ map to the same point of $Y$, hence are equal to
+some $p\in X$ by injectivity of $\pi$. Therefore both points lie in
+\[
+\Spec\bigl(\kappa(p)\otimes_{\kappa(\pi(p))}\kappa(y')\bigr).
+\]
+By Exercise 10.5.H(c), this scheme has exactly one point because
+$\kappa(p)/\kappa(\pi(p))$ is purely inseparable. Thus the two points are equal,
+so every base change of $\pi$ is injective.
+\end{solution}
+
+\exercise{10.5.J}
+\begin{solution}
+Given a point $x\in X$, take the union of all connected subsets of $X$ containing
+$x$. Any finite collection of these subsets has nonempty intersection, since all
+contain $x$, so their union is connected. This union is maximal among connected
+subsets, hence is a connected component containing $x$.
+
+If $C$ is a connected component, then its closure $\overline C$ is connected:
+otherwise a separation of $\overline C$ would restrict to a separation of the dense
+subset $C$. By maximality of $C$, we have $\overline C=C$. Hence connected
+components are closed.
+\end{solution}
+
+\exercise{10.5.K}
+\begin{solution}
+Let $\varphi:X\to Y$ be open with nonempty connected fibers. First suppose
+$D\subset Y$ is connected. If $\varphi^{-1}(D)=U\coprod V$ were a separation,
+then $\varphi(U)$ and $\varphi(V)$ would be disjoint open subsets of $D$, because
+$\varphi$ is open and a connected fiber cannot meet both $U$ and $V$. They cover
+$D$ because the fibers are nonempty, contradicting connectedness. Thus
+$\varphi^{-1}(D)$ is connected.
+
+Now if $D$ is a connected component of $Y$, then $\varphi^{-1}(D)$ is connected
+and is maximal connected in $X$: any larger connected subset maps into a
+connected subset of $Y$ meeting $D$, hence still contained in $D$. Thus
+$D\mapsto \varphi^{-1}(D)$ gives a map from connected components of $Y$ to
+connected components of $X$.
+
+Conversely, if $C$ is a connected component of $X$, then $\varphi(C)$ is
+connected, hence lies in a unique connected component $D$ of $Y$, and by the
+previous paragraph $C\subset \varphi^{-1}(D)$. Maximality gives
+$C=\varphi^{-1}(D)$. Thus the correspondence is bijective.
+\end{solution}
+
+\exercise{10.5.L}
+\begin{solution}
+If $X=X_0\coprod X_1$ is a separation by nonempty open-and-closed subsets, define
+$e\in \Gamma(X,\OO_X)$ by $e|_{X_0}=0$ and $e|_{X_1}=1$. This is a nontrivial
+idempotent.
+
+Conversely, let $e\in\Gamma(X,\OO_X)$ satisfy $e^2=e$, with $e\neq 0,1$. Set
+\[
+X_0=V(e),\qquad X_1=V(1-e).
+\]
+On any affine open $\Spec A$, an idempotent $e\in A$ gives
+\[
+\Spec A=D(e)\coprod D(1-e)=V(1-e)\coprod V(e).
+\]
+Thus $X_0$ and $X_1$ are open and closed, disjoint, and cover $X$. Since
+$e$ is not $0$ or $1$, both are nonempty. Hence $X$ is disconnected.
+\end{solution}
+
+\exercise{10.5.M}
+\begin{solution}
+Consider the projection
+\[
+p:\Spec(A\otimes_kB)\to \Spec B.
+\]
+It is the base change of $\Spec A\to \Spec k$, so it is open by Fact 10.5.6. It is
+surjective: for a point $q\in\Spec B$, the fiber is
+\[
+\Spec(A\otimes_k\kappa(q)),
+\]
+and this ring is nonzero because $A$ is a nonzero $k$-vector space and
+$\kappa(q)/k$ is a field extension.
+
+Every fiber of $p$ is irreducible by Proposition 10.5.14, applied to the irreducible
+$k$-scheme $\Spec A$ and the field extension $\kappa(q)/k$. Now let $U$ and
+$V$ be nonempty open subsets of $\Spec(A\otimes_kB)$. Since $p$ is open,
+$p(U)$ and $p(V)$ are nonempty open subsets of the irreducible space $\Spec B$,
+so they meet at some point $q$. Then $U$ and $V$ both meet the irreducible fiber
+$p^{-1}(q)$ in nonempty open subsets, hence their intersections with the fiber
+meet. Thus $U\cap V\neq\emptyset$. Therefore $\Spec(A\otimes_kB)$ is
+irreducible.
+\end{solution}
+
+\exercise{10.5.N}
+\begin{solution}
+If $X$ is irreducible, then every nonempty open subset is irreducible and any two
+nonempty opens meet. Thus any open cover by nonempty opens satisfies the stated
+condition after discarding empty members.
+
+Conversely, suppose $X=\bigcup U_i$, each $U_i$ is irreducible, and
+$U_i\cap U_j\neq \emptyset$ for all $i,j$. To show $X$ is irreducible, it is enough
+to show that any two nonempty open subsets $V,W\subset X$ meet. Choose
+$U_i$ meeting $V$ and $U_j$ meeting $W$. In the irreducible space $U_i$, the
+two nonempty opens $V\cap U_i$ and $U_i\cap U_j$ meet, so
+$V\cap U_i\cap U_j$ is a nonempty open subset of $U_j$. Now $U_j$ is
+irreducible, and $W\cap U_j$ is a nonempty open subset of $U_j$; hence
+\[
+(V\cap U_i\cap U_j)\cap(W\cap U_j)\neq\emptyset.
+\]
+Thus $V\cap W\neq\emptyset$, proving that $X$ is irreducible.
+\end{solution}
+
+\exercise{10.5.O}
+\begin{solution}
+Let $K=K(A)$ be the fraction field of the domain $A$. Since localization is
+injective,
+\[
+A\otimes_kB\into K\otimes_kB.
+\]
+The hypothesis that $B$ is geometrically integral means that $B\otimes_kK$ is an
+integral domain for every field extension $K/k$ (Exercise 10.5.F). Hence
+$K\otimes_kB$ is a domain. A subring of a domain is a domain, so
+$A\otimes_kB$ is a domain.
+\end{solution}
+
+\exercise{10.5.P}
+\begin{solution}
+Let $K_0=F(x_1,\ldots,x_d)$.
+
+\begin{enumerate}
+\item If the inseparable degree $[E:K_0]_i$ is greater than $1$, choose
+$a\in E$ not separable over $K_0$. Clearing denominators in its minimal
+polynomial gives a primitive polynomial
+$f\in F[x_1,\ldots,x_d,T]$. By Gauss's lemma it remains irreducible over
+$F[x_1,\ldots,x_d,T]$. Viewing $f$ as a polynomial in $x_d$ over
+$F(x_1,\ldots,x_{d-1},T)$, any factorization would give a factorization after
+substituting $T=a$, contradicting the algebraic dependence relation of least
+degree. Thus it is irreducible in that ring as well.
+
+\item Since $a$ is inseparable over $K_0$, we have $\partial f/\partial T=0$.
+If also all $\partial f/\partial x_j$ were zero, then every exponent occurring in
+$f$ would be divisible by $p$; because $F$ is perfect, all coefficients would be
+$p$th powers, so $f$ would be a $p$th power in the UFD
+$F[x_1,\ldots,x_d,T]$, contradicting irreducibility. Hence
+$\partial f/\partial x_j\neq 0$ for some $j$; relabel so $j=d$.
+
+The equation $f(x_1,\ldots,x_d,a)=0$ shows that $x_d$ is algebraic over
+$L=F(x_1,\ldots,x_{d-1},a)$, so $\{x_1,\ldots,x_{d-1},a\}$ is a transcendence
+basis. Moreover $\partial f/\partial x_d\neq 0$ implies that $x_d$ is separable
+over $L$.  Put \(K=F(x_1,\ldots,x_d)\) and \(M=K(a)=L(x_d)\).  Since \(a\) is
+inseparable over \(K\), the finite extension \(M/K\) has inseparable degree
+greater than \(1\).  Since \(x_d\) is separable over \(L\), the extension \(M/L\)
+has inseparable degree \(1\).  Multiplicativity of inseparable degree gives
+\[
+  [E:K]_i=[E:M]_i[M:K]_i,\qquad
+  [E:L]_i=[E:M]_i[M:L]_i=[E:M]_i,
+\]
+so \([E:L]_i<[E:K]_i=n\).
+
+\item Repeating the replacement in (b) strictly decreases the positive integer
+$[E:F(\text{basis})]_i$. The process terminates when the inseparable degree is
+$1$, i.e. when $E$ is separable over the rational function field generated by the
+resulting transcendence basis. This basis is a separating transcendence basis.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.5.Q}
+\begin{solution}
+Assume first $(R_{k^p})$. Let $K/k$ be any field extension and let $K'$ be a
+common extension field containing both $K$ and $k^p$ over $k$. Since $k^p$ is
+perfect, Proposition 10.5.22 implies that $X_{K'}=(X_{k^p})_{K'}$ is reduced.
+Reducedness descends along the faithfully flat field extension $K'/K$, so $X_K$
+is reduced. Hence $(R_K)$ holds.
+
+Assume $(I_{k^s})$. For any $K/k$, choose a common extension field $K'$
+containing $K$ and $k^s$. By Proposition 10.5.15, $(X_{k^s})_{K'}=X_{K'}$ is
+irreducible. The map $X_{K'}\to X_K$ is surjective, so $X_K$ is irreducible.
+Thus $(I_K)$ holds.
+
+Assume $(C_{k^s})$. For any $K/k$, choose $K'$ as above. By Corollary 10.5.12,
+$X_{K'}=(X_{k^s})_{K'}$ is connected. Its image $X_K$ is connected because
+$X_{K'}\to X_K$ is surjective. Thus $(C_K)$ holds.
+\end{solution}
+
+\exercise{10.5.R}
+\begin{solution}
+As written without a hypothesis on $k$, the statement is false: for example,
+\[
+\C\otimes_{\R}\C\cong \C\times \C
+\]
+is not an integral domain, although both factors are integral domains over $\R$.
+
+The corrected statement used in this context is true when $k$ is algebraically
+closed, or more generally when one of the two algebras is geometrically integral
+over $k$. If $k$ is algebraically closed, then every integral $k$-algebra is
+geometrically integral by the irreducibility and reducedness results of this section:
+irreducibility is preserved by arbitrary field extension from a separably closed
+base, and reducedness is preserved from a perfect base. Thus $B$ is geometrically
+integral, and Exercise 10.5.O implies that $A\otimes_kB$ is an integral domain.
+\end{solution}
+
+\exercise{10.6.A}
+\begin{solution}
+On $U_i\times V_j$ the proposed map to $W_{ij}=D(z_{ij})$ is given on coordinate
+rings by
+\[
+z_{ab}/z_{ij}\longmapsto (x_a/x_i)(y_b/y_j).
+\]
+On an overlap $U_i\cap U_{i'}$ and $V_j\cap V_{j'}$, the transition functions in
+projective space send
+\[
+\frac{z_{ab}}{z_{i'j'}}=
+\frac{z_{ab}/z_{ij}}{z_{i'j'}/z_{ij}}.
+\]
+Under the displayed formula this becomes
+\[
+\frac{(x_a/x_i)(y_b/y_j)}
+{(x_{i'}/x_i)(y_{j'}/y_j)}
+= (x_a/x_{i'})(y_b/y_{j'}),
+\]
+which is exactly the formula from the chart $U_{i'}\times V_{j'}$. Thus the local
+morphisms agree on overlaps and glue to a well-defined morphism
+$\Pp_A^m\times_A\Pp_A^n\to\Pp_A^{mn+m+n}$.
+\end{solution}
+
+\exercise{10.6.B}
+\begin{solution}
+Let $I$ be the homogeneous ideal generated by the $2\times 2$ minors
+\[
+z_{ab}z_{cd}-z_{ad}z_{cb}.
+\]
+The Segre map sends $z_{ij}$ to $x_iy_j$, so all these minors vanish on the image.
+
+It remains to show that they cut out the image scheme-theoretically. Work on the
+affine chart $z_{ij}\neq 0$, where set $z_{ij}=1$ and write
+$w_{ab}=z_{ab}/z_{ij}$. The minors imply
+\[
+w_{ab}=w_{aj}w_{ib}
+\]
+because the minor using rows $a,i$ and columns $b,j$ gives
+$z_{ab}z_{ij}=z_{aj}z_{ib}$. Hence the quotient of the coordinate ring of this
+chart by the minors is generated by the elements $w_{aj}$ and $w_{ib}$, with
+$w_{ij}=1$, and is isomorphic to
+\[
+A[x_0/x_i,\ldots,x_m/x_i,y_0/y_j,\ldots,y_n/y_j],
+\]
+the coordinate ring of $U_i\times V_j$. This is exactly the affine coordinate
+description of the Segre morphism on the chart. Since the charts $z_{ij}\neq 0$
+cover the target, the image is scheme-theoretically cut out by the $2\times 2$
+minors.
+\end{solution}
+
+\exercise{10.6.C}
+\begin{solution}
+A point of $\Pp V$ is a one-dimensional quotient of $V^\vee$, equivalently a line
+in $V$ in the classical convention. A pair of lines $\ell\subset V$ and
+$m\subset W$ determines the line $\ell\otimes m\subset V\otimes W$. This is the
+coordinate-free Segre map
+\[
+\Pp V\times \Pp W\to \Pp(V\otimes W).
+\]
+
+On homogeneous coordinate rings, the degree-one functions on $\Pp(V\otimes W)$
+are $V^\vee\otimes W^\vee$. Multiplication of homogeneous coordinates gives a
+graded ring map
+\[
+\operatorname{Sym}^\bullet(V^\vee\otimes W^\vee)
+\longrightarrow
+\bigoplus_{d\ge 0}\operatorname{Sym}^dV^\vee\otimes
+\operatorname{Sym}^dW^\vee.
+\]
+Its degree $d$ part is induced by multiplying $d$ linear forms on $V$ and $d$
+linear forms on $W$. The target is generated in degree $1$, so this map is
+surjective onto the diagonal homogeneous coordinate ring of
+$\Pp V\times\Pp W$. Taking $\operatorname{Proj}$ reverses arrows, giving exactly
+the Segre embedding.
+\end{solution}
+
+\exercise{10.6.D}
+\begin{solution}
+Let
+\[
+R_\bullet=\bigoplus_{n\ge 0}(S_n\otimes_A T_n)
+\]
+with multiplication
+$(s\otimes t)(s'\otimes t')=ss'\otimes tt'$. For homogeneous
+$s\in S_d$ and $t\in T_d$ of the same positive degree, the standard affine open
+$D_+(s)\times_A D_+(t)$ has coordinate ring
+\[
+(S_{(s)})\otimes_A(T_{(t)}).
+\]
+On the other hand, $D_+(s\otimes t)\subset \operatorname{Proj}R_\bullet$ has
+coordinate ring $R_{(s\otimes t)}$. The natural map
+\[
+R_{(s\otimes t)}\to S_{(s)}\otimes_AT_{(t)},\qquad
+\frac{s'\otimes t'}{(s\otimes t)^N}\mapsto
+\frac{s'}{s^N}\otimes \frac{t'}{t^N},
+\]
+is an isomorphism, after replacing homogeneous elements by equal-degree
+multiples when necessary. These isomorphisms are compatible on overlaps, so the
+standard affine covers glue to give
+\[
+(\operatorname{Proj}S_\bullet)\times_A(\operatorname{Proj}T_\bullet)
+\cong
+\operatorname{Proj}\bigoplus_{n\ge0}(S_n\otimes_AT_n).
+\]
+\end{solution}
+
+\exercise{10.7.A}
+\begin{solution}
+Let $X=\Spec A$ with $A$ a domain, $K=K(A)$, and let $\widetilde A$ be the
+integral closure of $A$ in $K$.
+
+First note that if $Y$ is irreducible and normal, then $\Gamma(Y,\OO_Y)$ is
+integrally closed in $K(Y)$. Indeed, an element of $K(Y)$ integral over
+$\Gamma(Y,\OO_Y)$ is integral over every local ring $\OO_{Y,y}$, hence lies in
+every $\OO_{Y,y}$ because these local rings are integrally closed. Therefore it is
+regular at every point, hence is a global section.
+
+Now let $f:Y\to \Spec A$ be a dominant morphism from an irreducible normal
+scheme. The map $A\to \Gamma(Y,\OO_Y)$ induces an inclusion
+$K(A)\into K(Y)$. For any $b\in\widetilde A$, the image of $b$ in $K(Y)$ is
+integral over the image of $A$, hence integral over $\Gamma(Y,\OO_Y)$ and
+therefore lies in $\Gamma(Y,\OO_Y)$. Thus $A\to \Gamma(Y,\OO_Y)$ extends
+uniquely to $\widetilde A\to\Gamma(Y,\OO_Y)$, equivalently $f$ factors uniquely
+through $\Spec\widetilde A$. This is the universal property of normalization.
+\end{solution}
+
+\exercise{10.7.B}
+\begin{solution}
+Cover the integral scheme $X$ by affine opens $U_i=\Spec A_i$. Let
+$\widetilde U_i=\Spec\widetilde A_i$, where $\widetilde A_i$ is the integral
+closure of $A_i$ in $K(X)$. If $U_j\subset U_i$ is a distinguished open
+$D(f)$, then the integral closure of $(A_i)_f$ in $K(X)$ is
+$(\widetilde A_i)_f$. Hence the normalizations agree on overlaps and the
+inverse images of open subsets are open subsets.
+
+The schemes $\widetilde U_i$ therefore glue along the normalizations of
+$U_i\cap U_j$; the cocycle condition holds by uniqueness in the affine universal
+property. Let the glued scheme be $\widetilde X$. It is normal because normality
+is local, and it maps dominantly to $X$. Any dominant morphism from an
+irreducible normal scheme to $X$ factors uniquely over each $U_i$ by
+Exercise 10.7.A, and these local factorizations agree on overlaps by uniqueness.
+Thus they glue to a unique factorization through $\widetilde X$. Hence
+normalizations of integral schemes exist.
+\end{solution}
+
+\exercise{10.7.C}
+\begin{solution}
+On an affine open $U=\Spec A\subset X$, the normalization is
+$\Spec\widetilde A\to\Spec A$, where $\widetilde A$ is integral over $A$.
+Therefore the normalization morphism is integral, since this can be checked on an
+affine cover. It is also surjective on each affine open by the Lying Over Theorem:
+every prime of $A$ has a prime of $\widetilde A$ lying above it. Hence the glued
+normalization is integral and surjective.
+\end{solution}
+
+\exercise{10.7.D}
+\begin{solution}
+For an affine reduced scheme $U=\Spec A$ with finitely many irreducible
+components, let $\mathfrak p_1,\ldots,\mathfrak p_r$ be the minimal primes and
+let
+\[
+Q(A)=\prod_{i=1}^r K(A/\mathfrak p_i).
+\]
+Define $\widetilde A$ to be the integral closure of $A$ in $Q(A)$. Then
+$\Spec\widetilde A\to\Spec A$ is the affine normalization of $U$; it separates the
+components and normalizes each component.
+
+For a general reduced scheme $X$ whose affine opens have finitely many
+irreducible components, these affine normalizations are compatible with
+localization, hence glue. The resulting morphism
+$\nu:\widetilde X\to X$ is universal for morphisms $Y\to X$ from normal schemes
+such that each irreducible component of $Y$ maps dominantly to an irreducible
+component of $X$: on each affine open the induced map on total rings of fractions
+lands in the product of the corresponding component function fields, and
+integrality plus normality gives the unique factorization through the integral
+closure. This extends the integral case and includes locally Noetherian reduced
+schemes, since they have finitely many irreducible components locally.
+\end{solution}
+
+\exercise{10.7.E}
+\begin{solution}
+Let
+\[
+A=k[x,y]/(y^2-x^2(x+1)).
+\]
+The proposed map is induced by $x\mapsto t^2-1$ and
+$y\mapsto t(t^2-1)$. In the fraction field of $A$, set $t=y/x$; then
+$t^2=x+1$, so $x=t^2-1$ and $y=t(t^2-1)$. Hence $K(A)=k(t)$ and the given map
+identifies $A$ with the subring $k[t^2-1,t(t^2-1)]\subset k[t]$.
+
+The element $t$ is integral over $A$, since it satisfies $T^2-(x+1)=0$.
+Therefore $k[t]$ is integral over $A$. The ring $k[t]$ is a UFD, hence integrally
+closed. If $b\in k(t)$ is integral over $A$, then because $A\subset k[t]$, the same
+monic equation shows $b$ is integral over $k[t]$; hence $b\in k[t]$. Thus $k[t]$
+is exactly the integral closure of $A$ in $K(A)$, and the displayed morphism is
+the normalization.
+\end{solution}
+
+\exercise{10.7.F}
+\begin{solution}
+For the cusp $A=k[x,y]/(y^2-x^3)$, define
+\[
+k[x,y]/(y^2-x^3)\longrightarrow k[t],\qquad x\mapsto t^2,\quad y\mapsto t^3.
+\]
+In $K(A)$ we have $t=y/x$, and then $t^2=x$ and $t^3=y$, so $K(A)=k(t)$ and
+$A=k[t^2,t^3]\subset k[t]$. The element $t$ is integral over $A$ because it
+satisfies $T^2-x=0$. Hence $k[t]$ is integral over $A$. Since $k[t]$ is integrally
+closed and has fraction field $k(t)$, the same argument as in Exercise 10.7.E
+shows that $k[t]$ is the integral closure of $A$. Thus the normalization is
+\[
+\Spec k[t]\to \Spec k[x,y]/(y^2-x^3),\qquad (x,y)=(t^2,t^3).
+\]
+\end{solution}
+
+\exercise{10.7.G}
+\begin{solution}
+Let
+\[
+A=k[x,y]/(y^2-x^4)=k[x,y]/((y-x^2)(y+x^2)).
+\]
+Since $\operatorname{char}k\neq 2$, this ring is reduced with two irreducible
+components, cut out by $y-x^2$ and $y+x^2$. Each component is isomorphic to
+$\A_k^1$ with coordinate $x$, hence is already normal. Therefore the
+normalization is the disjoint union
+\[
+\Spec k[x]\coprod \Spec k[x]\longrightarrow \Spec A,
+\]
+where the first component maps by $y=x^2$ and the second by $y=-x^2$.
+Geometrically, the tacnode is separated into its two smooth branches, which are
+tangent at the origin before normalization.
+\end{solution}
+
+\exercise{10.7.H}
+\begin{solution}
+Let $A=\Z[15i]\subset \Z[i]$. The ring $\Z[i]$ is a UFD, hence integrally closed,
+and $i$ is integral over $A$ because it satisfies $T^2+1=0$. Thus $\Z[i]$ is
+integral over $A$. Since both rings have fraction field $\Q(i)$, $\Z[i]$ is the
+integral closure of $A$ in $\Q(i)$, so the normalization is
+\[
+\Spec\Z[i]\to \Spec\Z[15i].
+\]
+
+The conductor is $15\Z[i]$: if $a+bi\in \Z[i]$ multiplies $\Z[i]$ into
+$\Z[15i]$, then both $a$ and $b$ must be divisible by $15$, and the converse is
+immediate. Away from primes containing the conductor, $A$ and $\Z[i]$ have the
+same localization, so the normalization is an isomorphism. Thus it fails to be an
+isomorphism exactly over the points of $\Spec A$ lying over the rational primes
+$3$ and $5$.
+\end{solution}
+
+\exercise{10.7.I}
+\begin{solution}
+For $X=\Spec A$ integral with function field $K(X)$ and algebraic extension
+$L/K(X)$, let $\widetilde A$ be the integral closure of $A$ in $L$. Then
+$\Spec\widetilde A\to\Spec A$ is normal, integral, and has function field $L$.
+The same argument as in Exercise 10.7.A gives the affine universal property:
+any dominant morphism from a normal integral scheme with function field $L$
+factors uniquely through $\Spec\widetilde A$.
+
+For general integral $X$, cover by affine opens $\Spec A_i$. Integral closure
+commutes with localization inside the fixed field $L$, so the affine
+normalizations agree on overlaps. They glue to a normal integral scheme
+$\widetilde X$ with function field $L$, and the affine universal properties glue.
+Thus the normalization of $X$ in the extension $L/K(X)$ exists.
+\end{solution}
+
+\exercise{10.7.J}
+\begin{solution}
+The integral closure of $\Z$ in $\Q(i)$ is $\Z[i]$. Indeed, $i$ is integral over
+$\Z$, so $\Z[i]$ is integral over $\Z$; and $\Z[i]$ is a UFD, hence integrally
+closed, with fraction field $\Q(i)$. Therefore any element of $\Q(i)$ integral over
+$\Z$ is integral over $\Z[i]$ and hence lies in $\Z[i]$. Geometrically, the
+normalization of $\Spec\Z$ in $\Q(i)$ is $\Spec\Z[i]$.
+\end{solution}
+
+\exercise{10.7.K}
+\begin{solution}
+Let $K=\Q(\sqrt n)$ with $n$ square-free and $n\equiv 3\pmod 4$. Any element of
+$K$ has the form \(\alpha=r+s\sqrt n\) with \(r,s\in\Q\).  If \(\alpha\) is
+integral over \(\Z\), then its trace \(2r\) and norm \(r^2-ns^2\) are integers.
+Set \(a=2r\).  Then
+\[
+  n(2s)^2=a^2-4(r^2-ns^2)\in\Z.
+\]
+Because \(n\) is square-free, this forces \(b=2s\in\Z\).  Thus every integral
+element can be written as
+\[
+\alpha=\frac{a+b\sqrt n}{2}
+\]
+with $a,b\in\Z$.  Its norm \((a^2-nb^2)/4\) is an integer.  The congruence
+\(n\equiv3\pmod4\) now rules out every parity except both even: if exactly one of
+\(a,b\) is odd, the numerator is odd, and if both are odd then
+\[
+a^2-nb^2\equiv 1-3\equiv 2\pmod 4,
+\]
+not divisible by \(4\).  Thus $a$ and $b$ are both even, and
+$\alpha\in \Z[\sqrt n]$. Conversely $\sqrt n$ is integral over $\Z$. Hence the ring
+of integers is
+\[
+\OO_K=\Z[\sqrt n].
+\]
+\end{solution}
+
+\exercise{10.7.L}
+\begin{solution}
+\begin{enumerate}
+\item Let $y^2=x^2+x$ and put $t=x+y$. Then
+\[
+(x+y)(y-x)=x.
+\]
+Solving gives
+\[
+x=\frac{t^2}{2t+1},\qquad y=\frac{t(t+1)}{2t+1}.
+\]
+Thus
+\[
+k[x,y]/(y^2-x^2-x)\cong k\left[t,\frac1{2t+1}\right],
+\]
+an open subset of $\A_k^1$, hence normal. It is integral over $k[x]$ because
+$y$ satisfies the monic equation $Y^2-x^2-x=0$, and its fraction field is
+$k(x,y)=k(t)$. Therefore it is the normalization of $k[x]$ in the given extension.
+
+\item The normalization of $\Pp_k^1$ in the same function field is $\Pp_k^1$ with
+coordinate $t=x+y$ on the affine chart above. The map to the original
+$x$-line is the rational function
+\[
+x=\frac{t^2}{2t+1}.
+\]
+The point $2t+1=0$ maps to the point at infinity of the $x$-line, and the chart
+near $t=\infty$ gives the remaining point above infinity. These affine
+normalizations glue to $\Pp_k^1\to\Pp_k^1$ corresponding to the inclusion
+$k(x)\subset k(t)$ with $x=t^2/(2t+1)$.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.7.M}
+\begin{solution}
+\begin{enumerate}
+\item Work affine locally, $X=\Spec A$, where $A$ is a finitely generated
+integral $k$-algebra. By Theorem 10.7.3(b), the integral closure $\widetilde A$ of
+$A$ in $K(A)$ is a finite $A$-module. Hence
+$\Spec\widetilde A\to\Spec A$ is finite. These affine statements glue, so the
+normalization of $X$ is finite.
+
+\item If $X$ is locally Noetherian and normal, then on every affine open
+$\Spec A$ the ring $A$ is a Noetherian integrally closed domain. For a finite
+separable extension $L/K(A)$, Theorem 10.7.3(a) says that the integral closure of
+$A$ in $L$ is finite over $A$. Hence the normalization in $L$ is finite.
+
+If $X$ is integral finite type over $k$ and $L/K(X)$ is any finite extension, then
+Theorem 10.7.3(b) applies on affine opens, so the normalization in $L$ is finite.
+\end{enumerate}
+\end{solution}
+
+\exercise{10.7.N}
+\begin{solution}
+For an integral scheme $X$, the normalization is constructed inside the same
+function field $K(X)$. Thus $K(\widetilde X)=K(X)$. If $X$ is integral finite type
+over $k$, the normalization morphism is finite by Exercise 10.7.M, and the
+equality of function fields says precisely that the induced rational map has a
+rational inverse on dense open subsets. Hence the normalization morphism is
+birational.
+\end{solution}
+
+\exercise{10.7.O}
+\begin{solution}
+Work first with $X=\Spec A$, and let $\widetilde A$ be the integral closure of $A$
+in $K(A)$. By Exercise 10.7.M, $\widetilde A$ is finite over $A$. Choose
+$A$-module generators $b_1,\ldots,b_r$ of $\widetilde A$. Since each
+$b_i\in K(A)$, write $b_i=a_i/s_i$ with $a_i,s_i\in A$ and $s_i\neq 0$. After
+localizing at $s=s_1\cdots s_r$, all $b_i$ lie in $A_s$, so
+\[
+\widetilde A_s=A_s.
+\]
+Thus the normalization is an isomorphism over the nonempty open $D(s)$, which
+is dense because $A$ is a domain.
+
+Consequently $X$ is normal on a dense open subset. The normal locus is open:
+using the finite $A$-module $\widetilde A/A$, the set where
+$A_{\mathfrak p}\to \widetilde A_{\mathfrak p}$ is an isomorphism is the
+complement of the support of this finite module. This open set is exactly the
+normal locus. Hence the normal points form a dense open subset.
+\end{solution}
+
+\exercise{10.7.P}
+\begin{solution}
+The claim is local on $X$, so take $X=\Spec A$ with $A$ a normal domain, and
+let $Z=\Spec B$ over this affine open. Since $\rho$ is finite, $B$ is a finite
+$A$-algebra. Since $\rho$ is birational and both schemes are integral, $B$ embeds
+as a finite $A$-subalgebra of $K(A)$. Every element of $B$ is integral over $A$.
+Because $A$ is integrally closed in $K(A)$, we have $B=A$. Therefore $\rho$ is an
+isomorphism on affine opens, hence globally.
+\end{solution}
+
+\exercise{10.7.Q}
+\begin{solution}
+\begin{enumerate}
+\item Let $N(A)$ be the nilradical. If $B$ is reduced, then every ring map
+$A\to B$ kills $N(A)$, because nilpotents map to nilpotents and $B$ has none.
+Thus every morphism $\Spec B\to\Spec A$ factors uniquely through
+$\Spec A/N(A)$. This is exactly the universal property of reduction in the affine
+case.
+
+\item If $D(f)\subset \Spec A$, then
+\[
+(A_f)/N(A_f)\cong (A/N(A))_f.
+\]
+Thus affine reductions agree on overlaps. Gluing the schemes
+$\Spec A/N(A)$ over an affine open cover of $X$ gives a reduced scheme
+$X_{\mathrm{red}}\to X$. The affine universal property from (a) glues, so
+reductions exist for all schemes.
+
+\item The construction of Section 9.4.10 has the same underlying topological
+space as $X$ and structure sheaf $\OO_X/\mathcal N$, where $\mathcal N$ is the
+sheaf of nilpotents. On every affine open $\Spec A$ it is
+$\Spec A/N(A)$. Hence it satisfies the affine universal property in (a), and by
+gluing it satisfies the universal property above. By uniqueness from the universal
+property, it is the same reduction.
+\end{enumerate}
+\end{solution}

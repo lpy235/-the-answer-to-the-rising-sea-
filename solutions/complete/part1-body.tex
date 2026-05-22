@@ -1,0 +1,2109 @@
+\section{Chapter 1: Just Enough Category Theory to Be Dangerous}
+
+\subsection{Categories and Functors}
+
+\exercise{1.1.A}
+\begin{solution}
+A group $G$ determines a category with one object, say $*$, and
+\[
+  \Mor(*,*)=G.
+\]
+Composition is multiplication in $G$, and the identity morphism is the identity
+element of $G$.  Since every element of $G$ is invertible, every morphism in this
+one-object category is an isomorphism; hence it is a groupoid.  Conversely, a
+one-object groupoid has a group of endomorphisms of its unique object, with
+composition as the group law.
+
+A groupoid that is not a group is the category whose objects are two symbols
+$x,y$ and in which there is exactly one morphism between any ordered pair of
+objects.  Every morphism is invertible, but the category has two objects, so it is
+not a group in the one-object sense.
+\end{solution}
+
+\exercise{1.1.B}
+\begin{solution}
+The invertible elements of $\Hom_C(A,A)$ are exactly the automorphisms of $A$.
+Composition is associative because composition in a category is associative.  The
+identity $\id_A$ is the identity element.  If $f$ is invertible, then its inverse as
+a morphism is the inverse in this monoid.  Hence $\Aut_C(A)$ is a group.
+
+In $\mathrm{Sets}$, the automorphism group of a set $S$ is the group of bijections
+$S\to S$, i.e. the symmetric group on the underlying set.  In $\mathrm{Vec}_k$, the
+automorphism group of a vector space $V$ is $\mathrm{GL}(V)$, the group of
+invertible linear transformations.
+
+If $u\colon A\to B$ is an isomorphism, then
+\[
+  \Aut(A)\longrightarrow \Aut(B),\qquad
+  f\longmapsto ufu^{-1}
+\]
+is a group isomorphism, with inverse $g\mapsto u^{-1}gu$.
+\end{solution}
+
+\exercise{1.1.C}
+\begin{solution}
+For a finite-dimensional vector space $V$, define
+\[
+  \eta_V\colon V\longrightarrow V^{\vee\vee},\qquad
+  \eta_V(v)(\lambda)=\lambda(v).
+\]
+This is an isomorphism because $V$ is finite-dimensional.  If $f\colon V\to W$,
+then for $v\in V$ and $\mu\in W^\vee$,
+\[
+  (f^{\vee\vee}\eta_V(v))(\mu)=\eta_V(v)(\mu\circ f)=\mu(f(v))
+  =\eta_W(f(v))(\mu).
+\]
+Thus the square expressing naturality commutes, so $\eta$ is a natural
+isomorphism from the identity functor to the double-dual functor.
+\end{solution}
+
+\exercise{1.1.D}
+\begin{solution}
+Let $I\colon V\to \mathrm{f.d.Vec}_k$ be the evident inclusion sending $k^n$ to
+itself.  Choose, for every finite-dimensional vector space $W$, a basis
+$b_W=(w_1,\dots,w_n)$, and define $F(W)=k^n$.  If $g\colon W\to W'$ is linear,
+define $F(g)$ to be the matrix of $g$ with respect to the chosen bases $b_W$ and
+$b_{W'}$.  This gives a functor
+$F\colon \mathrm{f.d.Vec}_k\to V$.
+
+Then $F I=\id_V$ if we choose the standard basis on each $k^n$.  Also $I F(W)$ is
+isomorphic to $W$ via the chosen basis, by
+$(a_1,\dots,a_n)\mapsto \sum a_iw_i$.  These isomorphisms are natural by the
+definition of the matrices $F(g)$.  Hence $I$ is an equivalence of categories.
+\end{solution}
+
+\subsection{Universal Properties}
+
+\exercise{1.2.A}
+\begin{solution}
+Let $I$ and $I'$ be initial objects.  Since $I$ is initial, there is a unique map
+$f\colon I\to I'$.  Since $I'$ is initial, there is a unique map $g\colon I'\to I$.
+The composite $gf\colon I\to I$ must equal $\id_I$, because there is only one map
+$I\to I$.  Similarly $fg=\id_{I'}$.  Thus $f$ is an isomorphism, and it is unique.
+The proof for final objects is the same with all arrows reversed.
+\end{solution}
+
+\exercise{1.2.B}
+\begin{solution}
+In $\mathrm{Sets}$, the empty set is initial and a one-point set is final.  In
+$\mathrm{Rings}$, with unital ring maps, $\mathbb Z$ is initial and the zero ring is
+final.  In $\mathrm{Top}$, the empty space is initial and a one-point space is
+final.
+
+For a poset viewed as a category, an initial object is a least element and a final
+object is a greatest element.  In the category of subsets of a set $S$ ordered by
+inclusion, the initial object is $\varnothing$ and the final object is $S$.  In the
+category of open subsets of a topological space $X$, the initial object is
+$\varnothing$ and the final object is $X$.
+\end{solution}
+
+\exercise{1.2.C}
+\begin{solution}
+The element $a\in A$ maps to zero in $S^{-1}A$ if and only if $a/1=0/1$, which
+means that there exists $s\in S$ such that $sa=0$.  Thus the localization map is
+injective if and only if no nonzero $a$ is killed by multiplication by an element
+of $S$, i.e. if and only if every element of $S$ is a non-zerodivisor.
+\end{solution}
+
+\exercise{1.2.D}
+\begin{solution}
+Let $\varphi\colon A\to B$ be a ring map such that every $s\in S$ maps to a unit
+of $B$.  Define
+\[
+  \widetilde\varphi(a/s)=\varphi(a)\varphi(s)^{-1}.
+\]
+If $a_1/s_1=a_2/s_2$, then for some $t\in S$ we have
+$t(s_2a_1-s_1a_2)=0$.  Applying $\varphi$ and using that $\varphi(t)$ is a unit
+gives
+$\varphi(s_2)\varphi(a_1)=\varphi(s_1)\varphi(a_2)$, so the formula is
+well-defined.  It is plainly a ring map and factors $\varphi$ through $A\to
+S^{-1}A$.
+
+Uniqueness follows because any factorization must send $a/s$ to the image of $a$
+times the inverse of the image of $s$.  This proves the stated universal property.
+The module statement follows similarly: an $S^{-1}A$-module is an $A$-module on
+which each $s\in S$ acts invertibly, and the scalar action of $a/s$ must be
+$a\cdot s^{-1}$.
+\end{solution}
+
+\exercise{1.2.E}
+\begin{solution}
+Construct $S^{-1}M$ from fractions $m/s$ with the equivalence relation described
+in the text.  The formula
+\[
+  \phi\colon M\to S^{-1}M,\qquad m\mapsto m/1
+\]
+has the property that every $s\in S$ acts invertibly on $S^{-1}M$, with inverse
+given by multiplication by $1/s$.
+
+If $\alpha\colon M\to N$ is an $A$-linear map and every $s\in S$ acts invertibly on
+$N$, define
+\[
+  \widetilde\alpha(m/s)=s^{-1}\alpha(m).
+\]
+The same fraction check as for rings shows this is well-defined.  It is
+$A$-linear, factors $\alpha$, and is unique because any factorization must send
+$m/s$ to $s^{-1}\alpha(m)$.  Hence $M\to S^{-1}M$ satisfies the desired universal
+property.
+\end{solution}
+
+\exercise{1.2.F}
+\begin{solution}
+For a finite product,
+\[
+  S^{-1}(M_1\times\cdots\times M_n)\longrightarrow
+  S^{-1}M_1\times\cdots\times S^{-1}M_n
+\]
+is given by
+\[
+  (m_1,\dots,m_n)/s\longmapsto (m_1/s,\dots,m_n/s).
+\]
+Its inverse sends $(m_1/s_1,\dots,m_n/s_n)$ to
+\[
+  \frac{(t_1m_1,\dots,t_nm_n)}{s},
+  \qquad s=s_1\cdots s_n,\quad t_i=\prod_{j\neq i}s_j,
+\]
+where the numerator is understood componentwise.  This proves the finite case.
+
+For arbitrary direct sums, the same formula gives
+\[
+  S^{-1}\Bigl(\bigoplus_i M_i\Bigr)\cong \bigoplus_i S^{-1}M_i,
+\]
+because every element of a direct sum has finite support.
+
+Localization need not commute with infinite products.  Take $A=\mathbb Z$,
+$S=\mathbb Z\setminus\{0\}$, and $M_i=\mathbb Z$.  The element
+$(1,1/2,1/3,\dots)\in \prod_i \mathbb Q$ cannot come from
+$S^{-1}(\prod_i\mathbb Z)$, since such an element would have a common
+denominator.
+\end{solution}
+
+\exercise{1.2.G}
+\begin{solution}
+Use the standard identity
+\[
+  \mathbb Z/(m)\otimes_{\mathbb Z}\mathbb Z/(n)\cong \mathbb Z/(\gcd(m,n)).
+\]
+Indeed, tensoring
+$\mathbb Z\xrightarrow{m}\mathbb Z\to \mathbb Z/(m)\to 0$
+with $\mathbb Z/(n)$ gives
+\[
+  \mathbb Z/(n)\xrightarrow{m}\mathbb Z/(n)\to
+  \mathbb Z/(m)\otimes \mathbb Z/(n)\to 0.
+\]
+The cokernel of multiplication by $m$ on $\mathbb Z/(n)$ is
+$\mathbb Z/(\gcd(m,n))$.  For $m=10$ and $n=12$, the answer is $\mathbb Z/(2)$.
+\end{solution}
+
+\exercise{1.2.H}
+\begin{solution}
+Given $f\colon M\to M'$, define
+$f\otimes \id_N\colon M\otimes_A N\to M'\otimes_A N$ by
+$m\otimes n\mapsto f(m)\otimes n$.  This is well-defined by the universal
+property of tensor products, and it makes $(-)\otimes_A N$ a covariant functor.
+
+If $M'\to M\to M''\to 0$ is exact, then $M\to M''$ is surjective, so
+$M\otimes N\to M''\otimes N$ is surjective because $m''\otimes n$ lifts to
+$m\otimes n$.  Let $Q$ be the cokernel of $M'\otimes N\to M\otimes N$.  The
+bilinear map $M\times N\to M''\otimes N$ kills the image of $M'\times N$, hence
+induces $Q\to M''\otimes N$.  Conversely, the bilinear map $M''\times N\to Q$
+defined by choosing a lift of $m''$ is well-defined because two lifts differ by an
+element from $M'$.  These two maps are inverse.  Thus
+$M'\otimes N\to M\otimes N\to M''\otimes N\to0$ is exact.
+\end{solution}
+
+\exercise{1.2.I}
+\begin{solution}
+Consider the category whose objects are pairs $(T,t)$, where $T$ is an
+$A$-module and $t\colon M\times N\to T$ is $A$-bilinear, and whose morphisms
+$(T,t)\to(T',t')$ are $A$-linear maps $u\colon T\to T'$ with $u\circ t=t'$.
+A tensor product is an initial object of this category.  By Exercise 1.2.A, any two
+initial objects are uniquely isomorphic.  Hence the tensor product pair is unique
+up to unique isomorphism.
+\end{solution}
+
+\exercise{1.2.J}
+\begin{solution}
+Let $T$ be the quotient of the free $A$-module on symbols $(m,n)$ by the usual
+bilinearity relations, and write $m\otimes n$ for the class of $(m,n)$.  The map
+$M\times N\to T$ is bilinear by construction.  If $b\colon M\times N\to P$ is any
+bilinear map, the universal property of the free module gives a linear map from
+the free module on $M\times N$ to $P$, sending $(m,n)$ to $b(m,n)$.  The
+bilinearity relations lie in its kernel, so it descends to a unique linear map
+$T\to P$.  This proves the universal property.
+\end{solution}
+
+\exercise{1.2.K}
+\begin{solution}
+\begin{enumerate}
+\item
+For an $A$-module $M$, the tensor product $B\otimes_A M$ is a $B$-module by
+\[
+  b'\cdot (b\otimes m)=(b'b)\otimes m.
+\]
+An $A$-linear map $M\to N$ induces $B\otimes_A M\to B\otimes_A N$, so this is a
+functor $\Mod_A\to \Mod_B$.
+\item
+If $A\to B$ and $A\to C$ are ring maps, define multiplication on $B\otimes_A C$
+by
+\[
+  (b_1\otimes c_1)(b_2\otimes c_2)=b_1b_2\otimes c_1c_2.
+\]
+This rule is $A$-balanced in each variable, hence descends from the free module
+presentation.  The unit is $1\otimes 1$, and associativity and commutativity follow
+from those in $B$ and $C$.
+\end{enumerate}
+\end{solution}
+
+\exercise{1.2.L}
+\begin{solution}
+Define
+\[
+  (S^{-1}A)\otimes_A M\longrightarrow S^{-1}M,\qquad
+  (a/s)\otimes m\longmapsto am/s.
+\]
+This is well-defined and $S^{-1}A$-linear.  The inverse sends $m/s$ to
+$(1/s)\otimes m$.  These maps are inverse because
+$(a/s)\otimes m=(1/s)\otimes am$ and because $am/s$ maps back to
+$(1/s)\otimes am$.
+\end{solution}
+
+\exercise{1.2.M}
+\begin{solution}
+The natural map
+\[
+  M\otimes_A \Bigl(\bigoplus_i N_i\Bigr)
+  \longrightarrow \bigoplus_i (M\otimes_A N_i)
+\]
+sends $m\otimes (n_i)_i$ to $(m\otimes n_i)_i$.  This has finite support because
+$(n_i)_i$ does.  The inverse is induced by the maps
+$M\times N_i\to M\otimes_A(\oplus_i N_i)$, $(m,n)\mapsto m\otimes \iota_i(n)$.
+The two composites agree on pure tensors, hence are the identity.
+\end{solution}
+
+\exercise{1.2.N}
+\begin{solution}
+Let
+\[
+  P=\{(x,y)\in X\times Y:\alpha(x)=\beta(y)\}.
+\]
+The projections $P\to X$ and $P\to Y$ make the evident square commute.  If $W$
+has maps $u\colon W\to X$ and $v\colon W\to Y$ with $\alpha u=\beta v$, then
+$w\mapsto (u(w),v(w))$ defines a unique map $W\to P$ compatible with the two
+projections.  Thus $P=X\times_ZY$ in $\mathrm{Sets}$.
+\end{solution}
+
+\exercise{1.2.O}
+\begin{solution}
+In the category of open subsets of $X$, with inclusions as morphisms, the fibered
+product of $U\subset W$ and $V\subset W$ is $U\cap V$.  Indeed an open set $T$
+maps to both $U$ and $V$ over $W$ exactly when $T\subset U\cap V$.
+\end{solution}
+
+\exercise{1.2.P}
+\begin{solution}
+If $Z$ is final, then the condition that two maps to $Z$ agree is automatic.  Thus
+an object mapping to both $X$ and $Y$ over $Z$ is just an object mapping to $X$
+and to $Y$.  The universal property of $X\times_ZY$ is therefore the universal
+property of the product $X\times Y$.
+\end{solution}
+
+\exercise{1.2.Q}
+\begin{solution}
+Let $T$ map to $V$ and $Y$ compatibly over $Z$.  Since the right square is
+Cartesian, this is the same as a map $T\to W$ compatible with the map $T\to Y$.
+Since the left square is Cartesian, that is the same as a map $T\to U$.  Hence $U$
+satisfies the universal property of the fibered product of $V$ and $Y$ over $Z$.
+\end{solution}
+
+\exercise{1.2.R}
+\begin{solution}
+The object $X_1\times_Y X_2$ has maps to $X_1$ and $X_2$ whose composites to
+$Y$ agree.  Composing further with $Y\to Z$, their composites to $Z$ also agree.
+By the universal property of $X_1\times_ZX_2$, there is a unique induced morphism
+$X_1\times_YX_2\to X_1\times_ZX_2$.
+\end{solution}
+
+\exercise{1.2.S}
+\begin{solution}
+We show that $X_1\times_YX_2$ satisfies the universal property of the fibered
+product
+\[
+  Y\times_{Y\times_ZY}(X_1\times_ZX_2).
+\]
+Let $T$ be any object.  A map $T\to X_1\times_YX_2$ is the same as maps
+$a_i\colon T\to X_i$ such that their composites to $Y$ agree.  Such data determine
+a map $T\to X_1\times_ZX_2$ and a map $T\to Y$, and the two induced maps
+$T\to Y\times_ZY$ agree: both are the pair consisting of the common map
+$T\to Y$.
+
+Conversely, a map
+\[
+  T\to Y\times_{Y\times_ZY}(X_1\times_ZX_2)
+\]
+is the data of a map $y\colon T\to Y$ and maps $a_i\colon T\to X_i$ whose
+composites to $Z$ agree, such that the map to $Y\times_ZY$ induced by
+$(a_1,a_2)$ equals the diagonal pair $(y,y)$.  Thus the two composites
+$T\to X_i\to Y$ are both equal to $y$, so $(a_1,a_2)$ is exactly a map
+$T\to X_1\times_YX_2$.  These constructions are inverse and natural in $T$,
+which proves the square is Cartesian.
+\end{solution}
+
+\exercise{1.2.T}
+\begin{solution}
+For sets $X$ and $Y$, the disjoint union $X\amalg Y$ has inclusions
+$i_X\colon X\to X\amalg Y$ and $i_Y\colon Y\to X\amalg Y$.  Given maps
+$f\colon X\to Z$ and $g\colon Y\to Z$, there is a unique map
+$h\colon X\amalg Y\to Z$ restricting to $f$ and $g$ on the two summands.  This is
+the universal property of the coproduct.
+\end{solution}
+
+\exercise{1.2.U}
+\begin{solution}
+The natural maps are
+\[
+  B\longrightarrow B\otimes_A C,\quad b\mapsto b\otimes 1,
+  \qquad
+  C\longrightarrow B\otimes_A C,\quad c\mapsto 1\otimes c.
+\]
+They are ring maps, and their restrictions to $A$ agree because
+$a\otimes 1=1\otimes a$.  Thus $B\otimes_A C$ is a candidate for the fibered
+coproduct.  If $D$ is a ring and $f\colon B\to D$, $g\colon C\to D$ are ring maps
+whose restrictions to $A$ agree, then
+\[
+  B\times C\to D,\qquad (b,c)\mapsto f(b)g(c)
+\]
+is $A$-balanced and bilinear, so it induces a unique $A$-linear map
+$B\otimes_A C\to D$.  The multiplicative formula shows this map is a ring map.
+Uniqueness follows since $b\otimes c=(b\otimes 1)(1\otimes c)$.
+\end{solution}
+
+\exercise{1.2.V}
+\begin{solution}
+Let $f\colon X\to Y$ and $g\colon Y\to Z$ be monomorphisms.  If
+$a,b\colon T\to X$ satisfy $gfa=gfb$, then since $g$ is a monomorphism we get
+$fa=fb$, and since $f$ is a monomorphism we get $a=b$.  Thus $gf$ is a
+monomorphism.
+\end{solution}
+
+\exercise{1.2.W}
+\begin{solution}
+Suppose $\pi\colon X\to Y$ is a monomorphism.  Then $X$, equipped with the two
+identity maps $X\to X$, is a fibered product $X\times_YX$.  Indeed, if
+$a,b\colon T\to X$ satisfy $\pi a=\pi b$, then $a=b$ by monicity, so there is a
+unique map $T\to X$ giving both $a$ and $b$.  Under this identification the
+diagonal $X\to X\times_YX$ is the identity, hence an isomorphism.
+
+Conversely, if $\Delta$ is an isomorphism and $a,b\colon T\to X$ satisfy
+$\pi a=\pi b$, then $(a,b)$ defines a map $T\to X\times_YX$.  Composing with
+$\Delta^{-1}$ and then either projection shows $a=b$.  Hence $\pi$ is a
+monomorphism.
+\end{solution}
+
+\exercise{1.2.X}
+\begin{solution}
+If $Y\to Z$ is a monomorphism, then
+$Y\cong Y\times_ZY$ by Exercise 1.2.W.  The natural morphism
+$X_1\times_YX_2\to X_1\times_ZX_2$ from Exercise 1.2.R has an inverse by the
+universal property: maps to $X_1$ and $X_2$ agreeing over $Z$ automatically agree
+over $Y$, because $Y\to Z$ is a monomorphism.  Hence the natural map is an
+isomorphism.
+\end{solution}
+
+\exercise{1.2.Y}
+\begin{solution}
+Let $h_A=\Hom_C(-,A)$ be the contravariant functor represented by $A$.
+Given a morphism $f\colon A\to B$, define a natural transformation
+$h_A\to h_B$ by postcomposition:
+\[
+  \Hom_C(T,A)\to \Hom_C(T,B),\qquad u\mapsto f\circ u.
+\]
+This gives a map
+\[
+  \Hom_C(A,B)\to \operatorname{Nat}(h_A,h_B).
+\]
+Conversely, let $\eta\colon h_A\to h_B$ be a natural transformation.  Evaluating
+at $A$ and at $\id_A\in h_A(A)$ gives a morphism
+\[
+  f:=\eta_A(\id_A)\colon A\to B.
+\]
+For any $u\colon T\to A$, naturality for $u\colon T\to A$ says
+\[
+  \eta_T(u)=\eta_A(\id_A)\circ u=f\circ u.
+\]
+Thus $\eta$ is exactly postcomposition by $f$.  These constructions are inverse,
+so
+\[
+  \operatorname{Nat}(h_A,h_B)\cong \Hom_C(A,B).
+\]
+If each $i_C$ is a bijection, apply the same construction to the inverse natural
+transformation $h_{A'}\to h_A$ to obtain $g'\colon A'\to A$.  The composites
+$g'g$ and $gg'$ induce the identity natural transformations on $h_A$ and
+$h_{A'}$ respectively.  By uniqueness in part (a), $g'g=\id_A$ and
+$gg'=\id_{A'}$, so $g$ is an isomorphism.
+\end{solution}
+
+\exercise{1.2.Z}
+\begin{solution}
+\begin{enumerate}
+\item
+For the covariant functor $h^A=\Hom_C(A,-)$, a morphism $f\colon B\to A$
+induces a natural transformation $h^A\to h^B$ by precomposition:
+$u\colon A\to T$ is sent to $u\circ f\colon B\to T$.  Conversely, a natural
+transformation $\eta\colon h^A\to h^B$ is determined by
+$\eta_A(\id_A)\colon B\to A$, and naturality shows that every component of
+$\eta$ is precomposition by this morphism.  Hence
+\[
+  \operatorname{Nat}(h^A,h^B)\cong \Hom_C(B,A).
+\]
+\item
+For the contravariant functors $h_A=\Hom_C(-,A)$ and $h_B=\Hom_C(-,B)$,
+natural transformations $h_A\to h_B$ are in bijection with morphisms
+$A\to B$, by postcomposition, as in Exercise 1.2.Y.
+\item
+If $F\colon C\to\mathrm{Sets}$ is covariant, a natural transformation
+$\eta\colon h^A\to F$ gives an element $\eta_A(\id_A)\in F(A)$.  Conversely, an
+element $x\in F(A)$ defines a natural transformation by sending
+$u\colon A\to T$ to $F(u)(x)\in F(T)$.  These constructions are inverse by
+naturality.  Thus $\operatorname{Nat}(h^A,F)\cong F(A)$.
+\end{enumerate}
+\end{solution}
+
+\subsection{Limits and Colimits}
+
+\exercise{1.3.A}
+\begin{solution}
+If the partially ordered set $I$ has an initial object $e$, then for every $i\in I$
+there is a unique morphism $e\to i$.  For a diagram $F\colon I\to C$, the object
+$F(e)$ maps to each $F(i)$ by $F(e\to i)$, giving a cone.  If $W$ is any other
+cone, with compatible maps $g_i\colon W\to F(i)$, then compatibility forces
+$g_i=F(e\to i)\circ g_e$ for every $i$.  Hence the cone factors uniquely through
+$F(e)$.  Thus $\lim_I F=F(e)$.
+\end{solution}
+
+\exercise{1.3.B}
+\begin{solution}
+Both objects represent the same functor of points.  A map
+$T\to X_1\times_YX_2$ is the data of maps $T\to X_1$ and $T\to X_2$ whose
+composites to $Y$ agree.  Equivalently, it is a compatible cone over the diagram
+displayed in the exercise: maps to $X_1$, $X_2$, and $Y$ such that the two maps
+to $Y$ from $X_1$ and $X_2$ agree with the chosen map to $Y$, and hence the
+maps to $Z$ agree.
+
+The object $Y\times_{Y\times_ZY}(X_1\times_ZX_2)$ has the same description:
+a map to it is a map to $Y$ and a map to $X_1\times_ZX_2$ such that the induced
+map to $Y\times_ZY$ is the diagonal of the chosen map to $Y$.  This again says
+precisely that the two maps $T\to X_i\to Y$ agree.  Hence both objects are the
+limit of the same diagram.
+\end{solution}
+
+\exercise{1.3.C}
+\begin{solution}
+In $\mathrm{Sets}$, limits are subsets of products.  More precisely, for a diagram
+$F\colon I\to\mathrm{Sets}$,
+\[
+  \varprojlim_I F
+  =
+  \left\{(x_i)\in\prod_i F(i): F(\alpha)(x_i)=x_j
+  \text{ for every } \alpha\colon i\to j\right\}.
+\]
+The projections to $F(i)$ give a cone.  Any other cone $T\to F(i)$ gives a map
+$T\to\prod_iF(i)$ whose image satisfies the displayed compatibility condition,
+and this factorization is unique.
+
+Colimits are obtained from the disjoint union $\coprod_iF(i)$ by imposing the
+equivalence relation generated by $x_i\sim F(\alpha)(x_i)$ for every
+$\alpha\colon i\to j$.  This quotient satisfies the universal property of the
+colimit.
+\end{solution}
+
+\exercise{1.3.D}
+\begin{solution}
+\begin{enumerate}
+\item
+For positive integers ordered by divisibility, consider the diagram
+\[
+  \frac1n\mathbb Z \subset \mathbb Q
+\]
+with the evident inclusions whenever $n\mid m$.  The union of these subgroups is
+all of $\mathbb Q$, because every rational number is $a/n$ for some $n>0$.  This
+union satisfies the colimit universal property: a compatible family of homomorphisms
+$(1/n)\mathbb Z\to G$ is the same as a homomorphism from their union
+$\mathbb Q$ to $G$.
+\item
+Fix a set $S$, and regard its subsets as a category under inclusion.  For a family
+of subsets $\{A_i\}$, their union is the colimit: giving an inclusion-compatible map
+from every $A_i$ to a subset $B\subset S$ is exactly saying $\bigcup_i A_i\subset B$.
+Dually, the intersection is the limit, since a subset $B$ maps to every $A_i$ exactly
+when $B\subset\bigcap_i A_i$.
+\end{enumerate}
+\end{solution}
+
+\exercise{1.3.E}
+\begin{solution}
+If $I$ is filtered and $F\colon I\to\mathrm{Sets}$, then $\colim_I F$ is the disjoint
+union $\coprod_iF(i)$ modulo the relation $x_i\sim x_j$ if there exist maps
+$i\to k$ and $j\to k$ such that the images of $x_i$ and $x_j$ in $F(k)$ agree.
+Reflexivity is immediate, and symmetry just swaps the two maps.  For transitivity,
+suppose $x_i\sim x_j$ through maps to $k$, and $x_j\sim x_\ell$ through maps to
+$m$.  Filteredness gives an object $n$ receiving maps from $k$ and $m$.  The two
+resulting maps $j\to n$ may not be equal, but the second filteredness condition
+lets us pass once more to an object where they become equal.  At that later object,
+the images of $x_i$ and $x_\ell$ are equal, so $x_i\sim x_\ell$.
+
+Let $Q$ be the quotient.  The maps $F(i)\to Q$ are compatible by construction.
+If $\{F(i)\to T\}$ is any compatible cocone, define $Q\to T$ by sending the class
+of $x_i$ to its image in $T$.  The defining relation guarantees this is well-defined,
+and uniqueness follows because every element of $Q$ has a representative from
+some $F(i)$.  Thus $Q$ is the colimit.
+\end{solution}
+
+\exercise{1.3.F}
+\begin{solution}
+For a filtered system of $A$-modules $M_i$, construct the colimit as the filtered
+colimit of underlying sets and define addition and scalar multiplication after
+passing to a common index.  If $x\in M_i$ and $y\in M_j$, choose $k$ receiving
+maps from both $i$ and $j$, and set
+\[
+  [x]+[y]=[x_k+y_k]\in M_k.
+\]
+Filteredness and the compatibility relation show this is independent of choices.
+Indeed, if one changes representatives or chooses another common target $k'$,
+filteredness gives a later object receiving maps from $k$ and $k'$, and the
+equalizing condition lets us compare the two induced sums there.  Scalar
+multiplication is defined by $a[x]=[ax]$ in any representative $M_i$; the
+$A$-linearity of the transition maps makes this independent of the representative.
+The module axioms hold after passing to a common later object, where they are
+the usual module axioms in a single $M_k$.  The universal property is checked
+exactly as for sets, with linearity inherited from the representatives.
+\end{solution}
+
+\exercise{1.3.G}
+\begin{solution}
+Let $S$ be a multiplicative subset of an integral domain $A$.  Consider the filtered
+category with one object for each $s\in S$, and a morphism $s\to st$
+corresponding to multiplication by $t$.  The corresponding system of $A$-modules
+may be viewed either as copies of $A$ with transition map multiplication by $t$,
+or, inside the fraction field, as the inclusions
+\[
+  \frac1sA\subset \frac1{st}A,\qquad \frac as\mapsto \frac{at}{st}.
+\]
+The index category is filtered because $s$ and $t$ both map to $st$.  The colimit
+identifies $a/s$ with $at/(st)$, which is exactly the usual equivalence relation for
+fractions in $S^{-1}A$.  Hence $S^{-1}A=\colim_{s\in S}(1/s)A$ as
+$A$-modules.
+\end{solution}
+
+\exercise{1.3.H}
+\begin{solution}
+For an arbitrary diagram of $A$-modules $F\colon I\to\Mod_A$, form
+\[
+  \bigoplus_{\alpha:i\to j} F(i)
+  \xrightarrow{d}
+  \bigoplus_i F(i)
+  \longrightarrow \colim_I F\longrightarrow 0,
+\]
+where the summand indexed by $\alpha:i\to j$ maps by
+$x\mapsto \iota_j(F(\alpha)x)-\iota_i(x)$.  The cokernel is the desired colimit:
+maps from it to an $A$-module $N$ are precisely compatible families of maps
+$F(i)\to N$.
+\end{solution}
+
+\subsection{Adjoints}
+
+\exercise{1.4.A}
+\begin{solution}
+The naturality square for the bijections
+\[
+  \tau_{A,B}\colon \Hom_B(F(A),B)\cong \Hom_A(A,G(B))
+\]
+must say that for $u\colon A'\to A$ and $v\colon B\to B'$ the two ways of
+passing from a map $F(A)\to B$ to a map $A'\to G(B')$ agree:
+\[
+  G(v)\circ \tau_{A,B}(h)\circ u
+  =
+  \tau_{A',B'}(v\circ h\circ F(u)).
+\]
+\end{solution}
+
+\exercise{1.4.B}
+\begin{solution}
+Define
+\[
+  \eta_A:=\tau_{A,F(A)}(\id_{F(A)})\colon A\to GF(A).
+\]
+If $g\colon F(A)\to B$, naturality in the second variable gives
+\[
+  \tau_{A,B}(g)=G(g)\circ \tau_{A,F(A)}(\id_{F(A)})
+  =G(g)\circ\eta_A.
+\]
+Similarly define
+\[
+  \epsilon_B:=\tau^{-1}_{G(B),B}(\id_{G(B)})\colon FG(B)\to B.
+\]
+If $f\colon A\to G(B)$, naturality in the first variable gives
+\[
+  \tau^{-1}_{A,B}(f)=\epsilon_B\circ F(f).
+\]
+Thus the maps $\eta_A$ and $\epsilon_B$ have the required properties.
+\end{solution}
+
+\exercise{1.4.C}
+\begin{solution}
+There is a natural bijection
+\[
+  \Hom_A(M\otimes_A N,P)\cong \operatorname{Bilin}_A(M\times N,P)
+  \cong \Hom_A(M,\Hom_A(N,P)).
+\]
+The first bijection is the universal property of tensor product; the second sends a
+bilinear map $b$ to the linear map $m\mapsto(n\mapsto b(m,n))$.  Hence
+$(-)\otimes_A N$ is left adjoint to $\Hom_A(N,-)$.
+\end{solution}
+
+\exercise{1.4.D}
+\begin{solution}
+The adjunction is the natural bijection
+\[
+  \Hom_A(M\otimes_A N,P)\cong \Hom_A(M,\Hom_A(N,P)),
+\]
+given by currying:
+\[
+  f\mapsto \bigl(m\mapsto(n\mapsto f(m\otimes n))\bigr).
+\]
+Its inverse sends $g\colon M\to\Hom_A(N,P)$ to the map
+$M\otimes_A N\to P$ induced by the bilinear pairing
+$(m,n)\mapsto g(m)(n)$.
+\end{solution}
+
+\exercise{1.4.E}
+\begin{solution}
+Let $B\to A$ be a ring map.  Restriction of scalars sends an $A$-module to the
+same abelian group regarded as a $B$-module.  The functor
+$A\otimes_B-$ is left adjoint to restriction of scalars:
+\[
+  \Hom_A(A\otimes_B M,N)\cong \Hom_B(M,N),
+\]
+where a map on the left is sent to $m\mapsto f(1\otimes m)$.
+The functor $\Hom_B(A,-)$ is right adjoint to restriction:
+\[
+  \Hom_A(N,\Hom_B(A,P))\cong \Hom_B(N_B,P),
+\]
+where $N$ is an $A$-module, $P$ is a $B$-module, $N_B$ denotes $N$ with scalars
+restricted to $B$, and the $A$-module structure on $\Hom_B(A,P)$ is
+$(a\cdot \phi)(a')=\phi(a'a)$.
+\end{solution}
+
+\exercise{1.4.F}
+\begin{solution}
+Let $S$ be an abelian semigroup that is already an abelian group, and let
+$f\colon S\to G'$ be a semigroup homomorphism to an abelian group.  We show
+that $f$ is automatically a group homomorphism.  If $0_S$ is the identity of $S$,
+then
+\[
+  f(0_S)=f(0_S+0_S)=f(0_S)+f(0_S),
+\]
+so cancellation in $G'$ gives $f(0_S)=0$.  If $s\in S$, then
+\[
+  f(s)+f(-s)=f(0_S)=0,
+\]
+so $f(-s)=-f(s)$.  Thus $f$ preserves the identity and inverses, and hence is a
+group homomorphism.  Therefore every semigroup map from $S$ to an abelian
+group factors uniquely through $\id_S\colon S\to S$, so $\id_S$ is a
+groupification.
+\end{solution}
+
+\exercise{1.4.G}
+\begin{solution}
+For a nonempty abelian semigroup $S$, define $H(S)$ to be the quotient of
+$S\times S$ by the relation
+\[
+  (a,b)\sim(c,d)\quad\Longleftrightarrow\quad
+  \text{there exists }e\in S\text{ with }a+d+e=b+c+e.
+\]
+Write $[a,b]$ for the class, with addition
+$[a,b]+[c,d]=[a+c,b+d]$.  This is an abelian group with inverse
+$-[a,b]=[b,a]$: the relation is an equivalence relation by adding a common
+element of $S$ to compare two witnesses, addition is well-defined by adding the
+witnesses for the two equivalences, $[a,a]$ is independent of $a$ because
+$(a,a)\sim(b,b)$ after adding $e=a+b$, and
+$[a,b]+[b,a]=[a+b,a+b]$ is this zero element.
+
+For a semigroup map $u\colon S\to T$, define
+\[
+  H(u)([a,b])=[u(a),u(b)].
+\]
+This is well-defined because $a+d+e=b+c+e$ implies
+$u(a)+u(d)+u(e)=u(b)+u(c)+u(e)$.  It clearly preserves identities and
+composition, so $H$ is a functor.
+
+To define the semigroup map $S\to H(S)$ without assuming an identity in $S$,
+choose once and for all an element $s_0\in S$ and set
+\[
+  \pi(a)=[a+s_0,s_0].
+\]
+This is independent of the auxiliary choice: if $s_1\in S$, then
+$(a+s_0,s_0)\sim(a+s_1,s_1)$, because adding the witness $s_0+s_1$ makes both
+sides equal to $a+2s_0+2s_1$.  Also
+\[
+  \pi(a+b)=[a+b+s_0,s_0]=[a+b+2s_0,2s_0]=\pi(a)+\pi(b),
+\]
+where the middle equality follows from the defining relation.
+
+Given any semigroup map $f\colon S\to G$ to an abelian group, define
+\[
+  \widetilde f([a,b])=f(a)-f(b).
+\]
+The defining relation makes this well-defined, since
+$a+d+e=b+c+e$ implies $f(a)+f(d)=f(b)+f(c)$ after cancellation of $f(e)$ in
+$G$.  Then
+\[
+  \widetilde f(\pi(a))=f(a+s_0)-f(s_0)=f(a),
+\]
+and uniqueness follows because $[a,b]=\pi(a)-\pi(b)$.  Thus $H$ is left adjoint
+to the forgetful functor from abelian groups to nonempty abelian semigroups.
+\end{solution}
+
+\exercise{1.4.H}
+\begin{solution}
+Let $F\colon \Mod_{S^{-1}A}\to\Mod_A$ be restriction of scalars.  The localization
+functor
+\[
+  G\colon \Mod_A\to\Mod_{S^{-1}A},\qquad M\mapsto S^{-1}M
+\]
+is left adjoint to $F$.  Explicitly, if $N$ is an $S^{-1}A$-module, then
+\[
+  \Hom_{S^{-1}A}(S^{-1}M,N)\cong \Hom_A(M,FN)
+\]
+by sending $\psi$ to $m\mapsto\psi(m/1)$.  Conversely, if
+$\alpha\colon M\to FN$ is $A$-linear, define
+\[
+  \widetilde\alpha(m/s)=s^{-1}\alpha(m).
+\]
+This is well-defined because elements of $S$ act invertibly on $N$, and it is the
+unique $S^{-1}A$-linear map extending $\alpha$.  The two constructions are
+inverse and natural in $M$ and $N$.
+\end{solution}
+
+\subsection{Abelian Categories}
+
+\exercise{1.5.A}
+\begin{solution}
+For a complex $A^\bullet$ of modules, $H^i(A^\bullet)=\ker f_i/\im f_{i-1}$.
+Since $\im f_i\subset A^{i+1}$ and $A^{i+1}\to\coker f_i$ is the quotient map, we
+have the short exact sequence
+\[
+  0\to \im f_i\to A^{i+1}\to \coker f_i\to0.
+\]
+Also $\ker(\coker f_{i-1}\to \im f_i)$ is precisely
+$\ker f_i/\im f_{i-1}=H^i(A^\bullet)$, so
+\[
+  0\to H^i(A^\bullet)\to \coker f_{i-1}\to \im f_i\to0
+\]
+is exact.
+\end{solution}
+
+\exercise{1.5.B}
+\begin{solution}
+Let $Z^i=\ker d^i$ and $B^i=\im d^{i-1}$.  Then
+\[
+  0\to Z^i\to A^i\to B^{i+1}\to0,\qquad
+  0\to B^i\to Z^i\to H^i(A^\bullet)\to0
+\]
+are exact.  Hence
+\[
+  \dim A^i=\dim Z^i+\dim B^{i+1}
+  =\dim B^i+\dim H^i(A^\bullet)+\dim B^{i+1}.
+\]
+Taking the finite alternating sum over all $i$, the $B^i$ terms cancel in pairs,
+leaving
+\[
+  \sum_i(-1)^i\dim A^i=\sum_i(-1)^i h^i(A^\bullet).
+\]
+If the complex is exact, all $h^i$ vanish, so the alternating sum of the dimensions
+of the $A^i$ is zero.
+\end{solution}
+
+\exercise{1.5.C}
+\begin{solution}
+Let $\mathrm{Com}\,C$ be the category of complexes in an abelian category $C$.
+Kernels and cokernels are computed degreewise.  If $u^\bullet\colon A^\bullet\to
+B^\bullet$ is a map of complexes, define
+\[
+  (\ker u)^i=\ker(u^i\colon A^i\to B^i),\qquad
+  (\coker u)^i=\coker(u^i\colon A^i\to B^i).
+\]
+The differentials on $A^\bullet$ and $B^\bullet$ induce differentials on these
+degreewise kernels and cokernels because the squares commute.  Since kernels,
+cokernels, images, and coimages in $C$ satisfy the abelian-category axioms, the
+same is true degreewise in $\mathrm{Com}\,C$.  In particular, the canonical map
+$\operatorname{coim}u^\bullet\to\im u^\bullet$ is an isomorphism degreewise.
+Thus $\mathrm{Com}\,C$ is an abelian category.
+\end{solution}
+
+\exercise{1.5.D}
+\begin{solution}
+Let $f^\bullet\colon A^\bullet\to B^\bullet$ be a map of complexes.  Since
+$d_Bf=fd_A$, $f$ sends cycles to cycles and boundaries to boundaries.  Hence
+there is an induced map
+\[
+  H^i(A^\bullet)\to H^i(B^\bullet),\qquad [a]\mapsto [f^i(a)].
+\]
+This is well-defined because replacing $a$ by $a+d_A b$ replaces $f(a)$ by
+$f(a)+d_B f(b)$.
+Identity maps induce identity maps on homology, and for maps of complexes
+$A^\bullet\xto{f}B^\bullet\xto{g}C^\bullet$ the induced map of $gf$ is the
+composite of the induced maps of $f$ and $g$.  Hence $H^i$ is a covariant functor.
+\end{solution}
+
+\exercise{1.5.E}
+\begin{solution}
+If $f,g\colon A^\bullet\to B^\bullet$ are homotopic, then
+$f-g=d_Bh+hd_A$ for maps $h^i\colon A^i\to B^{i-1}$.  If $a$ is a cycle, then
+\[
+  (f-g)(a)=d_Bh(a)+h(d_Aa)=d_Bh(a),
+\]
+which is a boundary.  Thus $f$ and $g$ induce the same map on homology.
+\end{solution}
+
+\exercise{1.5.F}
+\begin{solution}
+It suffices to check exactness at a three-term piece
+$A'\xto{u}A\xto{v}A''$, i.e. $\im u=\ker v$.  This is equivalent to the exactness
+of
+\[
+  A'\to A\to \im v\to0
+  \qquad\text{and}\qquad
+  0\to\ker v\to A\to A''.
+\]
+If $F$ is exact, it is both right- and left-exact, so applying $F$ preserves these
+two exact sequences.  Therefore $\im F(u)=\ker F(v)$, which is exactness of
+$F(A')\to F(A)\to F(A'')$.
+\end{solution}
+
+\exercise{1.5.G}
+\begin{solution}
+\begin{enumerate}
+\item
+Localization is exact.  Right-exactness follows from
+$S^{-1}M\cong S^{-1}A\otimes_A M$ and the right-exactness of tensor product.
+For left-exactness, if $0\to M'\to M$ is injective and $m'/s$ maps to zero in
+$S^{-1}M$, then some $t\in S$ kills the image of $m'$ in $M$.  Injectivity gives
+$tm'=0$ in $M'$, so $m'/s=0$ in $S^{-1}M'$.
+\item
+The functor $(-)\otimes_A M$ is right-exact by the argument of Exercise 1.2.H:
+if $N'\to N\to N''\to0$ is exact, then
+$N'\otimes_A M\to N\otimes_A M\to N''\otimes_A M\to0$ is exact.
+\item
+If $0\to N'\to N\to N''$ is exact, then
+\[
+  0\to\Hom_A(M,N')\to\Hom_A(M,N)\to\Hom_A(M,N'')
+\]
+is exact: a map $M\to N$ maps to zero in $N''$ exactly when it factors uniquely
+through $N'=\ker(N\to N'')$.  The same kernel argument works in any abelian
+category for $\Hom(C,-)$.
+\item
+If $N'\to N\to N''\to0$ is exact, then
+\[
+  0\to\Hom_A(N'',M)\to\Hom_A(N,M)\to\Hom_A(N',M)
+\]
+is exact: a map $N\to M$ dies on $N'$ exactly when it factors uniquely through
+$N''=\coker(N'\to N)$.  The same cokernel argument works in any abelian
+category for $\Hom(-,C)$.
+\end{enumerate}
+\end{solution}
+
+\exercise{1.5.H}
+\begin{solution}
+Let $M$ be finitely presented, so
+$A^m\to A^n\to M\to0$ is exact.  Apply $\Hom_A(-,N)$ to get an exact sequence
+\[
+  0\to \Hom_A(M,N)\to N^n\to N^m.
+\]
+Localizing gives an exact sequence
+\[
+  0\to S^{-1}\Hom_A(M,N)\to (S^{-1}N)^n\to (S^{-1}N)^m.
+\]
+On the other hand, localizing the finite presentation gives
+$(S^{-1}A)^m\to(S^{-1}A)^n\to S^{-1}M\to0$, and applying
+$\Hom_{S^{-1}A}(-,S^{-1}N)$ gives the same kernel.  Hence
+\[
+  S^{-1}\Hom_A(M,N)\cong
+  \Hom_{S^{-1}A}(S^{-1}M,S^{-1}N).
+\]
+\end{solution}
+
+\exercise{1.5.I}
+\begin{solution}
+\begin{enumerate}
+\item
+Assume $F$ is right-exact.  From
+$C^i\to C^{i+1}\to\coker d^i\to0$ we get
+$FC^{i+1}\to F\coker d^i\to0$, hence
+$F\coker d^i\cong \coker(Fd^i)$.  The exact sequence
+$0\to\im d^i\to C^{i+1}\to\coker d^i\to0$ then gives an epimorphism
+$F(\im d^i)\twoheadrightarrow \im(Fd^i)$.  Applying $F$ to
+$0\to H^i(C^\bullet)\to\coker d^{i-1}\to\im d^i\to0$ and using right-exactness
+produces a natural map
+\[
+  F H^i(C^\bullet)\longrightarrow
+  \ker\bigl(\coker(Fd^{i-1})\to\im(Fd^i)\bigr)=H^i(FC^\bullet).
+\]
+\item
+The left-exact case is dual.  Left-exactness gives natural maps
+$\ker(Fd^i)\to F(\ker d^i)$ and $\im(Fd^{i-1})\to F(\im d^{i-1})$, and applying
+$F$ to
+$0\to\im d^{i-1}\to\ker d^i\to H^i(C^\bullet)\to0$
+gives a natural morphism
+\[
+  H^i(FC^\bullet)\longrightarrow F H^i(C^\bullet).
+\]
+\item
+If $F$ is exact, then it preserves kernels, images, and cokernels.  Hence the
+displayed maps identify both sides with
+\[
+  F(\ker d^i/\im d^{i-1})
+  \cong \ker(Fd^i)/\im(Fd^{i-1}),
+\]
+so the maps in (a) and (b) are inverse isomorphisms.
+\end{enumerate}
+\end{solution}
+
+\exercise{1.5.J}
+\begin{solution}
+Let $F_i\to G_i$ be a diagram of morphisms in an abelian category with limits.
+Let $K_i=\ker(F_i\to G_i)$.  The projections
+$\varprojlim K_i\to K_i\to F_i$ form a compatible cone over the $F_i$, and its
+composite with each $G_i$ is zero; hence it induces a morphism
+\[
+  \varprojlim K_i\longrightarrow \ker(\varprojlim F_i\to\varprojlim G_i).
+\]
+Conversely, if $T$ maps to $\varprojlim F_i$ and the composite
+$T\to\varprojlim G_i$ is zero, then each composite $T\to F_i\to G_i$ is zero, so
+$T\to F_i$ factors uniquely through $K_i$.  These factorizations are compatible in
+$i$, hence define a unique $T\to\varprojlim K_i$.  This proves that
+$\varprojlim K_i$ has the universal property of the kernel.
+\end{solution}
+
+\exercise{1.5.K}
+\begin{solution}
+A limit over $I$ of objects that are themselves limits over $J$ represents
+compatible families indexed by pairs $(i,j)$, with all compatibility conditions in
+both directions.  This is the same universal property as the limit over the product
+index category $I\times J$.  Hence, whenever the limits exist,
+\[
+  \varprojlim_i\varprojlim_j F(i,j)\cong
+  \varprojlim_{(i,j)}F(i,j)\cong
+  \varprojlim_j\varprojlim_i F(i,j).
+\]
+\end{solution}
+
+\exercise{1.5.L}
+\begin{solution}
+In $\Mod_A$, filtered colimits commute with finite limits.  It suffices to check
+products and equalizers.  Finite products agree with finite direct sums, and
+filtered colimits commute with direct sums by their explicit construction.
+For equalizers, if an element maps to zero after taking the filtered colimit, it maps
+to zero at some later stage; filteredness supplies a common later stage for the
+finite data involved.  Thus kernels commute with filtered colimits.
+\end{solution}
+
+\exercise{1.5.M}
+\begin{solution}
+Homology is built from kernels, images, and cokernels.  In $\Mod_A$, filtered
+colimits commute with kernels by Exercise 1.5.L and with cokernels because all
+colimits commute with colimits.  Images can be described as kernels of cokernels
+or cokernels of kernels.  Therefore filtered colimits commute with homology.
+\end{solution}
+
+\exercise{1.5.N}
+\begin{solution}
+The maps in the inverse systems induce maps
+\[
+  0\to \varprojlim A_n\to \varprojlim B_n\to \varprojlim C_n.
+\]
+Left-exactness of limits gives exactness at the first two terms.  It remains to
+prove surjectivity onto $\varprojlim C_n$.  Let $(c_n)\in\varprojlim C_n$.  Choose
+$b_0\in B_0$ mapping to $c_0$.  Suppose $b_n\in B_n$ has been chosen mapping
+to $c_n$.  Choose any lift $b'_{n+1}\in B_{n+1}$ of $c_{n+1}$.  Its image in $B_n$
+and $b_n$ both map to $c_n$, so their difference lies in $A_n$.  Since
+$A_{n+1}\to A_n$ is surjective, choose $a_{n+1}\in A_{n+1}$ mapping to this
+difference, and replace $b'_{n+1}$ by $b'_{n+1}-a_{n+1}$.  The new element maps
+to $c_{n+1}$ and is compatible with $b_n$.  Inductively we obtain a compatible
+system $(b_n)$ lifting $(c_n)$, so the map $\varprojlim B_n\to\varprojlim C_n$ is
+surjective.
+\end{solution}
+
+\subsection{Spectral Sequences}
+
+\exercise{1.6.A}
+\begin{solution}
+In total degree $0$ there is only one possible first-quadrant term, namely
+$E^{0,0}$.  No nonzero differential can enter or leave it after the first page, so
+\[
+  H^0(E^\bullet)=E_\infty^{0,0}=E_2^{0,0}.
+\]
+
+In total degree $1$, the filtration on $H^1(E^\bullet)$ has two graded pieces
+$E_\infty^{0,1}$ and $E_\infty^{1,0}$.  The term $E_2^{0,1}$ has no possible
+incoming or outgoing higher differential in the first quadrant, so
+$E_2^{0,1}=E_\infty^{0,1}$ and hence injects into $H^1(E^\bullet)$.  The quotient
+of $H^1(E^\bullet)$ by this subobject maps to $E_2^{1,0}$; its image is precisely
+the part of $E_2^{1,0}$ surviving to $E_\infty^{1,0}$.
+
+The only possible higher differential leaving $E_2^{1,0}$ is
+\[
+  d_2^{1,0}\colon E_2^{1,0}\to E_2^{0,2}.
+\]
+Thus the image of $H^1(E^\bullet)\to E_2^{1,0}$ is $\ker d_2^{1,0}$.  Similarly,
+the cokernel of $d_2^{1,0}$ injects into the filtration piece of $H^2(E^\bullet)$
+whose first associated graded term is $E_\infty^{0,2}$.  This gives the standard
+five-term exact sequence
+\[
+  0\to E_2^{0,1}\to H^1(E^\bullet)\to E_2^{1,0}
+  \xrightarrow{d_2^{1,0}} E_2^{0,2}\to H^2(E^\bullet).
+\]
+\end{solution}
+
+\exercise{1.6.B}
+\begin{solution}
+Put the two exact rows into a two-row double complex, with the vertical maps
+$a,b,c,\dots$ as the vertical differentials, including the displayed zeros and tails.
+If we first take horizontal cohomology, the two rows are exact, so the rightward
+$E_1$ page is zero everywhere.  Hence the total cohomology of the double complex
+is zero.
+
+If instead we first take vertical cohomology, the upward $E_1$ page consists of
+\[
+  \cdots\to W\to \ker a\to\ker b\to\ker c
+\]
+in the lower row and
+\[
+  \coker a\to\coker b\to\coker c\to A'\to\cdots
+\]
+in the upper row.  Taking cohomology horizontally gives exactness along each row
+of this page, except possibly at the right end of the lower row and the left end of
+the upper row.  The next differential $d_2$ goes from the surviving quotient of
+$\ker c$ to the surviving subobject of $\coker a$; this is the connecting map
+$\ker c\to\coker a$.  Since the other orientation showed zero total cohomology,
+this $d_2$ supplies precisely the missing splice: its kernel is the image of
+$\ker b\to\ker c$, and its image is the kernel of $\coker a\to\coker b$.
+Therefore
+\[
+ \cdots\to W\to\ker a\to\ker b\to\ker c
+ \to\coker a\to\coker b\to\coker c\to A'\to\cdots
+\]
+is exact.
+\end{solution}
+
+\exercise{1.6.C}
+\begin{solution}
+In the notation of (1.6.6.1), it suffices to assume that $\beta$ and $\delta$ are
+isomorphisms, $\alpha$ is surjective, and $\epsilon$ is injective; then $\gamma$ is an
+isomorphism.
+
+Indeed, compute the spectral sequence first horizontally.  Exactness of the two
+rows, together with the hypotheses on $\alpha,\beta,\delta,\epsilon$, shows that
+the only possible nonzero horizontal-first $E_1$ terms lie at the far left and far
+right of the diagram.  Thus the total cohomology vanishes in the two total degrees
+represented by the middle vertical arrow $\gamma$.  Computing first vertically, the
+upward $E_1$ page has zeros in the columns for $\beta$ and $\delta$, has
+$\coker\alpha=0$ in the upper left because $\alpha$ is surjective, and has
+$\ker\epsilon=0$ in the lower right because $\epsilon$ is injective.  Therefore, in
+those two total degrees, the only possible terms are $\ker\gamma$ and
+$\coker\gamma$.  They must vanish because the same total cohomology vanishes.
+Hence $\gamma$ is both injective and surjective.  This is the usual five-lemma
+argument with the spectral sequence revealing that the leftmost isomorphism only
+needs to be surjective and the rightmost only needs to be injective.
+\end{solution}
+
+\exercise{1.6.D}
+\begin{solution}
+Assume $\beta$ and $\delta$ are injective and $\alpha$ is surjective.  In the upward
+first page of the double complex, the terms in the relevant part are the kernels
+and cokernels of the vertical maps.  The assumptions say
+\[
+  \coker\alpha=0,\qquad
+  \ker\beta=0,\qquad \ker\delta=0.
+\]
+The horizontal exactness computation shows that the total cohomology in the
+degree corresponding to $\ker\gamma$ is zero.  Since the neighboring terms that
+could contribute to this degree vanish by the stated hypotheses, the vertical-first
+spectral sequence forces $\ker\gamma=0$.  Hence $\gamma$ is injective.
+
+The dual statement is: if $\beta$ and $\delta$ are surjective and $\epsilon$ is
+injective, then $\gamma$ is surjective.  It follows by reversing arrows, or by the
+same spectral-sequence comparison applied to cokernels rather than kernels.
+\end{solution}
+
+\exercise{1.6.E}
+\begin{solution}
+For a map of complexes $\mu\colon A^\bullet\to B^\bullet$, define the mapping cone
+$C(\mu)^n=B^n\oplus A^{n+1}$ with differential
+\[
+  d(b,a)=(d_Bb+\mu(a),-d_Aa).
+\]
+A direct computation gives $d^2=0$.  There is a short exact sequence of complexes
+\[
+  0\to B^\bullet\to C(\mu)^\bullet\to A^\bullet[1]\to0.
+\]
+Equivalently, view $C(\mu)$ as the total complex of the two-row double complex
+$A^\bullet\to B^\bullet$.  The spectral sequence obtained by first taking vertical
+cohomology has two rows, $H^i(A^\bullet)$ and $H^i(B^\bullet)$, with differential
+induced by $\mu$.  The total cohomology therefore gives the long exact sequence
+\[
+  \cdots\to H^{i-1}(C^\bullet)\to H^i(A^\bullet)\to H^i(B^\bullet)
+  \to H^i(C^\bullet)\to H^{i+1}(A^\bullet)\to\cdots .
+\]
+In particular, $C^\bullet$ is exact if and only if
+$H^i(A^\bullet)\to H^i(B^\bullet)$ is an isomorphism for every $i$.
+\end{solution}
+
+\exercise{1.6.F}
+\begin{solution}
+Given a short exact sequence of complexes
+\[
+  0\to A^\bullet\to B^\bullet\to C^\bullet\to0,
+\]
+form the three-row double complex with rows $A^\bullet$, $B^\bullet$, and
+$C^\bullet$, and vertical maps the maps in the short exact sequence.  If we first
+take vertical cohomology, every column is exact, so the spectral sequence
+collapses to zero total cohomology.
+
+If we first take horizontal cohomology, the first page is the complex
+\[
+  0\to H^i(A^\bullet)\to H^i(B^\bullet)\to H^i(C^\bullet)\to0
+\]
+in each horizontal degree.  Its $d_1$ maps are the displayed maps on cohomology.
+The only higher differential that can connect adjacent horizontal degrees is
+\[
+  d_2\colon H^i(C^\bullet)\longrightarrow H^{i+1}(A^\bullet),
+\]
+the connecting homomorphism.  Since the vertical-first computation gave zero
+total cohomology, the horizontal-first spectral sequence must converge to zero.
+Thus the kernel of each such $d_2$ is the image of
+$H^i(B^\bullet)\to H^i(C^\bullet)$, and the image of $d_2$ is the kernel of
+$H^{i+1}(A^\bullet)\to H^{i+1}(B^\bullet)$.  Therefore the $d_1$ maps together
+with these $d_2$ connecting maps splice into the exact sequence
+\[
+  \cdots\to H^i(A^\bullet)\to H^i(B^\bullet)\to H^i(C^\bullet)
+  \to H^{i+1}(A^\bullet)\to H^{i+1}(B^\bullet)\to\cdots .
+\]
+Concretely, this $d_2$ is the usual connecting map: lift a cycle in $C^i$ to
+$B^i$, apply the differential, and use exactness to regard the result as a cycle in
+$A^{i+1}$.
+\end{solution}
+
+\section{Chapter 2: Sheaves}
+
+\subsection{Motivating Example}
+
+\exercise{2.1.A}
+\begin{solution}
+Let $\OO_p$ be the local ring of germs of smooth functions at $p$, and let
+$\mathfrak m_p$ be the ideal of germs vanishing at $p$.  If $[f]\notin\mathfrak m_p$,
+then $f(p)\neq0$.  By continuity, after shrinking to a neighborhood of $p$, the
+function $f$ is nowhere zero.  Hence $1/f$ is smooth on that neighborhood, so
+$[f]$ is invertible in $\OO_p$.  Therefore every nonunit lies in $\mathfrak m_p$,
+and $\mathfrak m_p$ is the unique maximal ideal.
+\end{solution}
+
+\exercise{2.1.B}
+\begin{solution}
+For smooth functions, define
+\[
+  d_p\colon \mathfrak m_p\longrightarrow T_p^*M,\qquad [f]\mapsto df_p.
+\]
+If $f,g\in\mathfrak m_p$, then $d(fg)_p=f(p)dg_p+g(p)df_p=0$, so
+$\mathfrak m_p^2\subseteq\ker d_p$.  Thus $d_p$ induces
+$\mathfrak m_p/\mathfrak m_p^2\to T_p^*M$.
+
+In local coordinates $x_1,\dots,x_n$ centered at $p$, Taylor's formula gives
+\[
+  f=\sum_i \frac{\partial f}{\partial x_i}(p)x_i+r,
+  \qquad r(p)=0,\quad dr_p=0.
+\]
+The Hadamard lemma, applied twice to $r$, writes
+$r=\sum_{i,j}x_ix_jh_{ij}$ for smooth germs $h_{ij}$; hence
+$r\in\mathfrak m_p^2$.
+Thus the classes of $x_i$ form a basis of $\mathfrak m_p/\mathfrak m_p^2$, and
+they map to the basis $dx_i|_p$ of $T_p^*M$.  Hence the induced map is an
+isomorphism: linear independence follows because
+$\sum a_ix_i\in\mathfrak m_p^2$ implies
+$\sum a_i\,dx_i|_p=0$.  For continuous functions there is no differential; indeed in one
+variable every germ $f\in\mathfrak m_0$ may be written as
+$f=(\sqrt{|f|})(\operatorname{sgn}(f)\sqrt{|f|})$, so the algebraic quotient is too
+small to remember first-order data.  For $C^1$ functions the derivative exists, but
+the kernel of $d_0$ can be larger than $\mathfrak m_0^2$: the germ
+$|x|^{3/2}$ is $C^1$ and has value and derivative $0$ at $0$, while any finite sum
+of products of $C^1$ germs vanishing at $0$ is $O(x^2)$.
+\end{solution}
+
+\subsection{Definition of Sheaf and Presheaf}
+
+\exercise{2.2.A}
+\begin{solution}
+Let $\mathcal U(X)$ be the category whose objects are open subsets of $X$ and
+whose morphisms are inclusions.  A presheaf assigns to each open $U$ a set
+$\F(U)$ and to each inclusion $U\subset V$ a restriction map
+$\F(V)\to\F(U)$, with identity and composition rules.  This is exactly a
+contravariant functor $\mathcal U(X)\to\mathrm{Sets}$.
+\end{solution}
+
+\exercise{2.2.B}
+\begin{solution}
+\begin{enumerate}
+\item
+Bounded functions form a presheaf because restrictions of bounded functions are
+bounded.  They are not a sheaf: the functions $f_n(z)=z$ on the disks
+$U_n=\{z\in\mathbb C: |z|<n\}$ are bounded on each $U_n$ and agree on overlaps,
+but glue to $f(x)=x$ on $\mathbb C$, which is not bounded.
+\item
+Holomorphic functions admitting a holomorphic square root form a presheaf
+because a square root restricts.  They are not a sheaf.  On
+$\mathbb C^\times$, the function $z$ has square roots locally, since small simply
+connected open sets admit a branch of the logarithm, but $z$ has no global
+holomorphic square root on $\mathbb C^\times$.  Indeed, if $h^2=z$, then
+$2h'/h=1/z$; integrating around the unit circle gives a left side in
+$4\pi i\mathbb Z$ and a right side equal to $2\pi i$, a contradiction.
+\end{enumerate}
+\end{solution}
+
+\exercise{2.2.C}
+\begin{solution}
+For an open cover $U=\bigcup_iU_i$, the sheaf condition says that $\F(U)$ is the
+equalizer
+\[
+  \F(U)\longrightarrow \prod_i\F(U_i)
+  \rightrightarrows \prod_{i,j}\F(U_i\cap U_j),
+\]
+where the two arrows are induced by restricting from $U_i$ and from $U_j$ to
+$U_i\cap U_j$.  Thus $\F(U)$ is the limit of the diagram consisting of the
+$\F(U_i)$ and $\F(U_i\cap U_j)$ with the two families of restriction maps.
+\end{solution}
+
+\exercise{2.2.D}
+\begin{solution}
+\begin{enumerate}
+\item
+Smooth, continuous, real-analytic, and arbitrary real-valued functions restrict to
+functions of the same kind.  If two such functions agree on an open cover, they
+agree pointwise.  If compatible functions are given on an open cover, their
+pointwise union defines a function on the union; smoothness, continuity, and
+real-analyticity are local properties, so the glued function has the same kind.
+\item
+For any topological space $X$, continuous real-valued functions form a sheaf:
+restriction is ordinary restriction, equality is local, and compatible continuous
+functions glue to a continuous function because continuity can be checked on an
+open cover of the domain.
+\end{enumerate}
+\end{solution}
+
+\exercise{2.2.E}
+\begin{solution}
+Restrictions of locally constant maps are locally constant.  If two locally constant
+maps $U\to S$ agree on an open cover, they agree pointwise.  If locally constant
+maps $f_i\colon U_i\to S$ agree on overlaps, define $f\colon U\to S$ by
+$f|_{U_i}=f_i$.  This is well-defined and locally constant because every point lies
+in some $U_i$ on which $f$ agrees locally with $f_i$.  Hence this is a sheaf.
+\end{solution}
+
+\exercise{2.2.F}
+\begin{solution}
+Let $\F(U)=\Hom_{\Top}(U,Y)$.  Restriction of continuous maps makes $\F$ a
+presheaf.  If two maps $U\to Y$ agree on an open cover, they agree pointwise.  If
+continuous maps $f_i\colon U_i\to Y$ agree on overlaps, they define a unique map
+$f\colon U\to Y$.  For any open $V\subset Y$,
+$f^{-1}(V)\cap U_i=f_i^{-1}(V)$ is open in $U_i$, hence $f^{-1}(V)$ is open in
+$U$.  Thus $f$ is continuous, and $\F$ is a sheaf.
+\end{solution}
+
+\exercise{2.2.G}
+\begin{solution}
+\begin{enumerate}
+\item
+For $U\subset X$, let $\F(U)$ be the set of continuous sections
+$s\colon U\to Y$ with $\mu s=\id_U$.  Restrictions are sections.  If sections agree
+on an open cover, they agree as maps.  Compatible local sections glue to a
+continuous map by Exercise 2.2.F, and the identity $\mu s=\id$ holds locally, hence
+globally.
+\item
+If $Y$ is a topological group, continuous maps $U\to Y$ form a group under
+pointwise multiplication.  Restrictions are group homomorphisms, and the sheaf
+axioms are those of Exercise 2.2.F.  Hence this is a sheaf of groups.
+\end{enumerate}
+\end{solution}
+
+\exercise{2.2.H}
+\begin{solution}
+For an inclusion $V'\subset V$ in $Y$, define
+\[
+  (\pi_*\F)(V)=\F(\pi^{-1}V),\qquad
+  \operatorname{res}_{V,V'}=
+  \operatorname{res}_{\pi^{-1}V,\pi^{-1}V'}.
+\]
+Since inverse image preserves inclusions and compositions, this is a presheaf.
+If $\F$ is a sheaf and $\{V_i\}$ covers $V$, then $\{\pi^{-1}V_i\}$ covers
+$\pi^{-1}V$.  The identity and gluing axioms for $\pi_*\F$ follow from those for
+$\F$ on this inverse-image cover.
+\end{solution}
+
+\exercise{2.2.I}
+\begin{solution}
+Let $\pi(p)=q$.  A germ in $(\pi_*\F)_q$ is represented by a section
+$s\in(\pi_*\F)(V)=\F(\pi^{-1}V)$, where $q\in V$.  Since $p\in\pi^{-1}V$, this
+section has a germ $s_p\in\F_p$.  Sending $[s,V]$ to $s_p$ gives the desired map
+$(\pi_*\F)_q\to\F_p$.  It is well-defined because agreement after shrinking $V$
+implies agreement after shrinking $\pi^{-1}V$ around $p$.
+\end{solution}
+
+\exercise{2.2.J}
+\begin{solution}
+Represent an element of $\OO_{X,p}$ by $a\in\OO_X(U)$ and an element of
+$\F_p$ by $s\in\F(V)$, with $p\in U\cap V$.  Define
+\[
+  a_p\cdot s_p=(a|_{U\cap V}\,s|_{U\cap V})_p.
+\]
+The compatibility of the module structures with restriction maps makes this
+well-defined.  The module axioms follow from the corresponding axioms on
+sections over open neighborhoods.
+\end{solution}
+
+\subsection{Morphisms}
+
+\exercise{2.3.A}
+\begin{solution}
+If $\varphi\colon\F\to\G$ is a morphism of presheaves and $p\in X$, define
+\[
+  \varphi_p([s,U])=[\varphi(U)(s),U].
+\]
+This is well-defined because $\varphi$ commutes with restriction.  It is functorial
+in $\varphi$, and in structured cases it preserves the relevant structure, e.g. it is
+$\OO_{X,p}$-linear for morphisms of $\OO_X$-modules.
+\end{solution}
+
+\exercise{2.3.B}
+\begin{solution}
+If $\alpha\colon\F\to\G$ is a morphism of sheaves on $X$, define
+\[
+  (\pi_*\alpha)(V)=\alpha(\pi^{-1}V)\colon
+  \F(\pi^{-1}V)\to\G(\pi^{-1}V).
+\]
+These maps commute with restrictions by naturality of $\alpha$.  Identities and
+compositions are preserved open-set by open-set, so $\pi_*$ is a functor
+$\mathrm{Sets}_X\to\mathrm{Sets}_Y$.
+\end{solution}
+
+\exercise{2.3.C}
+\begin{solution}
+For $U\subset X$, set
+$\mathcal Hom(\F,\G)(U)=\Mor(\F|_U,\G|_U)$.  If $V\subset U$, restriction sends a
+morphism $\F|_U\to\G|_U$ to its restriction $\F|_V\to\G|_V$, so this is a
+presheaf.
+
+Suppose $\{U_i\}$ covers $U$.  If two morphisms $\F|_U\to\G|_U$ agree after
+restriction to every $U_i$, then they agree on every open subset by the sheaf
+identity axiom applied to $\G$.  Conversely, compatible morphisms on the $U_i$
+define, for each open $W\subset U$, maps
+$\F(W\cap U_i)\to\G(W\cap U_i)$ that agree on overlaps.  For
+$s\in\F(W)$, the images glue uniquely to a section of $\G(W)$.  This defines a
+morphism $\F|_U\to\G|_U$, so $\mathcal Hom(\F,\G)$ is a sheaf.
+\end{solution}
+
+\exercise{2.3.D}
+\begin{solution}
+\begin{enumerate}
+\item
+A morphism from the one-point constant sheaf to $\F$ over $U$ is the same as
+choosing a section of $\F(U)$, functorially in $U$.  Hence
+$\mathcal Hom(\{p\},\F)\cong \F$.
+\item
+A morphism $\mathbb Z|_U\to\F|_U$ is determined by the image of $1$, giving a
+section of $\F(U)$; this identification is compatible with restrictions.  Thus
+$\mathcal Hom_{\Ab_X}(\mathbb Z,\F)\cong\F$.
+\item
+Similarly, an $\OO_X|_U$-linear map $\OO_X|_U\to\F|_U$ is determined by the
+image of $1\in\OO_X(U)$, and any section of $\F(U)$ occurs this way.  Hence
+$\mathcal Hom_{\Mod_{\OO_X}}(\OO_X,\F)\cong\F$.
+\end{enumerate}
+\end{solution}
+
+\exercise{2.3.E}
+\begin{solution}
+For $U\subset V$, restrict an element $s\in\ker(\F(V)\to\G(V))$ to
+$s|_U\in\F(U)$.  Since $\varphi$ commutes with restriction,
+$\varphi(s|_U)=\varphi(s)|_U=0$, so $s|_U$ lies in the kernel over $U$.  These
+restriction maps are inherited from $\F$, hence satisfy identity and composition
+rules.  Thus $\ker^{pre}\varphi$ is a presheaf.
+\end{solution}
+
+\exercise{2.3.F}
+\begin{solution}
+Let $\Hh=\operatorname{coker}^{pre}\varphi$, so
+$\Hh(U)=\operatorname{coker}(\F(U)\to\G(U))$.  If $\psi\colon\G\to\mathcal E$ is
+a presheaf morphism with $\psi\varphi=0$, then for each $U$ the map
+$\psi(U)$ factors uniquely through $\Hh(U)$ by the cokernel property in abelian
+groups.  These factorizations commute with restrictions because the maps
+$\psi(U)$ do.  Hence $\Hh$ satisfies the universal property of the cokernel in
+presheaves.
+\end{solution}
+
+\exercise{2.3.G}
+\begin{solution}
+Evaluation on $U$ sends a presheaf $\F$ to the abelian group $\F(U)$ and a
+morphism to its component on $U$, so it is a functor.  Since kernels, cokernels,
+images, and exactness for presheaves of abelian groups are computed open-set by
+open-set, this functor is exact.
+\end{solution}
+
+\exercise{2.3.H}
+\begin{solution}
+Exactness of presheaves of abelian groups is computed objectwise because kernels
+and cokernels are computed objectwise.  Therefore
+$0\to\F_1\to\cdots\to\F_n\to0$ is exact if and only if for every open $U$ the
+sequence
+$0\to\F_1(U)\to\cdots\to\F_n(U)\to0$ is exact.
+\end{solution}
+
+\exercise{2.3.I}
+\begin{solution}
+Let $\K(U)=\ker(\F(U)\to\G(U))$.  We already know $\K$ is a presheaf.  If
+$\{U_i\}$ covers $U$ and two sections of $\K(U)$ agree on each $U_i$, then they
+agree as sections of $\F(U)$, hence are equal.  If $s_i\in\K(U_i)$ agree on
+overlaps, they glue in $\F$ to a section $s\in\F(U)$.  Its image in $\G(U)$ has
+zero restriction to every $U_i$, hence is zero by the identity axiom for $\G$.
+Thus $s\in\K(U)$, so $\K$ is a sheaf.  Its universal property follows from the
+presheaf kernel universal property.
+\end{solution}
+
+\exercise{2.3.J}
+\begin{solution}
+Let $\F(U)$ be the group of holomorphic functions on $U$ admitting a holomorphic
+logarithm, written multiplicatively as invertible functions of the form
+$\exp(2\pi i f)$.  The sequence
+\[
+  0\to\mathbb Z\to\OO_X\to\F\to0
+\]
+has first map $n\mapsto n$ and second map $f\mapsto\exp(2\pi if)$.  The kernel
+of the exponential map consists of locally constant integer-valued holomorphic
+functions, i.e. $\mathbb Z$.  Surjectivity onto $\F(U)$ is by definition.
+
+The presheaf $\F$ is not a sheaf: on $\mathbb C^\times$, the function $z$ has a
+holomorphic logarithm locally, but no global holomorphic logarithm, since
+$\int_{|z|=1} dz/z=2\pi i\neq0$.
+\end{solution}
+
+\subsection{Stalks and Sheafification}
+
+\exercise{2.4.A}
+\begin{solution}
+Let $s,t\in\F(U)$ have the same germ at every $p\in U$.  For each $p$, there is an
+open neighborhood $U_p\subset U$ on which $s|_{U_p}=t|_{U_p}$.  The $U_p$ cover
+$U$, so the identity axiom implies $s=t$.
+\end{solution}
+
+\exercise{2.4.B}
+\begin{solution}
+Let $(s_p)_{p\in U}$ be compatible germs.  By definition, there is an open cover
+$\{U_i\}$ of $U$ and sections $f_i\in\F(U_i)$ whose germs are the given $s_p$ on
+$U_i$.  On $U_i\cap U_j$, the sections $f_i$ and $f_j$ have the same germ at every
+point, so Exercise 2.4.A gives $f_i=f_j$ on the overlap.  By gluability, the $f_i$
+glue to a section $f\in\F(U)$, whose germs are exactly the $s_p$.
+\end{solution}
+
+\exercise{2.4.C}
+\begin{solution}
+For $s\in\F(U)$, the sections $\varphi_1(s)$ and $\varphi_2(s)$ of $\G(U)$ have
+the same germ at every $p\in U$, because the induced maps on stalks agree.
+Since $\G$ is a sheaf, sections are determined by germs.  Hence
+$\varphi_1(s)=\varphi_2(s)$ for every $U$ and $s$, so $\varphi_1=\varphi_2$.
+\end{solution}
+
+\exercise{2.4.D}
+\begin{solution}
+If $\varphi\colon\F\to\G$ is an isomorphism, then all stalk maps are isomorphisms.
+Conversely assume every $\varphi_p$ is an isomorphism.
+
+Injectivity on sections follows from Exercise 2.4.A: if $\varphi(s)=\varphi(t)$,
+then $\varphi_p(s_p)=\varphi_p(t_p)$ for all $p$, hence $s_p=t_p$ for all $p$, so
+$s=t$.
+
+For surjectivity, let $g\in\G(U)$.  For each $p\in U$, choose the unique
+$f_p\in\F_p$ mapping to $g_p$.  We claim these germs are compatible.  Around
+$p$, represent $f_p$ by a section $a\in\F(V)$.  Since
+$\varphi(a)_p=g_p$, after replacing $V$ by a smaller neighborhood of $p$ we have
+$\varphi(a)=g|_V$.  Then for every $q\in V$, the germ $a_q$ maps to $g_q$, so by
+uniqueness of the preimage under $\varphi_q$ we have $a_q=f_q$.  Thus the
+family $(f_p)$ is compatible.  By Exercise 2.4.B,
+the $f_p$ glue to $f\in\F(U)$, and $\varphi(f)=g$.  Hence $\varphi$ is an
+isomorphism.
+\end{solution}
+
+\exercise{2.4.E}
+\begin{solution}
+Let $X=\{a,b\}$ with the discrete topology.
+\begin{enumerate}
+\item
+Define a presheaf $\F$ by $\F(X)=\{0,1\}$ and $\F(U)=\{*\}$ for every proper
+open $U$, with the only possible restrictions.  The two global sections have the
+same germs at $a$ and $b$, so sections are not determined by germs.
+\item
+Let $\mathbf 1$ be the terminal one-point presheaf.  There are two morphisms
+$\mathbf 1\to\F$, choosing respectively $0$ and $1$ over $X$ and choosing $*$
+over every proper open.  They induce the same maps on stalks, since all stalks of
+$\F$ are singletons, but the two presheaf morphisms are not equal.
+\item
+Either of the morphisms $\mathbf 1\to\F$ from (b) induces isomorphisms on all
+stalks, since all stalks of $\F$ are singleton sets, but it is not an isomorphism of
+presheaves because $\F(X)$ has two elements.
+\end{enumerate}
+\end{solution}
+
+\exercise{2.4.F}
+\begin{solution}
+If $F\to F^{sh}$ and $F\to F'$ are two sheafifications, the universal property of
+the first gives a unique map $F^{sh}\to F'$ compatible with $F$, and the universal
+property of the second gives a unique map $F'\to F^{sh}$.  The two composites are
+compatible with the maps from $F$, so by uniqueness they are identities.
+
+If $\F$ is already a sheaf, the identity map $\F\to\F$ has the sheafification
+universal property, so it is a sheafification.
+\end{solution}
+
+\exercise{2.4.G}
+\begin{solution}
+Given $\varphi\colon\F\to\G$, compose
+$\F\xto{\varphi}\G\to\G^{sh}$.  Since $\G^{sh}$ is a sheaf, the universal property
+of $\F^{sh}$ gives a unique morphism
+$\varphi^{sh}\colon\F^{sh}\to\G^{sh}$.  Uniqueness immediately implies
+$(\id_\F)^{sh}=\id_{\F^{sh}}$ and
+$(\psi\varphi)^{sh}=\psi^{sh}\varphi^{sh}$.  Thus sheafification is a functor.
+\end{solution}
+
+\exercise{2.4.H}
+\begin{solution}
+Restriction of compatible germs to a smaller open set is again a compatible
+family of germs, so $\F^{sh}$ is a presheaf.  The identity axiom is immediate
+because sections are literally families indexed by points.  For gluing, compatible
+families on an open cover that agree on overlaps define a unique family of germs
+on the union; compatibility is local, so this family is a section of $\F^{sh}$.
+\end{solution}
+
+\exercise{2.4.I}
+\begin{solution}
+For $s\in\F(U)$, define $\operatorname{sh}(s)$ to be the family of germs
+$(s_p)_{p\in U}$.  This family is compatible by taking the same representative
+$s$ near every point.  These maps commute with restriction, giving a morphism of
+presheaves $\F\to\F^{sh}$.
+\end{solution}
+
+\exercise{2.4.J}
+\begin{solution}
+Let $g\colon\F\to\G$ be a morphism to a sheaf.  Define
+$\widetilde g\colon\F^{sh}\to\G$ as follows.  For a compatible family
+$(s_p)_{p\in U}$, choose locally representatives $a_i\in\F(U_i)$ whose germs are
+the $s_p$.  The sections $g(a_i)\in\G(U_i)$ agree on overlaps because their germs
+agree, so they glue to a section of $\G(U)$.  This defines $\widetilde g$.
+It is independent of choices by the identity axiom for $\G$, and it is the unique
+morphism with $\widetilde g\circ\operatorname{sh}=g$ because sections of
+$\F^{sh}$ are locally represented by sections of $\F$.
+\end{solution}
+
+\exercise{2.4.K}
+\begin{solution}
+The universal property gives a natural bijection
+\[
+  \Hom_{\mathrm{Sh}(X)}(\F^{sh},\G)
+  \cong
+  \Hom_{\mathrm{PSh}(X)}(\F,\G)
+\]
+for every presheaf $\F$ and sheaf $\G$, where $\G$ on the right is regarded as a
+presheaf.  This is exactly the statement that sheafification is left adjoint to the
+forgetful functor from sheaves to presheaves.
+\end{solution}
+
+\exercise{2.4.L}
+\begin{solution}
+The map $\F\to\F^{sh}$ sends a germ $s_p$ to the germ at $p$ of the compatible
+family $(s_q)$ represented near $p$ by $s$.  This gives a map $\F_p\to
+(\F^{sh})_p$.
+
+It is surjective because a germ of $\F^{sh}$ is represented by a compatible family
+$(f_q)_{q\in U}$, and by compatibility there is a neighborhood $V$ of $p$ and a
+section $s\in\F(V)$ such that $s_q=f_q$ for every $q\in V$; the germ $s_p$ maps
+to the given germ.  It is injective because if $s\in\F(U)$ and $t\in\F(V)$ have the
+same image in $(\F^{sh})_p$, then for some neighborhood $W\subset U\cap V$ of
+$p$ the two compatible families $(s_q)_{q\in W}$ and $(t_q)_{q\in W}$ are equal
+as sections of $\F^{sh}(W)$.  In particular $s_p=t_p$ in the original stalk $\F_p$.
+Thus the stalk map is an isomorphism.
+\end{solution}
+
+\exercise{2.4.M}
+\begin{solution}
+If $\varphi$ is injective on open sets, it is plainly a monomorphism.  If $\varphi$ is
+a monomorphism, then for any open $U$ two sections of $\F(U)$ with the same
+image define two maps from the indicator sheaf $h_U$ into $\F$, where
+$h_U(V)$ is a singleton if $V\subset U$ and empty otherwise.  A morphism
+$h_U\to\F$ is exactly a section of $\F(U)$: the singleton section over $U$ is sent
+to the chosen section, and restrictions determine the values on smaller opens.
+The two composites $h_U\to\G$ agree, so monicity gives equality of the two maps,
+hence equality of the two sections.  Thus $\varphi(U)$ is injective.
+Thus (a) and (c) are equivalent.
+
+Condition (c) implies stalkwise injectivity by passing to colimits.  Conversely, if
+all stalk maps are injective and $s,t\in\F(U)$ have the same image in $\G(U)$,
+then $s_p=t_p$ for all $p$, so $s=t$ by Exercise 2.4.A.  Hence (b) implies (c).
+\end{solution}
+
+\exercise{2.4.N}
+\begin{solution}
+If $\varphi\colon\F\to\G$ is an epimorphism and some stalk map is not surjective,
+choose $g\in\G_p$ not in the image.  Let $i_p(S)$ be the skyscraper sheaf at $p$
+with value a set $S$.  We use the elementary adjunction
+\[
+  \Hom(\G,i_p(S))\cong\Hom(\G_p,S):
+\]
+a morphism $\G\to i_p(S)$ gives a map on the stalk at $p$, while a map
+$\G_p\to S$ sends a section over an open set containing $p$ by taking its germ at
+$p$, and sends sections over opens not containing $p$ to the unique section of the
+skyscraper.
+
+If $\im(\F_p\to\G_p)$ is nonempty, let $S$ be the quotient set of $\G_p$ obtained
+by identifying all elements of this image to one class and leaving $g$ in a different
+class.  The quotient map $\G_p\to S$ and the constant map to the image class are
+distinct, but agree on $\im\F_p$.  If the image is empty, take any two-element set
+$S$ and two different constant maps $\G_p\to S$; they agree on the empty image.
+In either case, the corresponding two maps $\G\to i_p(S)$ agree after
+precomposition with $\F$ but are distinct, contradicting epimorphicity.  Thus
+every stalk map is surjective.
+
+Conversely, if every stalk map is surjective and two maps
+$\alpha,\beta\colon\G\to\Hh$ satisfy $\alpha\varphi=\beta\varphi$, then on every
+stalk $\alpha_p=\beta_p$ because $\varphi_p$ is surjective.  Morphisms are
+determined by stalks, so $\alpha=\beta$.  Hence $\varphi$ is an epimorphism.
+\end{solution}
+
+\exercise{2.4.O}
+\begin{solution}
+Every nowhere-zero holomorphic function has a local holomorphic logarithm, so
+the stalk maps $\OO_{X,p}\to\OO_{X,p}^*$ induced by $\exp$ are surjective.  Thus
+$\OO_X^*$ is the quotient sheaf of $\OO_X$ by the kernel $2\pi i\,\mathbb Z$.
+
+The map is not surjective on $U=\mathbb C^\times$: the section $z\in
+\OO_X^*(U)$ has no global holomorphic logarithm, since a logarithm $g$ would
+imply $dg=dz/z$, but $\int_{|z|=1}dz/z=2\pi i\neq0$.
+\end{solution}
+
+\subsection{Sheaves on a Base}
+
+\exercise{2.5.A}
+\begin{solution}
+Given the values $\F(B)$ on a base and their restriction maps, define the stalk at
+$p$ by
+\[
+  \F_p=\colim_{p\in B}\F(B).
+\]
+For an arbitrary open $U$, define $\F(U)$ to be the set of compatible families
+$(s_p)_{p\in U}$ such that every $p\in U$ has a basic neighborhood
+$p\in B\subset U$ and a section $s\in\F(B)$ whose germs are the given $s_q$ for
+all $q\in B$.  Restrictions are restrictions of families.  This reconstructs the
+sheaf, because an original sheaf is already determined by compatible germs.
+\end{solution}
+
+\exercise{2.5.B}
+\begin{solution}
+For a basic open $B$, the map $\F(B)\to F(B)$ sends a section to its family of
+germs.  It is injective by the base identity axiom.  To prove surjectivity, let
+$(s_p)_{p\in B}\in F(B)$.  By compatibility, cover $B$ by basic opens $B_i$ and
+choose $s_i\in\F(B_i)$ representing the germs on $B_i$.  On any basic open
+contained in $B_i\cap B_j$, the restrictions of $s_i$ and $s_j$ have the same
+germs, hence agree by the base identity axiom.  The base gluability axiom gives a
+section $s\in\F(B)$ with $s|_{B_i}=s_i$, and this maps to the original family of
+germs.
+\end{solution}
+
+\exercise{2.5.C}
+\begin{solution}
+\begin{enumerate}
+\item
+A morphism of sheaves is determined by its action on a base because sections on
+arbitrary opens are compatible families of germs, and the germs are computed
+using basic neighborhoods.
+\item
+A morphism on the base induces maps on stalks by passing to the colimit over
+basic neighborhoods.  Applying these maps pointwise sends compatible families
+of germs for $\F$ to compatible families for $\G$, hence defines maps
+$F(U)\to G(U)$ for all open $U$.  These commute with restrictions, giving a
+morphism of sheaves.
+\end{enumerate}
+\end{solution}
+
+\exercise{2.5.D}
+\begin{solution}
+If $\F(B)\to\G(B)$ is surjective for every basic open $B$, then for every point
+$p$ the induced stalk map $\F_p\to\G_p$ is surjective: represent a germ of $\G_p$
+by a section over some basic $B$ containing $p$, and lift it over $B$.  By
+Exercise 2.4.N, the corresponding morphism of sheaves is an epimorphism.
+The converse fails because sheaf epimorphisms need only be locally surjective,
+not surjective on every open set.  For example on $X=\mathbb C$, the exponential
+map of sheaves $\OO_X\to\OO_X^*$ is an epimorphism, since every nonvanishing
+holomorphic function has a local logarithm.  If one takes the base to be all open
+sets, however, this morphism is not surjective on the base: on the open set
+$\mathbb C^\times$, the section $z\in\OO_X^*(\mathbb C^\times)$ is not
+$\exp(h)$ for any holomorphic $h$ on $\mathbb C^\times$, because then
+$dh=dz/z$, whose integral around the unit circle is nonzero.
+\end{solution}
+
+\exercise{2.5.E}
+\begin{solution}
+Let $\mathcal B$ be the base consisting of open sets $B\subset X$ that are
+contained in some $U_i$.  To avoid choosing an index, define
+\[
+  \F_{\mathcal B}(B)
+  =
+  \{(s_i)_{i:B\subset U_i}: s_i\in\F_i(B),\
+       \varphi_{ij}(s_i)=s_j\text{ for all }i,j\}.
+\]
+The cocycle condition implies that, after choosing any $i$ with $B\subset U_i$,
+projection to $s_i$ identifies $\F_{\mathcal B}(B)$ with $\F_i(B)$.  These
+identifications are compatible with restriction, again by the compatibility of the
+$\varphi_{ij}$ on triple overlaps.  Hence $\F_{\mathcal B}$ is a sheaf on the base
+$\mathcal B$: the sheaf axioms reduce through the above identification to the
+sheaf axioms for any $\F_i$ containing the basic open in question.
+
+By the base-to-sheaf construction, $\F_{\mathcal B}$ extends to a sheaf $\F$ on
+$X$, unique up to unique isomorphism.  Since the basic opens contained in $U_i$
+form a base for $U_i$, the restriction $\F|_{U_i}$ is identified with $\F_i$, and on
+$U_i\cap U_j$ the transition is exactly $\varphi_{ij}$ by construction.  Uniqueness
+follows because any other glued sheaf restricts to the same sheaf on the base
+$\mathcal B$, hence is uniquely isomorphic to $\F$.
+\end{solution}
+
+\subsection{Sheaves of Abelian Groups and Modules}
+
+\exercise{2.6.A}
+\begin{solution}
+The kernel sheaf is the presheaf kernel.  Taking the stalk gives
+\[
+  (\ker(\F\to\G))_p=\colim_{p\in U}\ker(\F(U)\to\G(U)).
+\]
+Filtered colimits of abelian groups commute with kernels, so this is naturally
+\[
+  \ker\left(\colim_{p\in U}\F(U)\to\colim_{p\in U}\G(U)\right)
+  =\ker(\F_p\to\G_p).
+\]
+\end{solution}
+
+\exercise{2.6.B}
+\begin{solution}
+Let $\Hh^{pre}$ be the presheaf cokernel of $\F\to\G$, and let $\Hh$ be its
+sheafification.  Since sheafification preserves stalks,
+$\Hh_p\cong \Hh^{pre}_p$.  Filtered colimits commute with cokernels in
+abelian groups, so
+\[
+  \Hh_p\cong
+  \colim_{p\in U}\operatorname{coker}(\F(U)\to\G(U))
+  \cong
+  \operatorname{coker}(\F_p\to\G_p).
+\]
+\end{solution}
+
+\exercise{2.6.C}
+\begin{solution}
+In an abelian category, $\im\varphi=\ker(\operatorname{coker}\varphi)$.  The
+cokernel sheaf is the sheafification of the presheaf cokernel, so its stalk is the
+cokernel of the stalk map.  Taking the kernel then gives the image of the stalk
+map.  Hence $(\im\varphi)_p\cong\im(\varphi_p)$.
+
+The sheafification of the image presheaf has the same stalks, namely the images
+of the stalk maps, and it maps naturally to $\G$.  Since subsheaves are determined
+by stalks, this sheafification is the image sheaf.
+\end{solution}
+
+\exercise{2.6.D}
+\begin{solution}
+The sequence $\F\xto{\alpha}\G\xto{\beta}\Hh$ is exact at $\G$ if
+$\im\alpha=\ker\beta$.  Taking stalks preserves images and kernels by
+Exercises 2.6.A and 2.6.C, so exactness implies exactness on all stalks.  Conversely,
+if the stalk sequences are exact, then $\im\alpha$ and $\ker\beta$ have the same
+stalks as subsheaves of $\G$.  The inclusion
+$\im\alpha\hookrightarrow\ker\beta$ is therefore an isomorphism on stalks, hence an
+isomorphism of sheaves by Exercise 2.4.D.  Since it is an inclusion of subsheaves,
+the two subsheaves are equal.
+\end{solution}
+
+\exercise{2.6.E}
+\begin{solution}
+Taking stalks is a functor by Exercise 2.3.A.  If
+$0\to\F\to\G\to\Hh\to0$ is exact, then exactness may be checked on stalks by
+Exercise 2.6.D, so
+$0\to\F_p\to\G_p\to\Hh_p\to0$ is exact.  Thus the stalk functor
+$\Ab_X\to\Ab$ is exact.
+\end{solution}
+
+\exercise{2.6.F}
+\begin{solution}
+For the exponential sequence
+\[
+  0\to\mathbb Z\xrightarrow{2\pi i}\OO_X\xrightarrow{\exp}\OO_X^*\to1,
+\]
+exactness is checked on stalks.  The kernel of $\exp$ on germs of holomorphic
+functions is $2\pi i\,\mathbb Z$, since a holomorphic function whose exponential
+is $1$ is locally constant with values in $2\pi i\mathbb Z$.  Surjectivity on stalks
+holds because every nonvanishing holomorphic germ has a holomorphic logarithm
+after shrinking to a sufficiently small disk.
+\end{solution}
+
+\exercise{2.6.G}
+\begin{solution}
+Let $0\to\F\to\G\to\Hh$ be exact.  Injectivity of $\F(U)\to\G(U)$ follows from
+injectivity on sheaves.  If $g\in\G(U)$ maps to zero in $\Hh(U)$, then for every
+$p\in U$ the germ $g_p$ comes from a unique germ $f_p\in\F_p$.  These germs are
+compatible.  Choose a representative $a\in\F(V)$ of $f_p$ near $p$.  Since the
+image of $a_p$ is $g_p$, after shrinking $V$ we have $\alpha(a)=g|_V$.  For every
+$q\in V$, the germ $a_q$ maps to $g_q$, and injectivity of $\F_q\to\G_q$
+identifies $a_q$ with the unique lifted germ $f_q$.  Thus the family $(f_p)$ is
+locally represented by sections of $\F$, so it glues to a section of $\F(U)$ mapping
+to $g$.  Thus
+$0\to\F(U)\to\G(U)\to\Hh(U)$ is exact.
+
+It need not be right-exact.  On $U=\mathbb C^\times$, the exponential exact
+sequence is exact as sheaves, but
+$\OO_X(U)\to\OO_X^*(U)$ is not surjective because $z$ has no global holomorphic
+logarithm.
+\end{solution}
+
+\exercise{2.6.H}
+\begin{solution}
+For every open $V\subset Y$,
+\[
+  0\to(\pi_*\F)(V)\to(\pi_*\G)(V)\to(\pi_*\Hh)(V)
+\]
+is
+\[
+  0\to\F(\pi^{-1}V)\to\G(\pi^{-1}V)\to\Hh(\pi^{-1}V),
+\]
+which is exact by Exercise 2.6.G.  Hence
+$0\to\pi_*\F\to\pi_*\G\to\pi_*\Hh$ is exact.
+\end{solution}
+
+\exercise{2.6.I}
+\begin{solution}
+For fixed $\F$, the functor $\mathcal Hom(\F,-)$ is covariant.  Given an exact
+sequence $0\to\G'\to\G\to\G''$, a morphism $\F|_U\to\G|_U$ maps to zero in
+$\mathcal Hom(\F,\G'')(U)$ exactly when it factors uniquely through
+$\G'|_U$, because $\G'\to\G$ is the kernel of $\G\to\G''$.  Thus
+$0\to\mathcal Hom(\F,\G')\to\mathcal Hom(\F,\G)\to
+\mathcal Hom(\F,\G'')$ is exact.
+
+For the contravariant statement, start with a short exact sequence
+$0\to\G'\to\G\to\G''\to0$.  Applying $\mathcal Hom(-,\F)$ gives
+$0\to\mathcal Hom(\G'',\F)\to\mathcal Hom(\G,\F)\to
+\mathcal Hom(\G',\F)$.  Injectivity of the first map holds because
+$\G|_U\to\G''|_U$ is an epimorphism of sheaves, so maps out of $\G''|_U$ are
+determined after precomposition with $\G|_U$.  A map $\G|_U\to\F|_U$ maps to
+zero on $\G'|_U$ exactly when it kills the kernel of $\G|_U\to\G''|_U$, hence by
+the cokernel universal property factors uniquely through $\G''|_U$.  This proves
+left-exactness in the first variable.
+\end{solution}
+
+\exercise{2.6.J}
+\begin{solution}
+The category of $\OO_X$-modules is additive.  Kernels are computed as kernels of
+the underlying sheaves of abelian groups, with the induced $\OO_X$-module
+structure.  Cokernels are obtained by taking the presheaf cokernel as
+$\OO_X$-modules and sheafifying.  The sheafification inherits its
+$\OO_X$-module structure from compatible germs, and the quotient map is
+$\OO_X$-linear; any $\OO_X$-linear map killing the image factors uniquely through
+the presheaf cokernel and hence through its sheafification.  Thus this is the
+$\OO_X$-module cokernel.  Stalks are $\OO_{X,p}$-modules, and kernels,
+cokernels, images, and exactness are checked stalkwise.
+
+It remains to check that coimage and image agree.  For a morphism $\F\to\G$,
+form the cokernel of its kernel and the kernel of its cokernel in the category of
+$\OO_X$-modules.  On the stalk at $p$, these become respectively the coimage and
+image of the $\OO_{X,p}$-linear map $\F_p\to\G_p$.  Since modules over a ring form
+an abelian category, the induced map from coimage to image is an isomorphism at
+every stalk.  By the stalk criterion, it is an isomorphism of $\OO_X$-modules.
+Thus $\OO_X$-modules form an abelian category.
+\end{solution}
+
+\exercise{2.6.K}
+\begin{solution}
+\begin{enumerate}
+\item
+Categorically, $\F\otimes_{\OO_X}\G$ should represent $\OO_X$-balanced bilinear
+maps from $\F\times\G$ to an $\OO_X$-module.  Define the presheaf
+\[
+  U\longmapsto \F(U)\otimes_{\OO_X(U)}\G(U),
+\]
+with the evident restriction maps, and sheafify it.  The universal property of
+ordinary tensor product sends an $\OO_X$-balanced bilinear pairing
+$\F\times\G\to\Hh$ to a presheaf morphism
+$\F(U)\otimes_{\OO_X(U)}\G(U)\to\Hh(U)$ for all $U$; the universal property of
+sheafification then gives the unique map
+$\F\otimes_{\OO_X}\G\to\Hh$.  Conversely, a map from the sheafified tensor
+product to $\Hh$ composed with the canonical pairing
+$\F\times\G\to\F\otimes_{\OO_X}\G$ gives a balanced bilinear pairing.  These
+constructions are inverse, giving the desired representing property.
+\item
+Since sheafification preserves stalks, taking stalks commutes with this
+construction:
+\[
+  (\F\otimes_{\OO_X}\G)_p
+  \cong
+  \colim_{p\in U}\bigl(\F(U)\otimes_{\OO_X(U)}\G(U)\bigr)
+  \cong
+  \F_p\otimes_{\OO_{X,p}}\G_p.
+\]
+For the last isomorphism, restriction makes the rings $\OO_X(U)$, the modules
+$\F(U)$, and the modules $\G(U)$ into a filtered direct system.  The filtered
+colimit of the rings is $\OO_{X,p}$, and the filtered colimits of the modules are
+$\F_p$ and $\G_p$.  The usual presentation of tensor product by generators
+$m\otimes n$ and bilinearity relations shows that tensor product commutes with
+these filtered colimits, giving the displayed isomorphism.
+\end{enumerate}
+\end{solution}
+
+\subsection{Inverse Image Sheaves}
+
+\exercise{2.7.A}
+\begin{solution}
+For $U\subset X$, set
+$\pi^{-1}_{pre}\G(U)=\colim_{V\supset\pi(U)}\G(V)$.  If $U'\subset U$, then every
+open $V\supset\pi(U)$ also contains $\pi(U')$, giving a restriction map
+$\pi^{-1}_{pre}\G(U)\to\pi^{-1}_{pre}\G(U')$.  These maps satisfy the presheaf
+identity and composition laws.
+
+It need not be a sheaf.  Let $X$ be two discrete points mapping to a one-point
+space $Y$, and let $\G$ be a two-element constant sheaf on $Y$.  Then
+$\pi^{-1}_{pre}\G(X)$ has two elements, while the sheaf condition on the disjoint
+cover by the two points would require four choices.
+\end{solution}
+
+\exercise{2.7.B}
+\begin{solution}
+Let $\Mor_Y^X(\G,\F)$ be the set of compatible collections
+$\phi_{V,U}\colon\G(V)\to\F(U)$ for $U\subset X$ open and $V\subset Y$ open with
+$\pi(U)\subset V$.
+
+First, a map $\pi^{-1}\G\to\F$ is, by sheafification, the same as a map from the
+presheaf $\pi^{-1}_{pre}\G$ to $\F$.  A map
+$\colim_{V\supset\pi(U)}\G(V)\to\F(U)$ for every $U$ is the same as a compatible
+collection of maps $\G(V)\to\F(U)$ as $V$ varies; compatibility with restriction in
+$U$ is precisely the commutative square in the definition of $\Mor_Y^X(\G,\F)$.
+Thus $\Mor_X(\pi^{-1}\G,\F)\cong\Mor_Y^X(\G,\F)$.
+
+Second, a map $\G\to\pi_*\F$ gives maps
+$\G(V)\to\F(\pi^{-1}V)$.  If $\pi(U)\subset V$, restricting from
+$\pi^{-1}V$ to $U$ gives $\phi_{V,U}\colon\G(V)\to\F(U)$, and functoriality gives
+the required compatibility.  Conversely, from a compatible collection
+$\phi_{V,U}$, take $U=\pi^{-1}V$ to get
+$\G(V)\to\F(\pi^{-1}V)=(\pi_*\F)(V)$; compatibility with restrictions makes this
+a morphism $\G\to\pi_*\F$.  These two constructions are inverse.  Therefore
+\[
+  \Mor_X(\pi^{-1}\G,\F)\cong \Mor_Y(\G,\pi_*\F).
+\]
+The description through $\Mor_Y^X(\G,\F)$ makes naturality in both variables
+immediate.
+\end{solution}
+
+\exercise{2.7.C}
+\begin{solution}
+Let $\pi(p)=q$.  Since sheafification does not change stalks,
+\[
+  (\pi^{-1}\G)_p
+  \cong \colim_{p\in U}\left(\colim_{V\supset\pi(U)}\G(V)\right).
+\]
+The pairs $(U,V)$ with $p\in U$ and $V\supset\pi(U)$ are cofinal with the open
+neighborhoods $V$ of $q$: for every $V\ni q$, $U=\pi^{-1}V$ contains $p$ and
+$\pi(U)\subset V$; conversely every such pair has $V$ as a neighborhood of $q$.
+Passing to this cofinal subsystem sends a germ represented by $s\in\G(V)$ at
+$q$ to the germ at $p$ of the corresponding local section of $\pi^{-1}\G$ on
+$\pi^{-1}V$.  Hence this colimit is naturally $\G_q$.
+\end{solution}
+
+\exercise{2.7.D}
+\begin{solution}
+For the inclusion $i\colon U\to Y$, and for $W\subset U$ open,
+\[
+  i^{-1}_{pre}\G(W)=\colim_{V\supset W}\G(V),
+\]
+where $V$ runs through open subsets of $Y$.  This is naturally identified with
+$\G(W)$ because the open set $W$ itself is allowed as an open subset of $Y$.
+Thus the inverse image sheaf is $\G|_U$.
+\end{solution}
+
+\exercise{2.7.E}
+\begin{solution}
+Exactness of sheaves of abelian groups can be checked on stalks.  By
+Exercise 2.7.C, the stalk of $\pi^{-1}\G$ at $p$ is $\G_{\pi(p)}$.  Thus applying
+$\pi^{-1}$ to an exact sequence gives, at $p$, the same exact sequence of stalks at
+$\pi(p)$.  Therefore $\pi^{-1}$ is exact.
+\end{solution}
+
+\exercise{2.7.F}
+\begin{solution}
+Both constructions are obtained by applying the units and counits of the relevant
+adjunctions, together with the equality $\alpha\beta'=\beta\alpha'$.  To compare
+them without hiding the point, translate both maps by the adjunction of
+Exercise 2.7.B into compatible collections.
+
+Let $U\subset Y$ and $V\subset Z$ be open with $\beta(U)\subset V$.  A section of
+$(\alpha_*\F)(V)$ is a section $s\in\F(\alpha^{-1}V)$.  In the first construction,
+the unit-transpose of the identity of $(\beta')^{-1}\F$ gives
+$\F\to\beta'_*(\beta')^{-1}\F$; after applying $\alpha_*$ and adjunction for
+$\beta^{-1}\dashv\beta_*$, the associated compatible-family map sends $s$ to its
+inverse-image germ on $(\beta')^{-1}(\alpha^{-1}V)\subset W$, and then restricts
+along
+\[
+  (\alpha')^{-1}U\subset(\alpha')^{-1}(\beta^{-1}V)
+  =(\beta')^{-1}(\alpha^{-1}V)
+\]
+gives a section of $((\beta')^{-1}\F)((\alpha')^{-1}U)
+=(\alpha'_*(\beta')^{-1}\F)(U)$.
+
+The dual construction starts with the identity of $\alpha_*\F$ and uses the
+counit $\alpha^{-1}\alpha_*\F\to\F$.  Pulling this counit back by $\beta'$ gives
+$(\beta')^{-1}\alpha^{-1}\alpha_*\F\to(\beta')^{-1}\F$.  Using
+$\alpha\beta'=\beta\alpha'$, the source is naturally
+$(\alpha')^{-1}\beta^{-1}\alpha_*\F$.  Adjunction for
+$(\alpha')^{-1}\dashv\alpha'_*$ then gives a map
+$\beta^{-1}\alpha_*\F\to\alpha'_*(\beta')^{-1}\F$.  Under the same explicit
+compatible-family description, a section $s\in\F(\alpha^{-1}V)$ is viewed as an
+inverse-image germ on
+$(\alpha')^{-1}(\beta^{-1}V)=(\beta')^{-1}(\alpha^{-1}V)$, the counit regards it
+as the corresponding germ of $(\beta')^{-1}\F$, and it is finally restricted to
+$(\alpha')^{-1}U$.  Thus, for every pair $(V,U)$ with $\beta(U)\subset V$, both
+constructions give the same map
+\[
+  \F(\alpha^{-1}V)\longrightarrow
+  ((\beta')^{-1}\F)((\alpha')^{-1}U).
+\]
+They therefore have identical images in the common set of compatible collections,
+so by adjunction they are the same push-pull map.
+\end{solution}
+
+\exercise{2.7.G}
+\begin{solution}
+The complement of $\operatorname{Supp}s$ is the set of points $p$ such that
+$s_p=0$.  If $s_p=0$, then by definition of the stalk there is an open
+neighborhood $U$ of $p$ on which $s|_U=0$.  Then every point of $U$ also has
+zero germ.  Hence the complement is open, so $\operatorname{Supp}s$ is closed.
+\end{solution}
+
+\exercise{2.7.H}
+\begin{solution}
+\begin{enumerate}
+\item
+If $q\notin Z$, some open neighborhood $V$ of $q$ is disjoint from $Z$, so
+$(i_*\F)(V)=\F(\varnothing)$ is the one-element group.  Thus the stalk is trivial.
+If $q\in Z$, neighborhoods $V$ of $q$ in $Y$ give neighborhoods $V\cap Z$ of $q$
+in $Z$, cofinally, so $(i_*\F)_q\cong\F_q$.
+\item
+The adjunction map $\G\to i_*i^{-1}\G$ is an isomorphism on stalks: at points of
+$Z$ the target stalk is naturally identified with $\G_q$ and the map is the identity
+under this identification; outside $Z$ both sides have trivial stalks because
+$\operatorname{Supp}\G\subset Z$.  Hence it is an isomorphism of sheaves.
+\end{enumerate}
+\end{solution}
+

@@ -1,0 +1,1403 @@
+\section*{Chapter 18}
+\addcontentsline{toc}{section}{Chapter 18}
+
+\exercise{18.1.A}
+\begin{solution}
+The assertion is local on $Y$, so take $Y=\Spec A$. Write the projective
+morphism as a closed immersion $i:X\hookrightarrow \Pp^n_A$ followed by
+$p:\Pp^n_A\to \Spec A$. If $\F$ is coherent on $X$, then $i_*\F$ is coherent on
+$\Pp^n_A$, and
+\[
+\pi_*\F=p_*i_*\F=H^0(\Pp^n_A,i_*\F).
+\]
+By Theorem 18.1.3(i), this is a finite $A$-module. Since the same argument after
+localizing at any $f\in A$ gives $(\pi_*\F)_f\cong (\pi_f)_*(\F|_{\pi^{-1}D(f)})$,
+these finite modules glue to a coherent sheaf on $Y$.
+\end{solution}
+
+\exercise{18.1.B}
+\begin{solution}
+The question is local on $Y$, so assume $Y=\Spec A$ and
+$X\subset \Pp^n_A$. Fix $q\in Y$ with $\dim X_q\le k$. Over $\kappa(q)$ choose
+$k+1$ hypersurfaces in $\Pp^n_{\kappa(q)}$ whose common zero locus misses
+$X_q$; this is obtained by the same hyperplane-cutting argument as in the proof
+of Theorem 18.1.6. Lift their equations to a neighborhood of $q$ in $Y$. The
+intersection of the lifted hypersurfaces with $X$ is closed in projective space, so
+its image in $Y$ is closed. It does not contain $q$, hence on the complementary
+open neighborhood of $q$ the lifted hypersurfaces have empty common
+intersection on each fiber. Thus all nearby fibers have dimension at most $k$.
+The locus where $\dim X_y\le k$ is open, equivalently the locus where
+$\dim X_y>k$ is closed.
+\end{solution}
+
+\exercise{18.1.C}
+\begin{solution}
+Twist the given short exact sequence by $\OO_X(n)$ and take cohomology. The
+beginning of the long exact sequence is
+\[
+0\to H^0(X,\F(n))\to H^0(X,\G(n))\to H^0(X,\Hh(n))
+   \to H^1(X,\F(n)).
+\]
+By Serre vanishing, $H^1(X,\F(n))=0$ for all $n\gg 0$, since $\F$ is coherent and
+$X$ is projective over $A$. Hence the displayed sequence of global sections is
+short exact for $n\gg0$.
+\end{solution}
+
+\exercise{18.2.A}
+\begin{solution}
+Let $I\subset K$ with $|K|=|I|+2$, say $K=I\cup\{a,b\}$ with $a$ preceding $b$
+in the ordered set $K$. The component of $d^2$ from $\F(U_I)$ to $\F(U_K)$ is
+the sum of the two restriction maps through $I\cup\{a\}$ and $I\cup\{b\}$.
+The restrictions are equal, while the two signs differ by $-1$, because deleting
+$a$ shifts the position of $b$ by one and deleting $b$ does not shift the position
+of $a$. Thus each component of $d^2$ is zero.
+\end{solution}
+
+\exercise{18.2.B}
+\begin{solution}
+A $0$-cocycle is a tuple $(s_i)\in\prod_i\F(U_i)$ whose restrictions to every
+$U_i\cap U_j$ agree. By the sheaf gluing axiom there is a unique global section
+$s\in\Gamma(X,\F)$ with $s|_{U_i}=s_i$. There are no coboundaries in degree
+$0$, so this identifies $H^0_{\mathcal U}(X,\F)$ with $\Gamma(X,\F)$.
+\end{solution}
+
+\exercise{18.2.C}
+\begin{solution}
+For every nonempty $I$ the sequence
+\[
+0\to \Gamma(U_I,\F)\to\Gamma(U_I,\G)\to\Gamma(U_I,\Hh)\to0
+\]
+is exact by hypothesis. Taking products over all $I$ with fixed cardinality gives a
+short exact sequence of Cech complexes. The snake-lemma construction for a
+short exact sequence of complexes gives the associated long exact sequence on
+cohomology.
+
+In the scheme-theoretic case, each $U_I$ is affine and the sheaves are
+quasicoherent, so $\Gamma(U_I,\G)\to\Gamma(U_I,\Hh)$ is surjective because
+quasicoherent sheaves on an affine scheme correspond to modules and taking
+global sections is exact. The long exact sequence is a sequence of $A$-modules.
+\end{solution}
+
+\exercise{18.2.D}
+\begin{solution}
+For every affine intersection $U_I=\Spec B_I$, its restriction to $X_f$ is
+\[
+U_I\cap X_f=\Spec (B_I)_{\pi^\# f}.
+\]
+Since the sheaves are quasicoherent, each term in the Cech complex for the
+restricted cover is obtained from the corresponding term for $\mathcal U$ by
+localizing at $f$. The Cech differentials are built from restriction maps, and these
+are compatible with localization. Hence the localized short exact sequence of
+Cech complexes is exactly the Cech short exact sequence for $X_f$.
+
+The connecting homomorphism is constructed by lifting a cocycle, applying the
+differential, and then lifting back through the kernel. Each of these operations
+commutes with localization in the above identified complexes. Thus the localized
+long exact sequence agrees with the long exact sequence on $X_f$.
+\end{solution}
+
+\exercise{18.2.E}
+\begin{solution}
+Let $\mathcal U=\{U_i\}$ be a finite affine open cover of $Y$. Since $\pi$ is affine,
+$\pi^{-1}U_i$ and all finite intersections $\pi^{-1}U_I$ are affine. Moreover
+\[
+\Gamma(U_I,\pi_*\F)=\Gamma(\pi^{-1}U_I,\F).
+\]
+Thus the Cech complex computing $H^i(Y,\pi_*\F)$ with respect to
+$\mathcal U$ is literally the Cech complex computing $H^i(X,\F)$ with respect
+to the cover $\{\pi^{-1}U_i\}$. This gives the desired natural isomorphism.
+\end{solution}
+
+\exercise{18.2.F}
+\begin{solution}
+Choose a finite affine open cover $\mathcal U=\{U_i\}$ of $Y$ and a finite affine
+open refinement $\mathcal V$ of the cover $\{\pi^{-1}U_i\}$ of $X$. For each
+$I$, the equality
+\[
+\Gamma(U_I,\pi_*\F)=\Gamma(\pi^{-1}U_I,\F)
+\]
+and restriction to the refinement over $\pi^{-1}U_I$ define a morphism from the
+Cech complex of $\pi_*\F$ on $\mathcal U$ to the Cech complex of $\F$ on
+$\mathcal V$. Passing to cohomology gives
+$H^i(Y,\pi_*\F)\to H^i(X,\F)$. For $i=0$ this is the usual identification
+$\Gamma(Y,\pi_*\F)=\Gamma(X,\F)$.
+\end{solution}
+
+\exercise{18.2.G}
+\begin{solution}
+Compute cohomology with a fixed finite affine cover $\mathcal U$. For a filtered
+system $\{\F_\alpha\}$ of quasicoherent sheaves,
+\[
+\Gamma(U_I,\colim_\alpha \F_\alpha)\cong
+\colim_\alpha \Gamma(U_I,\F_\alpha)
+\]
+for every affine intersection $U_I$, because quasicoherent sheaves on $U_I$ are
+modules. Therefore the Cech complex of $\colim\F_\alpha$ is the filtered colimit
+of the Cech complexes of the $\F_\alpha$. Filtered colimits of modules are exact,
+so they commute with kernels, images, and hence cohomology. Thus
+\[
+H^i(X,\colim_\alpha\F_\alpha)\cong \colim_\alpha H^i(X,\F_\alpha).
+\]
+\end{solution}
+
+\exercise{18.2.H}
+\begin{solution}
+Choose a finite affine cover $\mathcal U$ of $X$. Its inverse image
+$\mathcal U_K$ is a finite affine cover of $X_K=X\times_{\Spec k}\Spec K$, and
+for every affine intersection $U_I$,
+\[
+\Gamma((U_I)_K,\F_K)\cong \Gamma(U_I,\F)\otimes_k K.
+\]
+Thus the Cech complex for $(X_K,\F_K)$ is the tensor product over $k$ of the
+Cech complex for $(X,\F)$ with $K$. Tensoring with a field extension is exact,
+so cohomology commutes with this tensor product:
+\[
+H^i(X,\F)\otimes_k K\cong H^i(X_K,\F_K).
+\]
+If $H^i(X,\F)$ is finite-dimensional over $k$, dimensions are unchanged after
+extension of scalars.
+\end{solution}
+
+\exercise{18.2.I}
+\begin{solution}
+Let $V=H^0(X,\mathcal L)$ and let
+$V\otimes_k\OO_X\to\mathcal L$ be the evaluation map, with cokernel $Q$.
+The line bundle is base-point-free exactly when $Q=0$. After base change to
+$K$, Exercise 18.2.H for $i=0$ identifies global sections with $V\otimes_k K$,
+and the evaluation map becomes the pullback of the original evaluation map; its
+cokernel is $Q_K$. Since $K/k$ is faithfully flat, $Q_K=0$ if and only if $Q=0$.
+Hence base-point-freeness is unchanged by extension of the base field.
+\end{solution}
+
+\exercise{18.3.A}
+\begin{solution}
+The displayed augmented complex is the standard Cech complex for the cover of
+$X=\A^3_A\setminus\{0\}$, with the extra term $A[x_0,x_1,x_2]$ inserted on the
+left. Exactness at the inserted term and at the three one-fold and three two-fold
+intersection terms says precisely that $H^0(X,\OO_X)=A[x_0,x_1,x_2]$ and that
+$H^1(X,\OO_X)=0$. The only remaining cohomology is the cokernel at the
+three-fold intersection, which by hypothesis is
+$(x_0x_1x_2)^{-1}A[x_0^{-1},x_1^{-1},x_2^{-1}]$. Hence the stated answer for
+$n=2$ follows.
+\end{solution}
+
+\exercise{18.3.B}
+\begin{solution}
+Use the cover $U_i=D(x_i)$ of
+$X=\A_A^{n+1}\setminus V(x_0,\ldots,x_n)$ and append
+$A[x_0,\ldots,x_n]$ on the left of the Cech complex. The complex decomposes as
+a direct sum over Laurent monomials $x_0^{a_0}\cdots x_n^{a_n}$. For a fixed
+monomial, let
+\[
+S=\{i:a_i\ge 0\}.
+\]
+The corresponding summand is the augmented cochain complex of the simplex
+on $\{0,\ldots,n\}$ restricted to faces containing the complement of $S$. If
+$S\ne\varnothing$, this is a cone and is exact. If $S=\varnothing$, only the final
+term survives, giving one copy of $A$ in degree $n$. Therefore all cohomology
+vanishes except in degrees $0$ and $n$, with
+\[
+H^0=A[x_0,\ldots,x_n],\qquad
+H^n=(x_0\cdots x_n)^{-1}A[x_0^{-1},\ldots,x_n^{-1}].
+\]
+\end{solution}
+
+\exercise{18.3.C}
+\begin{solution}
+On $U_i=D_+(x_i)$ the sheaf $\OO(m)$ is generated by $x_i^m$, and on
+$U_I$ we may use any $i\in I$ as a trivializing index. A section on $U_I$ is
+therefore a degree-zero element of
+$A[x_0,\ldots,x_n,x_i^{-1}:i\in I]$ multiplied by $x_j^m$, equivalently a
+homogeneous Laurent polynomial of total degree $m$ in which only the variables
+$x_i$ with $i\in I$ are allowed to have negative exponent. This description is
+independent of the chosen $j\in I$ because the transition functions are the usual
+powers of $x_j/x_i$. Under this identification, restriction from $U_I$ to $U_J$
+for $I\subset J$ merely allows more variables to be inverted, hence is the natural
+inclusion of Laurent polynomial modules.
+\end{solution}
+
+\exercise{18.3.D}
+\begin{solution}
+Use the standard affine cover $U_i=D_+(x_i)$ of $\Pp^n_A$. By Exercise 18.3.C
+the Cech complex for $\OO(m)$ is the homogeneous degree $m$ part of the Cech
+complex for
+\[
+\A^{n+1}_A\setminus V(x_0,\ldots,x_n)
+\]
+with its standard cover. Exercise 18.3.B therefore gives vanishing except possibly
+in degrees $0$ and $n$. In degree $0$ one gets the homogeneous polynomials of
+degree $m$, which vanish for $m<0$ and form the usual free $A$-module for
+$m\ge0$. In degree $n$ one gets the homogeneous Laurent monomials of degree
+$m$ in which every exponent is at most $-1$, i.e.
+\[
+x_0^{-1}\cdots x_n^{-1}
+A[x_0^{-1},\ldots,x_n^{-1}]_{m+n+1}.
+\]
+This is zero for $m>-n-1$ and otherwise is the free module with the stated
+monomial basis. This is exactly Theorem 18.1.2.
+\end{solution}
+
+\exercise{18.4.A}
+\begin{solution}
+The long exact sequence in cohomology for
+$0\to\F\to\G\to\Hh\to0$ is finite, since cohomology vanishes in high degree.
+For any finite exact sequence of finite-dimensional vector spaces, the alternating
+sum of the dimensions is zero. Applying this to the long exact sequence gives
+\[
+\chi(X,\G)-\chi(X,\F)-\chi(X,\Hh)=0.
+\]
+
+For a longer exact sequence, break it into short exact sequences by taking
+successive images. Additivity for the short exact sequences makes all intermediate
+image terms cancel, leaving
+\[
+\sum_{i=1}^n (-1)^i\chi(X,\F_i)=0.
+\]
+\end{solution}
+
+\exercise{18.4.B}
+\begin{solution}
+It suffices to prove that adding or subtracting a single regular point changes
+$\chi$ by the corresponding degree. For a regular point $p$, tensor
+\[
+0\to \OO_C(-p)\to \OO_C\to \OO_p\to0
+\]
+by $\OO_C(D)$. Since $p$ is Cartier and $\OO_C(D)|_p$ is a one-dimensional
+$\kappa(p)$-vector space,
+\[
+\chi(C,\OO_C(D))-\chi(C,\OO_C(D-p))
+=\chi(C,\OO_p)=\dim_k\kappa(p)=\deg p.
+\]
+Induction on $\sum |a_p|$ gives
+\[
+\chi(C,\OO_C(D))=\chi(C,\OO_C)+\sum_p a_p\deg p.
+\]
+\end{solution}
+
+\exercise{18.4.C}
+\begin{solution}
+The rational section $s$ gives an isomorphism
+$\mathcal L\cong \OO_C(D)$ on the regular locus, and the hypothesis that $s$ is
+regular at all singular points means no correction term is introduced there.
+Equivalently, the divisor of $s$ is Cartier and the associated invertible sheaf is
+$\mathcal L$. By Exercise 18.4.B,
+\[
+\deg\mathcal L
+=\chi(C,\OO_C(D))-\chi(C,\OO_C)
+=\deg D.
+\]
+\end{solution}
+
+\exercise{18.4.D}
+\begin{solution}
+Apply Exercise 18.4.C to the line bundle $\OO_C$ and the rational section given
+by the nonzero rational function $f$. Since $\deg\OO_C=0$, the divisor
+$\operatorname{div}(f)$ has degree $0$. Thus the total degree of the zero divisor
+equals the total degree of the pole divisor.
+\end{solution}
+
+\exercise{18.4.E}
+\begin{solution}
+Interpreting the exercise as its translation states, assume that \(s_1,s_2\)
+span a two-dimensional base-point-free linear series; if they were proportional,
+the induced map would be constant, and the stated finite-degree conclusion would
+not hold except in the trivial degree-zero case.  Under this intended hypothesis
+the two sections define a morphism \(\pi:C\to\Pp^1_k\) with
+$\mathcal L\cong \pi^*\OO_{\Pp^1}(1)$. Since $C$ is projective and irreducible,
+the image is closed and contains the image of the nonconstant rational map
+$[s_1:s_2]$, hence is all of $\Pp^1$; the morphism is therefore finite by
+Theorem 18.1.6, because its fibers are cut out by nonzero sections of $\mathcal L$
+and are finite.
+
+Let $t$ be a section of $\OO_{\Pp^1}(1)$ vanishing at one regular point of
+$\Pp^1$. Then $\pi^*t$ is a section of $\mathcal L$ whose divisor is the scheme
+fiber over that point. By Exercise 18.4.C, the degree of this fiber is
+$\deg\mathcal L=d$, which is the degree of the finite morphism.
+\end{solution}
+
+\exercise{18.4.F}
+\begin{solution}
+Choose nonzero rational sections $s$ of $\mathcal L$ and $t$ of $\mathcal M$.
+Then $s\otimes t$ is a nonzero rational section of
+$\mathcal L\otimes\mathcal M$, and
+\[
+\operatorname{div}(s\otimes t)=\operatorname{div}(s)+\operatorname{div}(t).
+\]
+Taking degrees and using Exercise 18.4.C gives
+\[
+\deg(\mathcal L\otimes\mathcal M)=\deg\mathcal L+\deg\mathcal M.
+\]
+\end{solution}
+
+\exercise{18.4.G}
+\begin{solution}
+Choose a nonzero rational section $s$ of $\mathcal L$. Then $\pi^*s$ is a
+nonzero rational section of $\pi^*\mathcal L$, and
+\[
+\operatorname{div}(\pi^*s)=\pi^*\operatorname{div}(s)
+\]
+as Weil divisors on the regular curves. If $p\in C'$ and
+$\pi^{-1}(p)=\sum e_q q$ after base change to residue fields, the contribution to
+the degree upstairs is
+\[
+\sum_{q\mapsto p} e_q[\kappa(q):k]
+=d[\kappa(p):k].
+\]
+Thus $\deg_C\pi^*\operatorname{div}(s)=d\deg_{C'}\operatorname{div}(s)$.
+Exercise 18.4.C gives $\deg_C\pi^*\mathcal L=d\deg_{C'}\mathcal L$.
+\end{solution}
+
+\exercise{18.4.H}
+\begin{solution}
+It is enough to check the formula on line bundles of the form $\OO(p)$, since on
+a regular projective curve every line bundle is $\OO(D)$ and both sides are group
+homomorphisms. Choose a small analytic disk $U$ around $p$ with local
+parameter $z$ and let $V=X^{an}\setminus\{p\}$, slightly enlarged so that
+$U\cap V$ is an annulus. The transition function of $\OO(p)^{an}$ on
+$U\cap V$ is $z^{-1}$. Under the exponential sequence, the first Chern class is
+represented by the winding number of $z^{-1}$ around the annulus, namely the
+positive generator dual to $[p]$. Capping with $[X^{an}]$ gives $1=\deg p$.
+By additivity the composition sends $\OO(D)$ to $\deg D$, hence agrees with
+the algebraic degree map.
+\end{solution}
+
+\exercise{18.4.I}
+\begin{solution}
+For an exact sequence $0\to\F'\to\F\to\F''\to0$, ranks add at the generic point
+and Euler characteristics add by Exercise 18.4.A. Therefore
+\[
+\deg\F=\chi(\F)-\operatorname{rank}(\F)\chi(\OO_C)
+=\deg\F'+\deg\F''.
+\]
+\end{solution}
+
+\exercise{18.4.J}
+\begin{solution}
+If $\F$ is torsion, then $\operatorname{rank}\F=0$, so $\deg\F=\chi(C,\F)$.
+Its support is finite; hence $H^i(C,\F)=0$ for $i>0$ and
+$\chi(C,\F)=h^0(C,\F)$. This is nonnegative, and it is zero exactly when
+$H^0(C,\F)=0$. A nonzero coherent sheaf supported on finitely many points has
+a nonzero global section, so equality occurs exactly when $\F=0$.
+\end{solution}
+
+\exercise{18.4.K}
+\begin{solution}
+When $k=\bar k$, a torsion coherent sheaf $\F$ has a finite filtration whose
+successive quotients are skyscraper sheaves $k(p)$ at closed points. Each
+quotient contributes $1$ to both $\deg\F=\chi(\F)$ and the sheaf length, so
+$\deg\F=\ell(\F)$.
+
+If $k$ is not algebraically closed, the contribution of a closed point $p$ to the
+degree is $[\kappa(p):k]$ times its local length, while the local length alone counts
+length over $\OO_{C,p}$. Thus the two notions differ by residue-field degrees.
+\end{solution}
+
+\exercise{18.4.L}
+\begin{solution}
+Both sides are additive in short exact sequences of $\F$: the left side by
+Exercise 18.4.A, and the right side because length at each generic point is
+additive. Let $\mathcal I$ cut out $C_{\mathrm{red}}$. The filtration
+$0=\mathcal I^r\F\subset\cdots\subset\mathcal I\F\subset\F$ reduces the claim to
+the quotients $\mathcal I^j\F/\mathcal I^{j+1}\F$, which are supported on
+$C_{\mathrm{red}}$ and have the same generic lengths required in the formula.
+
+Assume now that $C$ is reduced. Write
+$\mathcal L\cong\OO(\sum n_jp_j)$ with the $p_j$ regular and not associated
+points of $\F$. For one such point $p$, tensor
+$0\to\OO(-p)\to\OO\to\OO_p\to0$ by $\F(p)$ to get
+\[
+0\to\F\to\F(p)\to \F(p)|_p\to0,
+\]
+because $p$ is not an associated point of $\F$. The last term has $k$-dimension
+equal to the length of $\F$ at the generic point of the component containing $p$,
+times $\deg p$. Induction on the coefficients $n_j$, allowing negative steps by
+reversing the exact sequence, gives the stated formula.
+\end{solution}
+
+\exercise{18.4.M}
+\begin{solution}
+Apply Exercise 18.4.L with $\F=\mathcal M$. Since $\mathcal M$ is a line
+bundle, its length at the generic point of each irreducible component is $1$.
+Thus
+\[
+\chi(C,\mathcal L\otimes\mathcal M)-\chi(C,\mathcal M)=\deg_C\mathcal L.
+\]
+Subtracting $\chi(C,\OO_C)$ from both sides gives
+\[
+\deg_C(\mathcal L\otimes\mathcal M)=\deg_C\mathcal L+\deg_C\mathcal M.
+\]
+Hence $\deg:\operatorname{Pic}C\to\Z$ is a homomorphism.
+\end{solution}
+
+\exercise{18.4.N}
+\begin{solution}
+For some $n>0$, $\mathcal L^{\otimes n}$ is very ample. A very ample line
+bundle embeds $C$ in projective space, and its degree is the degree of the
+embedded curve, which is positive. By Exercise 18.4.M,
+\[
+\deg(\mathcal L^{\otimes n})=n\deg\mathcal L.
+\]
+Therefore $\deg\mathcal L>0$.
+\end{solution}
+
+\exercise{18.4.O}
+\begin{solution}
+If $\phi$ is finite, then $\mathcal L=\phi^*\OO_{\Pp^n}(1)$ is ample by
+Exercise 16.2.G.
+
+Conversely, suppose $\mathcal L$ is ample and $\phi$ is not finite. Since $X$ is
+proper and $\phi$ is induced by a complete linear series, $\phi$ is projective; by
+Theorem 18.1.6 it has a positive-dimensional fiber. Such a fiber contains an
+integral proper curve $C$. The restriction $\mathcal L|_C$ is pulled back from the
+point $\phi(C)$, so it has degree $0$, contradicting Exercise 18.4.N. Hence
+$\phi$ is finite.
+\end{solution}
+
+\exercise{18.4.P}
+\begin{solution}
+Projecting $\mathcal C$ to $\Pp^2$, the fiber over a point $p$ consists of conics
+passing through $p$, a hyperplane in $\Pp^5$. Hence $\mathcal C\to\Pp^2$ is a
+$\Pp^4$-bundle, in fact $\Pp(\mathcal E)$ for a rank-five vector bundle
+$\mathcal E$. It is smooth of dimension $2+4=6$.
+
+The projective bundle formula for Picard groups gives
+\[
+\operatorname{Pic}\mathcal C\cong
+\operatorname{Pic}\Pp^2\oplus\Z[\OO_{\Pp(\mathcal E)}(1)]
+\cong \Z\oplus\Z.
+\]
+The indicated local trivialization over an $\A^2\subset\Pp^2$ gives an $\A^4$-
+bundle after removing two relative hyperplane divisors, consistent with these two
+generators.
+\end{solution}
+
+\exercise{18.4.Q}
+\begin{solution}
+Under $\mathcal C\simeq\Pp(\mathcal E)\to\Pp^2$, the divisor $D_\ell$ is the
+pullback of the line $\ell$, so its class is the base generator. The divisor $D_q$
+is, fiberwise over $p\in\Pp^2$, the hyperplane of conics passing through $q$; thus
+it is a relative hyperplane divisor, up to addition of a base pullback. Taking
+$p=q$ and $p\notin \ell$ shows it is not a pure base pullback, and comparing on
+fibers shows its relative degree is $1$. Therefore $D_\ell$ and $D_q$ form a
+basis of the two summands of $\operatorname{Pic}\mathcal C\cong\Z^2$.
+\end{solution}
+
+\exercise{18.4.R}
+\begin{solution}
+On a fiber $K$, $D_q$ restricts to the condition that the fixed point $q$ lie on the
+fixed conic $K$. Since $q\notin K$, this restriction is empty, so
+$\deg_K\OO(D_q)=0$. The divisor $D_\ell$ restricts to $K\cap \ell$, whose degree
+is $2$ by Bezout for a line and a conic, so $\deg_K\OO(D_\ell)=2$.
+
+By Exercise 18.4.Q, every invertible sheaf on $\mathcal C$ is
+$\OO(aD_q+bD_\ell)$ for some $a,b\in\Z$. Its degree on $K$ is therefore
+$2b$, which is even.
+\end{solution}
+
+\exercise{18.4.S}
+\begin{solution}
+Assume a rational section exists over a nonempty open $U\subset\Pp^5$, and let
+$D$ be the closure of its image in $\mathcal C$. For every fiber $K$ over a point
+of $U$ where the section is defined, $D|_K$ is a single reduced point, hence has
+degree $1$. But $D$ is a divisor on $\mathcal C$, so $\OO(D)$ is an invertible
+sheaf whose degree on every integral conic fiber satisfying the hypotheses of
+Exercise 18.4.R must be even. Such fibers occur in $U$, giving a contradiction.
+\end{solution}
+
+\exercise{18.4.T}
+\begin{solution}
+\begin{enumerate}
+\item If the degree vanishes on all reduced curves, it certainly vanishes on
+integral curves. Conversely, on a reduced curve $C$ the degree is the sum of the
+degrees on its irreducible components, by Exercise 18.4.M and additivity over
+components; hence vanishing on all integral curves implies vanishing on all
+reduced curves.
+\item For every integral curve $C\subset X$, the image $\pi(C)$ is either a point
+or an integral curve. In the first case $\pi^*\mathcal L|_C$ is trivial. In the second,
+Exercise 18.4.G gives
+$\deg_C\pi^*\mathcal L=(\deg C\to\pi(C))\deg_{\pi(C)}\mathcal L=0$.
+\item This follows from part (a), since every integral curve lies in a unique
+irreducible component.
+\item Degrees on curves are additive under tensor product and change sign under
+dual by Exercise 18.4.M. Thus tensor products and duals of numerically trivial
+line bundles are numerically trivial.
+\end{enumerate}
+\end{solution}
+
+\exercise{18.4.U}
+\begin{solution}
+For a complex proper variety, analytification gives a map
+\[
+\operatorname{Pic}X\to H^2(X^{an},\Z)
+\]
+via the exponential sequence. If $C\subset X$ is an integral curve, reduce by
+normalizing $C$ and then resolving its image to a smooth projective curve
+$\widetilde C$; Exercise 18.4.H identifies the pairing of $c_1(\mathcal L)$ with
+the homology class $[C]$ with $\deg_C\mathcal L$. Hence numerically trivial line
+bundles are precisely those whose Chern classes pair trivially with all algebraic
+curve classes.
+
+Therefore $N^1(X)$ embeds into the image of $H^2(X^{an},\Z)$ in
+\[
+\operatorname{Hom}(H_2(X^{an},\Z),\Z).
+\]
+The singular cohomology groups of a compact complex analytic space are
+finitely generated, so this image has finite rank. Hence the Picard number
+$\rho(X)$ is finite.
+\end{solution}
+
+\exercise{18.4.V}
+\begin{solution}
+\begin{enumerate}
+\item The reduction from reduced curves to integral components is the same as
+in Exercise 18.4.T(a), using additivity of degree over components.
+\item If $C\subset X$ is integral, then $\pi(C)$ is either a point, when the degree
+of $\pi^*\mathcal L$ on $C$ is $0$, or an integral curve, when Exercise 18.4.G gives
+\[
+\deg_C\pi^*\mathcal L=(\deg C\to\pi(C))\deg_{\pi(C)}\mathcal L\ge0.
+\]
+\item Every integral curve lies on an irreducible component, so this follows from
+part (a).
+\item For every integral curve $C$,
+$\deg_C(\mathcal L\otimes\mathcal L')=\deg_C\mathcal L+\deg_C\mathcal L'\ge0$.
+\item If $\mathcal L$ is ample, then $\mathcal L|_C$ is ample for every integral
+curve $C$, so Exercise 18.4.N gives positive degree on $C$.
+\item Since $\deg_C(\mathcal L^{\otimes n})=n\deg_C\mathcal L$ for all integral
+curves $C$, the inequalities for $\mathcal L$ and $\mathcal L^{\otimes n}$ are
+equivalent.
+\end{enumerate}
+\end{solution}
+
+\exercise{18.4.W}
+\begin{solution}
+A class $\alpha\in N^1_{\Q}(X)$ is nef if, for some positive integer $m$ with
+$m\alpha$ represented by an actual line bundle $\mathcal L$, one has
+$\deg_C\mathcal L\ge0$ for every integral curve $C\subset X$. This is independent
+of $m$ because replacing $m$ rescales all degrees by a positive integer.
+
+For each integral curve $C$, the map
+\[
+N^1_{\Q}(X)\to\Q,\qquad \alpha\mapsto \deg_C\alpha
+\]
+is linear. The nef cone is the intersection of the closed half-spaces
+$\{\alpha:\deg_C\alpha\ge0\}$ over all integral curves $C$. Hence it is a closed
+convex cone.
+\end{solution}
+
+\exercise{18.4.X}
+\begin{solution}
+For $\Pp^2_k$, $N^1_{\Q}(\Pp^2)$ is generated by the hyperplane class $H$, and
+$H\cdot C=\deg C>0$ for every integral curve. Hence the nef cone is
+$\Q_{\ge0}H$.
+
+For $\Pp^1_k\times\Pp^1_k$, let $F_1$ and $F_2$ be the two fiber classes for the
+two projections. A line bundle has numerical class $aH_1+bH_2$, where
+$H_i$ is pulled back from the $i$th factor. Its degrees on $F_1$ and $F_2$ are
+$b$ and $a$, respectively, so nefness forces $a,b\ge0$. Conversely
+$\OO(a,b)$ is globally generated for $a,b\ge0$, hence nef. Thus the nef cone is
+\[
+\Q_{\ge0}H_1+\Q_{\ge0}H_2.
+\]
+\end{solution}
+
+\exercise{18.5.A}
+\begin{solution}
+\begin{enumerate}
+\item By Serre duality on the curve,
+$H^0(C,\omega_C)$ is dual to $H^1(C,\OO_C)$. Since $C$ is geometrically
+integral and projective, $h^0(C,\OO_C)=1$, so
+$h^1(C,\OO_C)=p_a(C)=g$.
+\item Riemann-Roch for $\mathcal L=\omega_C$ gives
+\[
+h^0(C,\omega_C)-h^1(C,\omega_C)=\deg\omega_C-g+1.
+\]
+By part (a), $h^0(C,\omega_C)=g$, and Serre duality gives
+$h^1(C,\omega_C)=h^0(C,\OO_C)=1$. Hence $\deg\omega_C=2g-2$.
+\end{enumerate}
+\end{solution}
+
+\exercise{18.5.B}
+\begin{solution}
+Replace $D$ by $nD$ for $n\gg0$. From
+\[
+0\to\OO_X(-nD)\to\OO_X\to\OO_{nD}\to0
+\]
+we get
+\[
+0\to H^0(X,\OO_X(-nD))\to H^0(X,\OO_X)\to H^0(nD,\OO_{nD})
+\to H^1(X,\OO_X(-nD)).
+\]
+The first term is zero for $n>0$ because $D$ is effective and nonzero. By Serre
+duality,
+\[
+H^1(X,\OO_X(-nD))^\vee\cong H^{\dim X-1}(X,\omega_X(nD)),
+\]
+which vanishes for $n\gg0$ by Serre vanishing, since $\dim X\ge2$. Thus
+$h^0(nD,\OO_{nD})=h^0(X,\OO_X)=1$.
+
+If the support of $D$ were disconnected, then the scheme $nD$ would be
+disconnected and would have at least two independent idempotent functions,
+contradicting $h^0(\OO_{nD})=1$. Hence $D$ is connected.
+\end{solution}
+
+\exercise{18.5.C}
+\begin{solution}
+For $E=\bigoplus_i\OO(a_i)$,
+\[
+\dim_k\Hom(\OO(m),E)=\sum_i h^0(\Pp^1,\OO(a_i-m))
+=\sum_i \max(a_i-m+1,0).
+\]
+Let $N(m)$ denote this dimension. Then
+\[
+N(m)-N(m+1)=\#\{i:a_i\ge m\}.
+\]
+Therefore the multiset of the $a_i$ is recovered from the jumps of this function.
+With the $a_i$ required to be nondecreasing, the sequence is uniquely determined.
+\end{solution}
+
+\exercise{18.5.D}
+\begin{solution}
+By Exercise 14.1.G,
+\[
+\mathcal Hom(\OO(m),E)\cong E(-m),
+\qquad
+\Hom(\OO(m),E)=H^0(\Pp^1,E(-m)).
+\]
+For $m\ll0$, the twist $E(-m)$ is generated by global sections by Serre's
+Theorem A and is nonzero, so it has a nonzero global section.
+
+For $m\gg0$, use the already known finite-dimensionality and Serre duality:
+\[
+H^0(E(-m))^\vee\cong H^1(E^\vee(m)\otimes\omega_{\Pp^1}).
+\]
+The latter vanishes for $m\gg0$ by Serre vanishing. Thus
+$\Hom(\OO(m),E)=0$ for $m\gg0$.
+\end{solution}
+
+\exercise{18.5.E}
+\begin{solution}
+Let $K=\ker\varphi$. Since $\OO(a_r)$ has rank $1$ and is torsion-free, $K$ is
+either $0$ or has rank $1$. If $K$ had rank $1$, then $\varphi$ would vanish at the
+generic point, hence would be the zero map because $E$ is torsion-free. This
+contradicts the choice of $\varphi$. Therefore $K=0$.
+\end{solution}
+
+\exercise{18.5.F}
+\begin{solution}
+Let $F=\operatorname{coker}\varphi$ and write
+$0\to F_{\mathrm{tors}}\to F\to F_{\mathrm{lf}}\to0$ as in Exercise 14.3.F(c).
+Let $L$ be the kernel of $E\to F_{\mathrm{lf}}$. Then $L$ is a rank-one locally free
+sheaf on $\Pp^1$, so $L\cong\OO(N)$. The inclusion $\OO(a_r)\to L$ is nonzero;
+since both sheaves are line bundles, it is injective, so $a_r\le N$. The inclusion
+$L\to E$ gives a nonzero map $\OO(N)\to E$, and the maximality of $a_r$ gives
+$N\le a_r$. Hence $N=a_r$, and $\OO(a_r)\to L$ is an isomorphism. Thus the
+torsion part of $F$ is zero, so $F=F_{\mathrm{lf}}$ is locally free.
+\end{solution}
+
+\exercise{18.5.G}
+\begin{solution}
+Use the standard cover $U_0=\Spec k[t]$ and $U_\infty=\Spec k[1/t]$ of
+$\Pp^1$. Trivialize the subbundle $\OO(a_2)$ and quotient $\OO(a_1)$ on both
+opens. Since the transition functions of these line bundles are $t^{-a_2}$ and
+$t^{-a_1}$, a transition matrix for an extension can be chosen upper triangular:
+\[
+\begin{pmatrix}
+t^{-a_2} & \alpha(t)\\
+0 & t^{-a_1}
+\end{pmatrix},
+\]
+where $\alpha(t)\in k[t,t^{-1}]$. The off-diagonal term records the Cech
+$1$-cocycle defining the extension.
+\end{solution}
+
+\exercise{18.5.H}
+\begin{solution}
+Changing the basis on $U_0$ by
+$e_2\mapsto e_2+\beta(t)e_1$ with $\beta(t)\in k[t]$ changes $\alpha(t)$ by
+subtracting $\beta(t)t^{-a_1}$ up to the fixed diagonal convention; equivalently
+one may kill all monomials of $\alpha(t)$ of degree at least $-a_2$. Changing the
+basis on $U_\infty$ by an upper triangular matrix with entry in $k[1/t]$ kills all
+monomials of degree at most $-a_1$.  A monomial surviving both operations would
+have to have degree \(<-a_2\) and \(>-a_1\).  Since \(a_2\ge a_1\), no integer
+degree satisfies both inequalities, so after these changes $\alpha(t)=0$.
+The transition matrix is then diagonal, hence the bundle is
+$\OO(a_1)\oplus\OO(a_2)$.
+\end{solution}
+
+\exercise{18.5.I}
+\begin{solution}
+After the previous steps we have
+\[
+0\to \OO(a_r)\to E\to \bigoplus_{i=1}^{r-1}\OO(a_i)\to0
+\]
+with $a_i\le a_r$. On the standard two-open cover, choose bases compatible with
+the subbundle and quotient. The transition matrix is block upper triangular with
+diagonal blocks $t^{-a_r}$ and $\operatorname{diag}(t^{-a_1},\ldots,t^{-a_{r-1}})$,
+and with off-diagonal entries Laurent polynomials. For each off-diagonal entry,
+the same upper-triangular changes of basis used in the rank-two case kill all
+terms of degree at least $-a_r$ from one chart and all terms of degree at most
+$-a_i$ from the other. Since $a_i\le a_r$, no term remains. Thus the extension
+splits, and the induction proves
+$E\cong\bigoplus_{i=1}^r\OO(a_i)$.
+\end{solution}
+
+\exercise{18.6.A}
+\begin{solution}
+Embed $X$ by the complete linear series of the very ample line bundle
+$\mathcal L$, so $\mathcal L=\OO_X(1)$. The coherent sheaf $\F$ has finitely
+many associated points. Since $k$ is infinite, there is a hyperplane in the ambient
+projective space containing none of their images: each point imposes one proper
+linear condition on the dual projective space, and finitely many proper closed
+subsets cannot cover it. The pullback of this hyperplane is an effective Cartier
+divisor $D$ with $\OO_X(D)\cong\mathcal L$, and by construction $D$ contains
+none of the associated points of $\F$.
+\end{solution}
+
+\exercise{18.6.B}
+\begin{solution}
+Write $g(m)=a_dm^d+\cdots$. There is a polynomial $P(m)$ of degree $d+1$
+with $P(m+1)-P(m)=g(m)$: solve for its coefficients from the top degree down,
+since the difference of $m^{r+1}$ has leading term $(r+1)m^r$. Then
+$h=f-P$ satisfies $h(m+1)=h(m)$ for all integers $m$, so $h$ is constant on
+$\Z$. Hence $f=P+\text{constant}$ on the integers, a polynomial of degree
+$d+1$.
+\end{solution}
+
+\exercise{18.6.C}
+\begin{solution}
+For the twisted cubic $C\simeq\Pp^1$ embedded by $\OO_{\Pp^1}(3)$, the
+restriction of $\OO_C(1)$ is $\OO_{\Pp^1}(3)$. Hence
+\[
+h^0(C,\OO_C(m))=h^0(\Pp^1,\OO_{\Pp^1}(3m))=3m+1
+\]
+for $m\ge0$. Therefore the Hilbert polynomial is $3m+1$.
+\end{solution}
+
+\exercise{18.6.D}
+\begin{solution}
+For the $d$th Veronese embedding $v_d:\Pp^n\hookrightarrow\Pp^N$,
+$v_d^*\OO_{\Pp^N}(1)\cong\OO_{\Pp^n}(d)$. Thus
+\[
+p_{v_d(\Pp^n)}(m)=\chi(\Pp^n,\OO_{\Pp^n}(dm))
+=\binom{dm+n}{n}
+\]
+as a polynomial in $m$.
+\end{solution}
+
+\exercise{18.6.E}
+\begin{solution}
+\begin{enumerate}
+\item From
+$0\to\mathcal I_{X/Y}(m)\to\OO_Y(m)\to i_*\OO_X(m)\to0$, additivity of Euler
+characteristics gives
+\[
+  p_Y(m)=p_X(m)+\chi(Y,\mathcal I_{X/Y}(m)).
+\]
+For \(m\gg0\), Serre vanishing gives
+\(H^i(Y,\mathcal I_{X/Y}(m))=0\) for \(i>0\).  Hence
+\(\chi(Y,\mathcal I_{X/Y}(m))=h^0(Y,\mathcal I_{X/Y}(m))\ge0\), and therefore
+\[
+p_Y(m)\ge p_X(m)
+\]
+for \(m\gg0\).
+\item If the Hilbert polynomials agree, then the Hilbert polynomial of
+$\mathcal I_{X/Y}$ is zero by additivity of Euler characteristics. For $m\gg0$,
+$\mathcal I_{X/Y}(m)$ is globally generated and has
+$h^0(Y,\mathcal I_{X/Y}(m))=0$, so $\mathcal I_{X/Y}(m)=0$, hence
+$\mathcal I_{X/Y}=0$. Therefore $X=Y$ scheme-theoretically.
+\end{enumerate}
+\end{solution}
+
+\exercise{18.6.F}
+\begin{solution}
+Let $f(m)$ be an integer-valued polynomial of degree $k$ with leading coefficient
+$a$. Then $\Delta f(m)=f(m+1)-f(m)$ is integer-valued of degree $k-1$ with
+leading coefficient $ka$. By induction, $ka$ is an integral multiple of
+$1/(k-1)!$, so $a$ is an integral multiple of $1/k!$. Applying this to the Hilbert
+polynomial in dimension $k$ shows that $k!$ times its leading coefficient is an
+integer, i.e. the degree is an integer.
+\end{solution}
+
+\exercise{18.6.G}
+\begin{solution}
+For a degree $d$ hypersurface $H\subset\Pp^n$,
+\[
+p_H(m)=\binom{m+n}{n}-\binom{m+n-d}{n}.
+\]
+The leading $m^n$ terms cancel. The coefficient of $m^{n-1}$ is
+$d/(n-1)!$, since differentiating the leading term $m^n/n!$ gives
+$dm^{n-1}/(n-1)!$. Thus the degree, namely $(n-1)!$ times this leading
+coefficient, is $d$.
+\end{solution}
+
+\exercise{18.6.H}
+\begin{solution}
+Let the embedding be given by a line bundle $\mathcal L$ of degree $d$, so
+$\OO_C(1)=\mathcal L$. For $m\gg0$,
+\[
+p_C(m)=\chi(C,\mathcal L^{\otimes m})
+=\deg(\mathcal L^{\otimes m})+\chi(C,\OO_C)
+=md+\chi(C,\OO_C)
+\]
+by Riemann-Roch and additivity of degree on the regular curve. The leading
+coefficient is $d$, so the projective degree of $C$ is $d$.
+\end{solution}
+
+\exercise{18.6.I}
+\begin{solution}
+From Exercise 18.6.D,
+\[
+p(m)=\binom{dm+n}{n}.
+\]
+Its leading term is $(dm)^n/n!$, so the degree is
+$n!\cdot d^n/n!=d^n$.
+\end{solution}
+
+\exercise{18.6.J}
+\begin{solution}
+Let $H=V(f)$ with $\deg f=e$. Since $H$ contains no associated point of $X$,
+multiplication by $f$ is injective on $\OO_X(-e)$. Hence
+\[
+0\to \OO_X(m-e)\xto{\cdot f}\OO_X(m)\to \OO_{H\cap X}(m)\to0
+\]
+is exact. Therefore
+\[
+p_{H\cap X}(m)=p_X(m)-p_X(m-e).
+\]
+If $\dim X=r$ and $p_X(m)=\frac{\deg X}{r!}m^r+\text{lower terms}$, then the
+right side has leading term
+\[
+\frac{e\deg X}{(r-1)!}m^{r-1}.
+\]
+Thus $\deg(H\cap X)=e\deg X$.
+\end{solution}
+
+\exercise{18.6.K}
+\begin{solution}
+After extending the base field to $\bar k$, degree and the property of being a
+line descend, so assume $k=\bar k$. Let $p,q$ be two distinct closed points of
+$C$. Any hyperplane $H$ containing $p$ and $q$ has degree-one intersection
+with $C$ by Bezout unless it contains $C$. Since $H\cap C$ already contains at
+least two points, $H$ must contain $C$. Thus every hyperplane through $p$ and
+$q$ contains $C$, so $C$ is contained in the line $\overline{pq}$. As $C$ is pure
+one-dimensional of degree $1$ with no embedded points, it equals that line.
+\end{solution}
+
+\exercise{18.6.L}
+\begin{solution}
+Assume $k=\bar k$. Choose a hyperplane $H_1$ containing a general point
+$p_1\in C$. If $H_1$ did not contain $C$, Bezout would give
+$\deg(H_1\cap C)=d$. Inductively choose hyperplanes through the span of
+previously chosen general points. If the span of $d+1$ general points had
+dimension $d+1$, then a hyperplane containing $d$ of them but not the last
+would meet $C$ in at least $d$ prescribed points and one additional moving point,
+contradicting degree $d$ unless it contained $C$. Hence $C$ is contained in the
+linear span of $d+1$ general points, a $\Pp^d$. If $N>d$, this is a proper linear
+subspace, so $C$ is degenerate.
+\end{solution}
+
+\exercise{18.6.M}
+\begin{solution}
+Let $X\subset\Pp^N$ have dimension $r$ and degree $\delta$. For generally
+chosen hyperplanes $H_1,\ldots,H_r$, Bertini gives successive intersections with
+the expected dimension and with no associated component contained in the next
+hyperplane. Repeated application of Bezout gives
+\[
+\deg(X\cap H_1\cap\cdots\cap H_r)=\delta.
+\]
+The final scheme is reduced and zero-dimensional for general choices, so its
+degree is the number of points. Thus the classical count agrees with the Hilbert
+polynomial definition.
+\end{solution}
+
+\exercise{18.6.N}
+\begin{solution}
+Let $v_d:\Pp^n\to\Pp^N$ be the Veronese embedding. The pullback of a
+hyperplane in $\Pp^N$ is a degree $d$ hypersurface in $\Pp^n$. Intersecting the
+image with $n$ general hyperplanes is therefore the same as intersecting
+$\Pp^n$ with $n$ general degree $d$ hypersurfaces. By repeated Bezout, the
+resulting zero-dimensional scheme has degree $d^n$. Hence the Veronese image
+has degree $d^n$.
+\end{solution}
+
+\exercise{18.6.O}
+\begin{solution}
+There is an exact sequence
+\[
+0\to \OO_{X\cup Y}\to \OO_X\oplus\OO_Y\to \OO_{X\cap Y}\to0.
+\]
+The intersection $X\cap Y$ has dimension $<d$ because $X$ and $Y$ have no
+$d$-dimensional irreducible component in common. Thus its Hilbert polynomial
+has degree $<d$. Taking Euler characteristics shows
+\[
+p_{X\cup Y}=p_X+p_Y-p_{X\cap Y},
+\]
+so the leading degree-$d$ coefficient is the sum of those of $p_X$ and $p_Y$.
+Therefore $\deg(X\cup Y)=\deg X+\deg Y$.
+\end{solution}
+
+\exercise{18.6.P}
+\begin{solution}
+If $X\subset\Pp^n$ is a hypersurface of degree $d\le n$, then
+\[
+\chi(X,\OO_X)=p_X(0)=\binom{n}{n}-\binom{n-d}{n}.
+\]
+The second binomial is $0$ as a polynomial value for $0\le n-d<n$ in this
+integer-valued binomial notation. Hence $\chi(X,\OO_X)=1$.
+\end{solution}
+
+\exercise{18.6.Q}
+\begin{solution}
+Let $X\subset\Pp^N$ be cut out by a regular sequence of homogeneous forms
+$f_1,\ldots,f_r$, so $m=N-r$. The Koszul resolution of $\OO_X$ is a finite
+resolution by direct sums of line bundles $\OO_{\Pp^N}(-a)$. After twisting by
+$\OO(n)$ and taking cohomology, the associated spectral sequence has
+$E_1$-terms $H^j(\Pp^N,\OO(n-a))$. For projective space these vanish for
+$0<j<N$. Since the Koszul complex has length $r$, the only possible nonzero
+cohomology on $X$ occurs in degrees $0$ and $N-r=m$. Thus
+$H^i(X,\OO_X(n))=0$ for $0<i<m$.
+\end{solution}
+
+\exercise{18.6.R}
+\begin{solution}
+A complete intersection of two quadrics in $\Pp^3$ is a curve of degree $4$.
+Using
+\[
+0\to\OO(-4)\to\OO(-2)^{\oplus2}\to\OO\to\OO_C\to0,
+\]
+we get
+\[
+p_C(t)=\binom{t+3}{3}-2\binom{t+1}{3}+\binom{t-1}{3}=4t.
+\]
+For a projective curve, $p_C(t)=\deg(C)t+1-g$. Hence $1-g=0$, so $g=1$.
+\end{solution}
+
+\exercise{18.6.S}
+\begin{solution}
+For a complete intersection $C$ of surfaces of degrees $m$ and $n$ in $\Pp^3$,
+the Koszul resolution gives
+\[
+p_C(t)=\binom{t+3}{3}-\binom{t+3-m}{3}-\binom{t+3-n}{3}
++\binom{t+3-m-n}{3}.
+\]
+Its linear form is
+\[
+p_C(t)=mn\,t+\frac{mn(4-m-n)}{2}.
+\]
+Since $p_C(t)=\deg(C)t+1-g$, we obtain
+\[
+g=1+\frac{mn(m+n-4)}{2}.
+\]
+\end{solution}
+
+\exercise{18.6.T}
+\begin{solution}
+The rational normal curve in $\Pp^d$ has degree $d$. If it were a complete
+intersection of $d-1$ hypersurfaces of degrees $e_1,\ldots,e_{d-1}$, then Bezout
+would give $\prod e_i=d$. None of the $e_i$ can be $1$, because a degree-one
+hypersurface containing the curve would put it in a hyperplane, contradicting
+nondegeneracy. Hence all $e_i\ge2$, so $\prod e_i\ge2^{d-1}>d$ for $d>2$, a
+contradiction.
+\end{solution}
+
+\exercise{18.6.U}
+\begin{solution}
+Let $X\subset\Pp^n_k$ be a positive-dimensional complete intersection. By
+Exercise 18.6.Q, $H^i(X,\OO_X)=0$ for $0<i<\dim X$. The Koszul resolution
+also gives $H^0(X,\OO_X)\cong H^0(\Pp^n,\OO_{\Pp^n})=k$: in the long exact
+sequence, the negative twists appearing before $\OO_{\Pp^n}$ have no global
+sections and no $H^1$ when $\dim X>0$. Thus $h^0(X,\OO_X)=1$.
+
+If $X$ were disconnected, $\OO_X$ would have a nontrivial idempotent global
+section, so $h^0(X,\OO_X)\ge2$. Therefore $X$ is connected.
+\end{solution}
+
+\exercise{18.6.V}
+\begin{solution}
+Let $X$ be the union of two planes in $\Pp^4$ meeting at one point. Choose a
+hyperplane avoiding the intersection point but meeting both planes. The
+hyperplane section is the disjoint union of two lines, hence is disconnected. If
+$X$ were a complete intersection, then a general hyperplane section would again
+be a positive-dimensional complete intersection in that hyperplane and would be
+connected by Exercise 18.6.U. This contradiction shows that $X$ is not a complete
+intersection.
+\end{solution}
+
+\exercise{18.7.A}
+\begin{solution}
+For every affine open $U\subset Y$, the inverse image $\pi^{-1}U$ is affine.
+Therefore
+\[
+\Gamma(U,R^i\pi_*\F)=H^i(\pi^{-1}U,\F)=0
+\]
+for $i>0$ by affine cohomology vanishing. Since this holds on an affine open
+cover of $Y$, $R^i\pi_*\F=0$ for $i>0$.
+\end{solution}
+
+\exercise{18.7.B}
+\begin{solution}
+\begin{enumerate}
+\item Work locally on $Y'$ with $V'=\Spec B$ mapping into $V=\Spec A\subset Y$.
+Let $X_V=\pi^{-1}V$ and $X'_{V'}=\pi'^{-1}V'$. Pulling back a Cech complex for
+$\F$ on $X_V$ and tensoring with $B$ gives a natural map of complexes
+\[
+C^\bullet(X_V,\F)\otimes_A B\to C^\bullet(X'_{V'},(\psi')^*\F).
+\]
+Passing to cohomology and sheafifying gives
+$\psi^*(R^i\pi_*\F)\to R^i\pi'_*(\psi')^*\F$. In degree $0$ this is the usual
+map $\psi^*\pi_*\F\to\pi'_*(\psi')^*\F$.
+\item Under the affine flat hypothesis, each term of the pulled-back Cech complex
+is exactly the corresponding term tensored with the flat $A$-algebra $B$.
+Because tensoring with $B$ is exact, cohomology commutes with tensoring:
+\[
+H^i(C^\bullet)\otimes_A B\cong H^i(C^\bullet\otimes_A B).
+\]
+Hence the push-pull map is an isomorphism on the affine cover, and therefore
+globally.
+\end{enumerate}
+\end{solution}
+
+\exercise{18.7.C}
+\begin{solution}
+Form the Cartesian square
+\[
+\begin{matrix}
+X\times_Y Y'&\to&X\\
+\downarrow&&\downarrow\\
+Y'&\to&Y
+\end{matrix}
+\]
+and let $a:X'\to X\times_Y Y'$ be the natural map induced by $\pi'$ and
+$X'\to X$. Exercise 18.7.B(a) gives
+\[
+\psi^*R^i\pi_*\F\to R^i\tilde\pi_*\tilde\psi^*\F.
+\]
+Applying the functoriality of higher pushforward to the morphism
+$\tilde\psi^*\F\to a_*a^*\tilde\psi^*\F=a_*(\psi')^*\F$ and then the edge map
+arising from the composite $\tilde\pi\circ a=\pi'$ gives
+\[
+R^i\tilde\pi_*\tilde\psi^*\F\to R^i\pi'_*(\psi')^*\F.
+\]
+The composite is the required natural morphism. When the square is Cartesian,
+$a$ is the identity and this recovers Exercise 18.7.B(a).
+\end{solution}
+
+\exercise{18.7.D}
+\begin{solution}
+Apply Exercise 18.7.B(a) to the Cartesian square obtained from
+$\Spec\kappa(q)\to Y$. The pullback of $R^i\pi_*\F$ to $\Spec\kappa(q)$ is
+\[
+(R^i\pi_*\F)_q\otimes_{\OO_{Y,q}}\kappa(q),
+\]
+which is denoted $(R^i\pi_*\F)\otimes\kappa(q)$. The target is
+\[
+R^i(\pi_q)_*(\F|_{X_q})=
+H^i(X_q,\F|_{X_q})
+\]
+because the base is a point. This is the desired natural map.
+\end{solution}
+
+\exercise{18.7.E}
+\begin{solution}
+\begin{enumerate}
+\item On an affine open $V=\Spec A\subset Y$, choose an affine Cech cover of
+$\pi^{-1}V$. The ordinary tensor product pairing
+\[
+\Gamma(U_I,\F)\otimes_A\Gamma(V,\G)\to
+\Gamma(U_I,\F\otimes\pi^*\G)
+\]
+defines a morphism from the Cech complex for $\F$ tensored with
+$\Gamma(V,\G)$ to the Cech complex for $\F\otimes\pi^*\G$. Passing to
+cohomology and sheafifying gives
+\[
+(R^i\pi_*\F)\otimes\G\to R^i\pi_*(\F\otimes\pi^*\G).
+\]
+\item If $\G$ is locally free, then locally on $Y$ it is a direct sum of copies of
+$\OO_Y$. The map is then the evident isomorphism
+$(R^i\pi_*\F)^{\oplus r}\cong R^i\pi_*(\F^{\oplus r})$. These local
+isomorphisms glue.
+\end{enumerate}
+\end{solution}
+
+\exercise{18.7.F}
+\begin{solution}
+The assertion may be checked on an affine open cover of \(Y\), because
+\((R^i\pi_*(-))|_U=R^i(\pi_U)_*((-)|_{\pi^{-1}U})\).  Thus assume
+\(Y=\Spec A\).  By \(\pi\)-ampleness, for some \(r>0\) the line bundle
+\(\mathcal L^{\otimes r}\) is very ample relative to \(Y\); after choosing the
+corresponding closed immersion \(X\hookrightarrow\Pp^N_A\), it is the restriction
+of \(\OO_{\Pp^N_A}(1)\).
+
+For each residue class \(0\le j<r\), the sheaf
+\(\F_j=\F\otimes\mathcal L^{\otimes j}\) is coherent.  The ordinary relative
+Serre vanishing theorem for the projective \(A\)-scheme embedded in
+\(\Pp^N_A\) gives
+\[
+H^i(X,\F_j\otimes(\mathcal L^{\otimes r})^{\otimes a})=0
+\]
+for every \(i>0\) and all \(a\gg0\).  Taking the maximum of the finitely many
+bounds for \(j=0,\ldots,r-1\), every sufficiently large \(m\) may be written
+\(m=ar+j\) with the required vanishing.  On affine opens of \(Y\), these
+cohomology groups compute the restrictions of the higher direct images, so
+$R^i\pi_*(\F\otimes\mathcal L^{\otimes m})=0$ for $i>0$ and $m\gg0$.
+\end{solution}
+
+\exercise{18.8.A}
+\begin{solution}
+If $\mathcal L$ is ample on $X$, then its restriction to the closed subscheme
+$X_{\mathrm{red}}$ is ample by Exercise 16.2.G.
+
+Conversely assume $\mathcal L|_{X_{\mathrm{red}}}$ is ample. Let $\mathcal I$ be
+the nilradical ideal, so $\mathcal I^r=0$. For any coherent $\F$, filter it by
+$\mathcal I^j\F$. Each quotient $\mathcal I^j\F/\mathcal I^{j+1}\F$ is a coherent
+sheaf on $X_{\mathrm{red}}$, so by Serre's cohomological criterion on the reduced
+scheme its higher cohomology vanishes after twisting by high powers of
+$\mathcal L$. Descending induction through the short exact sequences in the
+filtration gives the same vanishing for $\F$. Theorem 18.8.1 then implies that
+$\mathcal L$ is ample on $X$.
+\end{solution}
+
+\exercise{18.8.B}
+\begin{solution}
+First reduce to $X_{\mathrm{red}}$ by Exercise 18.8.A. If $\mathcal L$ is ample on
+$X$, then its restriction to every irreducible component is ample.
+
+Conversely, suppose $\mathcal L$ is ample on every component. For a coherent
+sheaf $\F$, use the ideal sheaf of one component to obtain an exact sequence
+whose quotient is supported on that component and whose kernel is supported on
+the union of the remaining components. Inducting on the number of components,
+the higher cohomology of both pieces vanishes after twisting by high powers of
+$\mathcal L$. The long exact sequence gives the same vanishing for $\F$. By
+Theorem 18.8.1, $\mathcal L$ is ample on $X$.
+\end{solution}
+
+\exercise{18.8.C}
+\begin{solution}
+For a quasicoherent sheaf $\F$ on $C$, the adjunction map
+$\nu_*\nu^!\F\to\F$ is an isomorphism over the open set where the finite
+normalization $\nu$ is an isomorphism. Its kernel $T$ and cokernel $Q$ are
+therefore supported on the finite non-normal locus, giving an exact sequence
+\[
+0\to T\to\nu_*\nu^!\F\to\F\to Q\to0
+\]
+after replacing the middle map by its image. Sheaves supported in dimension
+$0$ have no higher cohomology.
+
+For the ampleness conclusion it is enough, by Theorem 18.8.1, to prove this
+vanishing for coherent \(\F\).  In that case \(\nu^!\F\) is coherent on
+\(\widetilde C\).  Since $\nu^*\mathcal L$ is ample on $\widetilde C$, Serre
+vanishing gives
+\[
+H^i(\widetilde C,\nu^!\F\otimes \nu^*\mathcal L^{\otimes n})=0
+\quad (i>0,\ n\gg0).
+\]
+Because $\nu$ is finite, Exercise 18.7.A and the projection formula identify this
+with
+$H^i(C,(\nu_*\nu^!\F)\otimes\mathcal L^{\otimes n})$. The exact sequence above
+then gives $H^i(C,\F\otimes\mathcal L^{\otimes n})=0$ for $i>0$ and $n\gg0$.
+By Theorem 18.8.1, $\mathcal L$ is ample on $C$.  The literal statement with
+``every quasicoherent sheaf'' in the vanishing step is stronger than needed and
+is false in general without a coherence hypothesis; the exact sequence above is
+the quasicoherent input, while the Serre-vanishing argument is applied to
+coherent sheaves.
+\end{solution}
+
+\exercise{18.8.D}
+\begin{solution}
+\begin{enumerate}
+\item Let $\mathcal I_p$ be the ideal sheaf of $p$. For $n\gg0$,
+$H^1(X,\mathcal I_p\F\otimes\mathcal L^{\otimes n})=0$ by hypothesis (e).
+The sequence
+\[
+0\to\mathcal I_p\F\otimes\mathcal L^{\otimes n}
+\to \F\otimes\mathcal L^{\otimes n}
+\to (\F\otimes\mathcal L^{\otimes n})|_p\to0
+\]
+then shows that global sections surject onto the fiber at $p$.
+\item Choose $n_0$ so that part (a) holds for all $n\ge n_0$ and also
+$\mathcal L^{\otimes n}$ is globally generated for all $n\ge N$. For each
+$n_0\le n<n_0+N$, Exercise 16.1.D(b) gives a neighborhood $V_n$ of $p$ on
+which $\F\otimes\mathcal L^{\otimes n}$ is globally generated. Intersect these
+finitely many $V_n$. Multiplying by global generators of
+$\mathcal L^{\otimes N}$ propagates global generation from these finitely many
+exponents to all larger exponents on that common neighborhood.
+\end{enumerate}
+\end{solution}
+
+\exercise{18.8.E}
+\begin{solution}
+By Exercise 18.8.D, for each closed point $p$ there is an open neighborhood
+$U_p$ and an integer $N_p$ such that $\F\otimes\mathcal L^{\otimes n}$ is
+globally generated on $U_p$ for all $n\ge N_p$. The closed points cover $X$ in
+the sense that every nonempty closed subset contains one, so the $U_p$ cover
+$X$. By quasicompactness choose finitely many of them and let $N$ be the
+maximum of the corresponding $N_p$. Then for every $n\ge N$ the sheaf
+$\F\otimes\mathcal L^{\otimes n}$ is globally generated at every point of $X$.
+This is criterion (b) of Theorem 16.2.2, so $\mathcal L$ is ample and the proof of
+Theorem 18.8.1 is complete.
+\end{solution}
+
+\exercise{18.8.F}
+\begin{solution}
+Since $q\in U$ and $\mathcal I$ is the ideal of the closed complement
+$X\setminus U$, the stalk $\mathcal I_q$ is $\OO_{X,q}$, so
+$\mathcal I\to\mathcal I|_q$ is surjective. Let $K$ be its kernel. By the hypothesis
+$H^1(X,K)=0$, the long exact sequence for
+$0\to K\to\mathcal I\to\mathcal I|_q\to0$ shows that
+$\Gamma(X,\mathcal I)\to\Gamma(X,\mathcal I|_q)$ is surjective. Choose
+$f\in\Gamma(X,\mathcal I)$ mapping to a nonzero element at $q$. Then
+$X_f\subset U$ because $f$ vanishes on $X\setminus U$, and $q\in X_f$. Since
+$U$ is affine and $X_f$ is a distinguished open subset of $U$, $X_f$ is affine.
+Shrinking along the specialization from $q$ to $p$ gives such an $X_f$ containing
+$p$.
+\end{solution}
+
+\exercise{18.8.G}
+\begin{solution}
+The opens $X_{f_i}$ cover $X$, so the sections $f_1,\ldots,f_n$ generate the unit
+ideal in every stalk of $\OO_X$. Hence
+\[
+\OO_X^{\oplus n}\xto{(f_1,\ldots,f_n)}\OO_X
+\]
+is surjective. Let $K$ be its kernel. The long exact sequence for
+$0\to K\to\OO_X^{\oplus n}\to\OO_X\to0$ and the hypothesis
+$H^1(X,K)=0$ imply that
+\[
+A^{\oplus n}=\Gamma(X,\OO_X)^{\oplus n}\to\Gamma(X,\OO_X)=A
+\]
+is surjective. Therefore $(f_1,\ldots,f_n)=A$, so the $D(f_i)$ cover
+$\Spec A$ and $X\to\Spec A$ is affine.
+\end{solution}
+
+\exercise{18.8.H}
+\begin{solution}
+Clearly (b) implies (d), since quasicoherent ideals are quasicoherent sheaves.
+Assume (d).  Serre's proof of Theorem 18.8.5 can be run with this weaker
+hypothesis.  In Exercise 18.8.F, the only cohomology group used is
+\(H^1(X,K)\), where \(K\) is the kernel of
+\(\mathcal I\to\mathcal I|_q\); as a subsheaf of \(\mathcal I\subset\OO_X\),
+this \(K\) is again a quasicoherent ideal sheaf.  Hence one obtains finitely many
+global functions \(f_1,\ldots,f_n\) with \(X_{f_i}\) affine and covering \(X\).
+
+The remaining step of Serre's argument also has an ideal-sheaf form: if the
+\(X_{f_i}\) cover \(X\), then applying (d) to the quasicoherent ideals generated
+successively by \(f_1,\ldots,f_j\) gives, by induction on \(j\), the same
+surjectivity on global sections as in Exercise 18.8.G.  Consequently
+\((f_1,\ldots,f_n)=\Gamma(X,\OO_X)\), so the distinguished opens \(D(f_i)\)
+cover \(\Spec\Gamma(X,\OO_X)\), and \(X\to\Spec\Gamma(X,\OO_X)\) is affine.
+Thus \(X\) is affine.  Finally, if \(X\) is affine, then (b) follows from affine
+cohomology vanishing, and hence (c) and (d) follow as well.
+\end{solution}
+
+\exercise{18.9.A}
+\begin{solution}
+Since $\pi$ is affine, $X=\operatorname{Spec}_Y\pi_*\OO_X$. By
+Grothendieck's Coherence Theorem, $\pi_*\OO_X$ is coherent as an $\OO_Y$-
+module. Since $Y$ is Noetherian, this means it is a finite type $\OO_Y$-module.
+Thus the affine morphism associated to the $\OO_Y$-algebra $\pi_*\OO_X$ is
+finite. Hence $\pi$ is finite.
+\end{solution}
+
+\exercise{18.9.B}
+\begin{solution}
+Let $Z=\operatorname{Supp}\F$ with its scheme-theoretic support structure, and
+let $i:Z\hookrightarrow X$ be the closed immersion. Then $\F=i_*\F_Z$ for a
+coherent sheaf $\F_Z$ whose support is all of $Z$. The morphism
+$\pi|_Z:Z\to\Spec A$ is proper, and
+\[
+R^j\pi_*\F=R^j(\pi|_Z)_*\F_Z
+\]
+because $i$ is finite, hence affine, so $R^qi_*=0$ for $q>0$. Therefore proving
+coherence for $\F_Z$ on $Z$ proves it for $\F$ on $X$, and we may assume
+$\operatorname{Supp}\F=X$.
+\end{solution}
+
+\exercise{18.9.C}
+\begin{solution}
+Break
+\[
+0\to E\to F\to \mu_*G\to H\to0
+\]
+into two short exact sequences using the image $I$ of $F\to\mu_*G$:
+\[
+0\to E\to F\to I\to0,\qquad
+0\to I\to\mu_*G\to H\to0.
+\]
+The long exact sequences of higher pushforwards show inductively on degree
+that if the higher pushforwards of $E$, $H$, and $\mu_*G$ are coherent, then the
+higher pushforwards of $I$ and then of $F$ are coherent, because kernels,
+cokernels, and extensions of coherent sheaves on the Noetherian affine base are
+coherent.
+\end{solution}
+
+\exercise{18.9.D}
+\begin{solution}
+For $q>0$, $E^{p,q}_2=R^p\pi_*(R^q\mu_*G)$ is coherent by the inductive
+hypothesis, and coherence is preserved when passing to kernels, images, and
+cokernels of the differentials in the spectral sequence. Hence $E^{p,q}_n$ is
+coherent for all $n\ge2$ and $q>0$.
+
+For fixed $n$, the transition from $E_n$ to $E_{n+1}$ changes $E_n^{p,0}$ by
+taking the kernel of a map from $E_n^{p,0}$ to the coherent sheaf
+$E_n^{p+n,1-n}=0$ and quotienting by the image of a map from the coherent
+sheaf $E_n^{p-n,n-1}$ when $n>1$. Thus $E_n^{p,0}$ is coherent if and only if
+$E_{n+1}^{p,0}$ is coherent. For $n\gg0$, $E_n^{p,0}=E_\infty^{p,0}$.
+
+The abutment $R^{p}(\pi\circ\mu)_*G$ is coherent by the projective case, and
+$E_\infty^{p,0}$ is a subquotient in its finite filtration, hence coherent. Tracing
+back gives coherence of $E_2^{p,0}=R^p\pi_*(\mu_*G)$, completing the proof.
+\end{solution}
+
+\exercise{18.9.E}
+\begin{solution}
+The diagonal copy of $V$ in $T_0\times_A\cdots\times_A T_n$ is locally closed:
+it is an open immersion into $V\times_A T_1\times_A\cdots\times_A T_n$
+followed by the graph of a morphism to the separated $A$-scheme
+$T_1\times_A\cdots\times_A T_n$, hence a closed immersion there.
+
+Let $\overline V$ be its scheme-theoretic closure. Intersecting with
+$V\times_A T_1\times_A\cdots\times_A T_n$, the closure is just the graph above,
+which is isomorphic to $V$. This gives the first equality. The same argument with
+the factor $V$ placed in any position gives all the displayed equalities.
+\end{solution}
+
+\exercise{18.9.F}
+\begin{solution}
+Apply Exercise 18.9.E to the separated $A$-schemes $X,\overline U_1,\ldots,
+\overline U_n$ and their common open subscheme $U$. The closure $X'$ of $U$
+inside $X\times_A\prod_i\overline U_i$ satisfies
+\[
+X'\cap (U\times_A\prod_i\overline U_i)=U.
+\]
+But the left side is exactly $\mu^{-1}(U)$. Therefore $\mu^{-1}(U)=U$, and the
+restriction of $\mu$ over $U$ is the identity isomorphism.
+\end{solution}
+
+\exercise{18.9.G}
+\begin{solution}
+The projection $B_i\to D_i$ has a section $D_i\to B_i$ given by inserting the
+$i$th coordinate as the point of $X$. This section is a closed immersion because it
+is the graph of a morphism to the separated $A$-scheme $X$. Under this section,
+the locally closed copy of $U$ in $D_i$ is identified with the locally closed copy of
+$U$ in $B_i$. Scheme-theoretic closure is local in the ambient scheme, so the
+closure $A_i$ of $U$ in $B_i$ is identified with the closure $C_i$ of $U$ in $D_i$.
+
+Since the $U_i$ cover $X$, the opens $\mu^{-1}(U_i)$ cover $X'$, and on
+$\mu^{-1}(U_i)$ the map $X'\to\prod\overline U_i$ is identified with the closed
+immersion $C_i\hookrightarrow D_i$. Hence $X'\to\prod\overline U_i$ is locally
+a closed immersion. Being also closed, it is a closed immersion.
+\end{solution}
+
+\exercise{18.9.H}
+\begin{solution}
+In the proof of Chow's Lemma, properness is used to make the closures
+$\overline U_i$ projective over $A$ and to make the final map to $\Spec A$
+projective. If $\pi$ is only finite type and separated, choose affine opens
+$U_i\subset X$ and embed each $U_i$ into an affine space over $A$. Take its
+closure in the corresponding projective space exactly as before. The separatedness
+arguments proving $\mu^{-1}(U)=U$ and the local closed-immersion statement
+are unchanged. The resulting $X'\to X$ is projective and birational over the dense
+open $U$, while the composite $X'\to\Spec A$ is only a locally closed subscheme
+of a projective $A$-scheme, hence quasiprojective rather than projective. Thus the
+same construction proves the weakened statement.
+\end{solution}

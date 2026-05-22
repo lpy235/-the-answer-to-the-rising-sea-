@@ -1,0 +1,33 @@
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\nouppercase{\leftmark}}
+\rhead{\thepage}
+\setlength{\headheight}{14pt}
+
+\theoremstyle{definition}
+\newtheorem*{solution}{Solution}
+\newtheorem*{remark}{Remark}
+
+\setlist[enumerate,1]{label=(\alph*),leftmargin=2.5em}
+\setlist[itemize]{leftmargin=2em}
+
+\newcommand{\exercise}[1]{%
+  \subsection*{Exercise #1}%
+  \addcontentsline{toc}{subsection}{Exercise #1}%
+}

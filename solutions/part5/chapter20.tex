@@ -1,0 +1,480 @@
+\section*{Chapter 20}
+\addcontentsline{toc}{section}{Chapter 20}
+
+\exercise{20.1.A}
+\begin{solution}
+In the defining alternating sum, pair each subset $I\subset\{2,\ldots,n\}$ with
+$I\cup\{1\}$.  Since $L_1^\vee\cong\OO_X$, the two Euler characteristics in each
+pair are equal and have opposite signs.  Hence the total sum is $0$.
+\end{solution}
+
+\exercise{20.1.B}
+\begin{solution}
+For a field extension $k\subset K$, let $X_K=X\times_k K$ and pull everything
+back to $X_K$.  Cohomology of coherent sheaves on proper support commutes with
+flat base change to $K$, so
+$H^i(X_K,F_K)\cong H^i(X,F)\otimes_k K$.  Thus Euler characteristics are
+unchanged.  Applying this to every sheaf appearing in the alternating definition
+of the intersection product proves invariance.
+\end{solution}
+
+\exercise{20.1.C}
+\begin{solution}
+(a) For a projective curve,
+\[
+(L\cdot X)=\chi(\OO_X)-\chi(L^{-1}).
+\]
+Riemann-Roch for curves gives
+$\chi(L^{-1})=\deg(L^{-1})+\chi(\OO_X)=-\deg L+\chi(\OO_X)$, hence
+$(L\cdot X)=\deg L$.
+
+(b) By repeatedly applying Exercise 20.1.D to the effective Cartier divisors
+$H_i|$ on the successive intersections, the intersection product becomes the
+Euler characteristic, i.e. the length, of the zero-dimensional scheme
+$H_1\cap\cdots\cap H_n\cap Y$.  The cited Bezout theorem gives this length as
+$d_1\cdots d_n\deg Y$.
+\end{solution}
+
+\exercise{20.1.D}
+\begin{solution}
+Use the exact sequence
+\[
+0\to \OO_X(-D)\otimes F\to F\to F|_D\to0,
+\]
+valid because the local equation of $D$ is not a zerodivisor on $F$.  Tensor by
+any product of the $L_i^\vee$ and take Euler characteristics.  The difference
+between the terms with and without $\OO(D)^\vee=\OO(-D)$ in the alternating sum
+collapses exactly to the alternating sum defining
+$(L_1\cdots L_{n-1}\cdot F|_D)$.  Taking $F=\OO_Y$ gives the stated divisor
+case.
+\end{solution}
+
+\exercise{20.1.E}
+\begin{solution}
+For $n=1$,
+\[
+(L\cdot F)=\chi(F)-\chi(L^{-1}\otimes F).
+\]
+Exercise 18.4.M says that this expression is additive in $L$ for coherent
+sheaves with one-dimensional proper support.  Symmetry is vacuous.  Hence the
+base case of multilinearity holds.
+\end{solution}
+
+\exercise{20.1.F}
+\begin{solution}
+Expand the definition of
+$(L_1\cdot L'_1\cdot L_2\cdots L_n\cdot F)$.  For each subset
+$I\subset\{2,\ldots,n\}$, the four terms involving neither, $L_1$, $L'_1$, or
+both $L_1,L'_1$ are
+\[
+\chi(M_I)-\chi(L_1^{-1}M_I)-\chi((L'_1)^{-1}M_I)
++\chi((L_1\otimes L'_1)^{-1}M_I),
+\]
+with $M_I=(\otimes_{i\in I}L_i^{-1})\otimes F$, and with the common sign
+$(-1)^{|I|}$.  This is precisely the contribution of (20.1.5.1).
+\end{solution}
+
+\exercise{20.1.G}
+\begin{solution}
+If $L_n\cong\OO(D)$ with $D$ missing the associated points of $F$, Exercise
+20.1.D rewrites each of the three terms in (20.1.5.1) as the corresponding
+intersection product on $F|_D$ with $n-1$ line bundles.  By the inductive
+hypothesis that product is multilinear, so the resulting additivity expression
+is $0$.
+\end{solution}
+
+\exercise{20.1.H}
+\begin{solution}
+The proof of Proposition 20.1.3 shows that the expression
+$(L_1\cdot L'_1\cdot L_2\cdots L_n\cdot F)$ is the obstruction to additivity in
+one variable for an $n$-fold product.  If $\dim\operatorname{Supp}F<n+1$, write
+one line bundle as a difference of very ample line bundles and reduce, as in the
+proof, to the effective Cartier divisor case.  Intersecting with such a divisor
+lowers support dimension by one, and induction gives zero.  Thus every product
+of more line bundles than the support dimension vanishes.
+\end{solution}
+
+\exercise{20.1.I}
+\begin{solution}
+Let $q(m)=\chi(L^{\otimes m}\otimes F)$.  Exercise 20.1.H applied to $n+1$
+copies of $L$ and $L^{\otimes m}\otimes F$ gives
+\[
+\sum_{j=0}^{n+1}(-1)^j\binom{n+1}{j}q(m+j)=0.
+\]
+Thus the $(n+1)$st finite difference of $q$ is zero, so $q$ is a polynomial in
+$m$ of degree at most $n$.  The $n$th finite difference is constant and equals
+$(L^n\cdot F)$ by expanding the definition, while the $n$th finite difference
+of a polynomial with leading coefficient $a$ is $n!a$.  Hence the coefficient
+of $m^n$ is $(L^n\cdot F)/n!$.
+\end{solution}
+
+\exercise{20.1.J}
+\begin{solution}
+If $\pi$ is not dominant, the image has dimension $<n$, and after reducing to
+very ample divisors the pullbacks have intersection supported in dimension
+$<0$; the intersection number is $0$, agreeing with $\deg(X_1/X_2)=0$.
+
+Assume $\pi$ is dominant of degree $d$.  By multilinearity, write the $L_i$ as
+differences of very ample line bundles and reduce to the very ample case.  Pick
+divisors $D_i\in |L_i|$ whose intersection with $X_2$ lies in an open set over
+which $\pi$ is finite flat of degree $d$.  Then
+$\pi^{-1}(D_1\cap\cdots\cap D_n)$ has length $d$ times the length of
+$D_1\cap\cdots\cap D_n$.  Using Exercise 20.1.D repeatedly gives the formula.
+\end{solution}
+
+\exercise{20.1.K}
+\begin{solution}
+Replace $L$ by a positive power that is very ample; positivity of the
+intersection is unaffected up to multiplication by a positive integer.  The
+linear series embeds $Y$ in projective space and $L|_Y$ becomes
+$\OO_{\Pp^N}(1)|_Y$.  By Exercise 20.1.C(b) with $n$ general hyperplanes,
+$(L^n\cdot Y)$ is the degree of $Y$ in this embedding, hence is positive.
+\end{solution}
+
+\exercise{20.2.A}
+\begin{solution}
+On a regular surface, effective Weil divisors are Cartier.  Applying Exercise
+20.1.D to $F=\OO_X$ and the divisor $C$ gives
+\[
+(\OO(C)\cdot\OO(D)\cdot X)=(\OO(D)\cdot C)=\deg_C\OO_X(D)|_C.
+\]
+Symmetry of the intersection product gives the equality with
+$\deg_D\OO_X(C)|_D$.
+
+If $C$ contains no associated point of $D$, apply Exercise 20.1.D with
+$F=\OO_D$ and the divisor $C$.  Then
+$C\cdot D=(\OO(C)\cdot\OO_D)=\chi(\OO_D)-\chi(\OO_D(-C))=\chi(\OO_{C\cap D})$.
+The intersection is zero-dimensional, so this Euler characteristic is
+$h^0(C\cap D,\OO_{C\cap D})$.
+\end{solution}
+
+\exercise{20.2.B}
+\begin{solution}
+(a) From $0\to\OO_X(-C)\to\OO_X\to\OO_C\to0$ and Serre duality,
+\[
+\chi(\OO_C)=\chi(\OO_X)-\chi(\OO_X(-C))
+=-\frac{1}{2}C\cdot(K_X+C)
+\]
+using part (b) for $D=-C$; equivalently one can compute the same expression by
+duality first.  Since $\chi(\OO_C)=1-p_a(C)$, we get
+$C\cdot(K_X+C)=2p_a(C)-2$.
+
+(b) Let $f(D)=\chi(\OO_X(D))-\chi(\OO_X)$.  The second finite difference of
+$f$ is the intersection pairing, so $f$ is a quadratic polynomial on the divisor
+lattice with quadratic part $D^2/2$.  Serre duality gives
+$\chi(\OO_X(D))=\chi(\OO_X(K_X-D))$.  This symmetry forces the linear part to
+be $-D\cdot K_X/2$.  Hence
+\[
+\chi(\OO_X(D))=\chi(\OO_X)+\frac{D\cdot(D-K_X)}2.
+\]
+\end{solution}
+
+\exercise{20.2.C}
+\begin{solution}
+The curve $\ell=P^1\times\{0\}$ moves in the family $P^1\times P^1$, so two
+distinct fibers of the second projection are disjoint; hence $\ell^2=0$.
+Similarly $m^2=0$.  The curves $\ell$ and $m$ meet transversely in one point,
+so $\ell\cdot m=1$.  The diagonal meets each ruling once, hence has class
+$\ell+m$.
+\end{solution}
+
+\exercise{20.2.D}
+\begin{solution}
+Let $m$ be the proper transform of a line through $p$.  The pullback of a line
+through $p$ is $e+m$, while the pullback of a line not through $p$ is $\ell$, so
+$\ell=e+m$.  We have $\ell\cdot m=1$ because a general line not through $p$
+meets the chosen line through $p$ once away from $p$, and $e\cdot m=1$ because
+the proper transform meets the exceptional divisor at the corresponding tangent
+direction.  Also $m^2=0$ as the proper transforms of distinct lines through $p$
+are disjoint.  From $\ell=e+m$:
+$\ell\cdot e=(e+m)\cdot e=e^2+1$ and
+$\ell\cdot m=1$.  Since $\ell$ may be moved away from $e$, $\ell\cdot e=0$, so
+$e^2=-1$, and $\ell^2=(e+m)^2=-1+2=1$.
+These pairings show $\ell,e$ are independent and generate the stated Picard
+group.
+\end{solution}
+
+\exercise{20.2.E}
+\begin{solution}
+On $\Pp^1\times\Pp^1$, every class $a\ell+bm$ has self-intersection $2ab$,
+always even.  On $\operatorname{Bl}_p\Pp^2$, the exceptional class has
+self-intersection $-1$.  An isomorphism would preserve the intersection form on
+Picard groups, impossible.
+\end{solution}
+
+\exercise{20.2.F}
+\begin{solution}
+The class $\ell$ is nef as the pullback of a line from $\Pp^2$, and $m$ is nef
+because it is a fiber class of the projection from $p$.  If $D=a\ell+be$, write
+$D=(a+b)\ell-bm$ using $e=\ell-m$.  Intersecting with $e$ and $m$ gives
+$D\cdot e=-b$ and $D\cdot m=a$.  Nefness forces $a\ge0$ and $-b\ge0$, i.e.
+$D$ lies in the cone generated by $\ell$ and $m=\ell-e$.  Conversely nonnegative
+linear combinations of nef classes are nef.
+\end{solution}
+
+\exercise{20.2.G}
+\begin{solution}
+The gluing construction gives a proper surface by the same valuative/proper
+gluing argument used earlier.  Suppose it were projective, and let $L$ be ample.
+Then $L$ has positive degree on every curve.  On each copy of
+$\operatorname{Bl}_p\Pp^2$, positivity on $m$ and $e$, together with
+$\ell=e+m$, implies $L\cdot \ell>L\cdot e$.  But the gluing identifies $\ell$
+on the first component with $e$ on the second, and $e$ on the first with $\ell$
+on the second, so the degrees must simultaneously satisfy
+$L\cdot\ell_1>L\cdot e_1=L\cdot\ell_2>L\cdot e_2=L\cdot\ell_1$, a contradiction.
+Thus the proper surface is nonprojective.
+\end{solution}
+
+\exercise{20.2.H}
+\begin{solution}
+The difference morphism $\delta:E\times E\to E$ has fiber over the origin equal
+to the diagonal $\Delta$.  Fibers of a morphism to a curve have self-intersection
+$0$, so $\Delta^2=0$.  Let $F_1=E\times\{p\}$ and $F_2=\{p\}\times E$.  Then
+$F_1^2=F_2^2=0$, $F_1\cdot F_2=1$, and $\Delta\cdot F_1=\Delta\cdot F_2=1$.
+If $\Delta$ were numerically a combination $aF_1+bF_2$, these intersections
+would give $a=b=1$, but then $\Delta^2$ would be $2$, contradiction.  Thus
+$N^1_\Q(E\times E)$ has rank at least $3$.  Since the exterior-product image
+from the two Picard groups gives only the span of $F_1,F_2$ numerically, the
+map $\operatorname{Pic}X\times\operatorname{Pic}Y\to\operatorname{Pic}(X\times Y)$
+need not be surjective.
+\end{solution}
+
+\exercise{20.2.I}
+\begin{solution}
+Twisting $V$ by $S^\vee$ reduces to $S=\OO_X$, and the desired normal bundle
+is then $Q$.  If $Q$ is also trivial, the section is the zero section in
+$\Pp^1\times X$; on the affine chart with coordinate $u$, its ideal is $(u)$,
+so $I/I^2\cong\OO_X$ and the normal bundle is canonically $\OO_X$.
+
+For general $Q$, choose trivializations on $U_i$.  The local identifications of
+the normal bundle with $\OO_{U_i}$ differ on overlaps by the transition
+functions of $Q$, because the affine normal coordinate is rescaled by exactly the
+change of trivialization of the quotient line.  Hence the local normal bundles
+glue to $Q$, and undoing the initial twist gives $Q\otimes S^\vee$.
+\end{solution}
+
+\exercise{20.2.J}
+\begin{solution}
+For a section $\sigma(C)\subset \Pp V$, self-intersection is the degree of its
+normal bundle.  Exercise 20.2.I identifies that normal bundle with
+$Q\otimes S^\vee$.  Therefore
+$\sigma(C)^2=\deg_C(Q\otimes S^\vee)$.
+\end{solution}
+
+\exercise{20.2.K}
+\begin{solution}
+If $p,q\in\Pp^1(k)$, then $\OO_{\Pp^1}(p)\cong\OO_{\Pp^1}(q)$.  Since
+$F_p=\pi^{-1}(p)$ and $\OO(F_p)\cong\pi^*\OO_{\Pp^1}(p)$, all such line bundles
+$\OO(F_p)$ are isomorphic.
+\end{solution}
+
+\exercise{20.2.L}
+\begin{solution}
+Let $D$ be a divisor on $F_n$.  Its restriction to a fiber has some degree $a$,
+so $D-aE$ has degree $0$ on every fiber.  A line bundle of relative degree $0$
+on a projective bundle over $\Pp^1$ descends from the base, hence
+$\OO(D-aE)\cong\pi^*\OO_{\Pp^1}(b)\cong\OO(bF)$.  Thus $\operatorname{Pic}F_n$
+is generated by $E$ and $F$.
+\end{solution}
+
+\exercise{20.2.M}
+\begin{solution}
+We have $F^2=0$ because fibers move, $E\cdot F=1$ because $E$ is a section,
+and $E^2=-n$ by the construction of $E$ and Exercise 20.2.J.  The other section
+$C$ is linearly equivalent to $E+nF$, since it has intersection $1$ with $F$
+and self-intersection $n$.  The matrix in the basis $(E,F)$ is
+\[
+\begin{pmatrix}-n&1\\1&0\end{pmatrix}.
+\]
+Its determinant is $-1$, so $E,F$ are independent; with Exercise 20.2.L they form
+a $\Z$-basis.
+\end{solution}
+
+\exercise{20.2.N}
+\begin{solution}
+On $\Pp(\OO\oplus\OO(n))$, removing the section corresponding to the quotient
+by $\OO(n)$ leaves the affine chart where the $\OO(n)$-coordinate is nonzero;
+the remaining ratio is a coordinate in the line bundle $\OO(n)$.  This identifies
+$F_n\setminus E$ with the total space of $\OO(n)$, and the other section $C$ is
+the zero section.  Reversing the two summands identifies $F_n\setminus C$ with
+the total space of $\OO(-n)$, with $E$ as zero section.
+\end{solution}
+
+\exercise{20.2.O}
+\begin{solution}
+Since $C\sim E+nF$, the divisor $C$ gives one nonzero section of $\OO(C)$.
+Also $C\cdot E=0$, so the restriction of $\OO(C)$ to $E\cong\Pp^1$ has degree
+$0$, while on $F_n\setminus E$ the section $C$ is the zero section of the line
+bundle $\OO(n)$ and can be translated by a nonzero global section of $\OO(n)$.
+Equivalently, $\pi_*\OO(C)$ contains $\OO\oplus\OO(n)$, so for $n\ge0$ there is
+more than one global section.
+\end{solution}
+
+\exercise{20.2.P}
+\begin{solution}
+Write an effective curve as $D\sim aE+bF$.  Because fibers move,
+$D\cdot F=a\ge0$.  Because $C$ moves by Exercise 20.2.O,
+$D\cdot C\ge0$.  Since $C=E+nF$, we have
+$D\cdot C=(aE+bF)\cdot(E+nF)=b$.  Hence $a,b\ge0$.
+\end{solution}
+
+\exercise{20.2.Q}
+\begin{solution}
+The effective cone of $F_n$ is generated by $E$ and $F$, and the intersection
+form satisfies $F^2=0$, $E\cdot F=1$, $E^2=-n$.  Any isomorphism preserves the
+effective cone and the intersection form, so it must carry the unique extremal
+ray with negative self-intersection to the corresponding ray.  The value of that
+self-intersection is $-n$.  Hence $F_n\cong F_m$ implies $n=m$.
+\end{solution}
+
+\exercise{20.2.R}
+\begin{solution}
+For an effective curve $D=aE+bF$ with $a,b\ge0$,
+$D^2=-na^2+2ab=a(2b-na)$.  If \(n=0\), this is \(2ab\ge0\).
+
+Assume \(n>0\). If \(E\) is not a component of the reduced curve \(D\), then
+\[
+D\cdot E=b-na\ge0
+\]
+because distinct irreducible curves meet nonnegatively. Hence \(b\ge na\), and
+\[
+D^2=-na^2+2ab\ge -na^2+2na^2=na^2\ge0.
+\]
+If \(E\) is a component, write \(D=E+D'\), where \(D'\) is effective, reduced, and
+does not contain \(E\). Then
+\[
+D^2=E^2+2E\cdot D'+(D')^2.
+\]
+The previous paragraph gives \((D')^2\ge0\), and \(E\cdot D'\ge0\). Thus
+\(D^2\ge E^2=-n\), with equality only when \(D'=0\), i.e. \(D=E\). Therefore \(E\)
+is the unique curve of self-intersection \(-n\), and no reduced curve has smaller
+self-intersection.
+\end{solution}
+
+\exercise{20.2.S}
+\begin{solution}
+The classes $F$ and $C=E+nF$ are nef: $F$ is a fiber class of a morphism, and
+$C$ moves as in Exercise 20.2.O.  If $D=aE+bF$, then nefness against $F$ gives
+$a=D\cdot F\ge0$, and nefness against $E$ gives $b-na=D\cdot E\ge0$.  Thus
+$D=a(E+nF)+(b-na)F=aC+(b-na)F$ with nonnegative coefficients.  Conversely,
+nonnegative combinations of nef classes are nef.
+\end{solution}
+
+\exercise{20.2.T}
+\begin{solution}
+The complete linear series $|\OO(F)|=\pi^*|\OO_{\Pp^1}(1)|$ is exactly the
+projection $\pi:F_n\to\Pp^1$.  For $\OO(C)$, the section ring is
+$\bigoplus_{m\ge0}H^0(\Pp^1,\operatorname{Sym}^m(\OO\oplus\OO(n))$ in the
+summands generated by the moving section; it contracts the negative section
+$E$ because $C\cdot E=0$ and maps each fiber with degree $1$.  The image is the
+projective cone over the degree $n$ rational normal curve.
+\end{solution}
+
+\exercise{20.2.U}
+\begin{solution}
+Choose an ample class $A$.  Since $A^2>0$, the intersection form has at least
+one positive direction.  The Hodge Index Theorem says that every class
+orthogonal to any positive class has nonpositive square, with equality only for
+the numerically trivial class.  Thus on $N^1_\R(X)$ the orthogonal complement of
+$A$ is negative definite, so the index is $(1,\rho(X)-1)$.  Conversely, if the
+form has this index, then the orthogonal complement of any class $H$ with
+$H^2>0$ is negative definite, giving the Hodge Index Theorem.
+\end{solution}
+
+\exercise{20.3.A}
+\begin{solution}
+It suffices to treat $[F]$ with support of dimension at most $d$.  Write
+$L=A\otimes B^{-1}$ with $A,B$ very ample.  Choose sections of $A$ and $B$
+missing the associated points of $F$.  From
+$0\to A^{-1}\otimes F\to F\to F|_{D_A}\to0$ we get
+$A\cdot[F]=[F|_{D_A}]$, supported in dimension at most $d-1$, and similarly for
+$B$.  The identity $L\cdot = A\cdot - B\cdot$ modulo terms of still smaller
+support shows $L\cdot [F]\in K(X)_{\le d-1}$.
+\end{solution}
+
+\exercise{20.3.B}
+\begin{solution}
+For any coherent $F$,
+\[
+((L\otimes L')\cdot-L\cdot-L'\cdot)[F]
+=-[F]+[L^{-1}F]+[(L')^{-1}F]-[(L\otimes L')^{-1}F]
+=-(L\cdot)(L'\cdot)[F].
+\]
+By Exercise 20.3.A, the composite sends $K(X)_{\le d}$ into
+$K(X)_{\le d-2}$.  Hence it is zero on the graded piece
+$A'_d(X)=K(X)_{\le d}/K(X)_{\le d-1}$ after applying one Chern-class degree
+drop, and $c_1(L\otimes L')\cap=c_1(L)\cap+c_1(L')\cap$.
+\end{solution}
+
+\exercise{20.4.A}
+\begin{solution}
+If $\dim X=0$, every invertible sheaf is ample: on an affine Artinian scheme
+the structure sheaf is ample, and every line bundle is locally free of rank one,
+hence some finite affine trivialization verifies the ampleness criterion.  The
+numerical hypothesis is vacuous except for positivity on closed points, so the
+Nakai-Moishezon conclusion holds.
+\end{solution}
+
+\exercise{20.4.B}
+\begin{solution}
+(a) For every curve $C$,
+$(L+\epsilon H)\cdot C>0$ for all sufficiently small positive rational
+$\epsilon$.  Letting $\epsilon\to0$ gives $L\cdot C\ge0$, so $L$ is nef.
+
+(b) Let $V$ be an irreducible $k$-dimensional subvariety.  By Kleiman's theorem
+for nef intersections, all terms in
+$((L+\epsilon H)^k\cdot V)$ are nonnegative, and the last term
+$\epsilon^k(H^k\cdot V)$ is positive for $\epsilon>0$ because $H$ is ample.
+Thus the Nakai-Moishezon criterion gives ampleness.  For $\epsilon=0$ the
+statement is just nefness, not ampleness in general.
+\end{solution}
+
+\exercise{20.4.C}
+\begin{solution}
+There is no contradiction.  Positivity on every curve is the surface condition
+$L\cdot C>0$ for one-dimensional subvarieties, but Nakai-Moishezon also requires
+$L^2>0$ on the surface itself.  Mumford's example has positive degree on every
+curve but fails ampleness because its self-intersection is not positive; it lies
+on the boundary of the nef cone.
+\end{solution}
+
+\exercise{20.4.D}
+\begin{solution}
+For $k<n$, choose $n-k$ general divisors in a sufficiently large multiple of the
+very ample class $H$ so that their intersection with $X$ is an effective
+$k$-dimensional cycle $\sum m_i V_i$.  By the inductive hypothesis,
+$(L^k\cdot V_i)\ge0$ for every component.  Dividing by the positive multiple of
+$H^{n-k}$ gives $(L^k\cdot H^{n-k}\cdot X)\ge0$.
+\end{solution}
+
+\exercise{20.4.E}
+\begin{solution}
+Let $t>t_0$ be rational.  For $V\ne X$, expand
+$((L+tH)^{\dim V}\cdot V)$.  The terms with at least one $H$ are nonnegative,
+and the top $H$ term is positive; the pure $L$ term is nonnegative by the
+inductive hypothesis.  For $V=X$, the value is $P(t)>0$ by the choice of $t_0$.
+Thus all Nakai-Moishezon inequalities are strict, so $L+tH$ is ample.
+\end{solution}
+
+\exercise{20.4.F}
+\begin{solution}
+For rational $t>t_0$, Exercise 20.4.E shows $A=L+tH$ is ample.  Choose
+$N\gg0$ so that $NA$ is very ample, and intersect $X$ with $n-1$ general
+divisors in $|NA|$.  The resulting effective curve $C$ satisfies
+\[
+L\cdot C=N^{n-1}(L\cdot A^{n-1}\cdot X)=N^{n-1}Q(t).
+\]
+Since $L$ is nef, $L\cdot C\ge0$, so $Q(t)\ge0$.  Continuity gives
+$Q(t_0)\ge0$.
+\end{solution}
+
+\exercise{20.4.G}
+\begin{solution}
+We have
+\[
+R(t_0)=t_0(H\cdot(L+t_0H)^{n-1}\cdot X).
+\]
+Expanding, every term is nonnegative by Exercise 20.4.D, and the final term
+$t_0^n(H^n\cdot X)$ is strictly positive because $t_0>0$ and $H$ is ample.
+Thus $R(t_0)>0$.
+\end{solution}

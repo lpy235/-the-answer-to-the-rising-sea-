@@ -1,0 +1,424 @@
+\section*{Chapter 26}
+\addcontentsline{toc}{section}{Chapter 26}
+
+\exercise{26.1.A}
+\begin{solution}
+Depth \(M=0\) means that there is no \(M\)-regular element in \(\mathfrak m\),
+equivalently every element of \(\mathfrak m\) is a zerodivisor on \(M\).
+For a finitely generated module over a Noetherian ring, the set of zerodivisors on
+\(M\) is the union of the associated primes of \(M\).  If every element of
+\(\mathfrak m\) is a zerodivisor, then
+\[
+\mathfrak m\subset \bigcup_{\mathfrak p\in\operatorname{Ass}M}\mathfrak p.
+\]
+Prime avoidance gives \(\mathfrak m\subset \mathfrak p\) for some associated prime
+\(\mathfrak p\), hence \(\mathfrak p=\mathfrak m\).  Conversely, if
+\(\mathfrak m\in\operatorname{Ass}M\), then every element of \(\mathfrak m\) is a
+zerodivisor on the submodule \(A/\mathfrak m\subset M\).  This proves the three
+equivalent conditions.
+\end{solution}
+
+\exercise{26.1.B}
+\begin{solution}
+Let \(x_1,\ldots,x_r\in\mathfrak m\) be an \(M\)-regular sequence.  The support of
+\(M/(x_1,\ldots,x_i)M\) is a proper closed subset of the support of
+\(M/(x_1,\ldots,x_{i-1})M\), and by Krull's principal ideal theorem its dimension
+drops by at most one at each step.  In particular
+\[
+\dim\operatorname{Supp}(M/(x_1,\ldots,x_r)M)\ge
+\dim\operatorname{Supp}M-r.
+\]
+The quotient is nonzero by regularity of the sequence, so the left side is at least
+\(0\).  Thus \(r\le \dim\operatorname{Supp}M\).  Taking the maximum over regular
+sequences gives the result, and \(M=A\) gives \(\operatorname{depth}A\le \dim A\).
+\end{solution}
+
+\exercise{26.1.C}
+\begin{solution}
+Induct on the length of \(N\).  If \(N=0\) there is nothing to prove.  Otherwise
+choose a nonzero element killed by \(\mathfrak m\), giving a submodule
+\(A/\mathfrak m\subset N\).  Let \(N'\) be the quotient, so
+\[
+0\to A/\mathfrak m\to N\to N'\to 0
+\]
+is exact and \(N'\) has smaller length.  Applying \(\operatorname{Hom}_A(-,M)\)
+gives the long exact Ext sequence
+\[
+\cdots\to \operatorname{Ext}^i_A(N',M)\to \operatorname{Ext}^i_A(N,M)\to
+\operatorname{Ext}^i_A(A/\mathfrak m,M)\to\cdots .
+\]
+By induction and the hypothesis for \(A/\mathfrak m\), the two outer terms vanish
+for \(i<n\), so \(\operatorname{Ext}^i_A(N,M)=0\) for \(i<n\).
+\end{solution}
+
+\exercise{26.1.D}
+\begin{solution}
+Let \(d\) be the largest integer such that
+\(\operatorname{Ext}^i_A(A/\mathfrak m,M)=0\) for all \(i<d\).  Theorem 26.1.4
+says that \(M\)-regular sequences of length \(d\) exist and that no sequence of
+length \(d+1\) exists.
+
+It remains to see that any shorter regular sequence can be extended.  Let
+\(x_1,\ldots,x_r\) be \(M\)-regular with \(r<d\), and set
+\(M_r=M/(x_1,\ldots,x_r)M\).  Repeatedly using the long exact Ext sequence
+associated to
+\[
+0\to M_{i-1}\xto{x_i}M_{i-1}\to M_i\to 0
+\]
+shows that \(\operatorname{Ext}^j_A(A/\mathfrak m,M_r)=0\) for all \(j<d-r\).
+Since \(d-r>0\), Theorem 26.1.4 gives an \(M_r\)-regular element
+\(x_{r+1}\in\mathfrak m\).  Thus the original sequence was not maximal.  Hence
+maximal regular sequences have length exactly \(d\).
+\end{solution}
+
+\exercise{26.1.E}
+\begin{solution}
+Let \(x\in\mathfrak m\) be a non-zerodivisor on \(M\).  If
+\(y_1,\ldots,y_r\) is a maximal regular sequence for \(M/xM\), then
+\[
+x,y_1,\ldots,y_r
+\]
+is an \(M\)-regular sequence.  Conversely every \(M\)-regular sequence beginning
+with \(x\) descends to an \(M/xM\)-regular sequence after removing \(x\).
+By Theorem 26.1.3, maximal sequences all have the same length, so
+\[
+\operatorname{depth}(M/xM)=\operatorname{depth}M-1.
+\]
+\end{solution}
+
+\exercise{26.1.F}
+\begin{solution}
+Let \(x_1,\ldots,x_d\) be a regular system of parameters for the regular local ring
+\((A,\mathfrak m)\).  Exercise 13.2.B says that \(x_1,\ldots,x_d\) is an
+\(A\)-regular sequence.  Therefore \(\operatorname{depth}A\ge d\).  Exercise 26.1.B
+gives \(\operatorname{depth}A\le \dim A=d\), so equality holds.
+\end{solution}
+
+\exercise{26.1.G}
+\begin{solution}
+Let
+\[
+R=k[w,x,y,z]/(wy,wz,xy,xz).
+\]
+The minimal primes are \((w,x)\) and \((y,z)\), the two coordinate planes.  The
+element \(w-y\) lies in neither minimal prime.  Since \(R\) has no embedded
+associated primes away from the origin and the two components are reduced, one
+checks directly from the presentation that multiplication by \(w-y\) kills no
+nonzero residue class: if \((w-y)f\in (wy,wz,xy,xz)\), then the images of \(f\) in
+\(k[y,z]\) and \(k[w,x]\) are both zero, hence \(f=0\) in the fiber product
+\(k[w,x]\times_k k[y,z]\).  Thus the depth at the origin is at least \(1\).
+
+Modulo \(w-y\), write \(w=y\).  The quotient is
+\[
+k[x,y,z]/(y^2,yz,xy,xz).
+\]
+The class of \(y\) is nonzero, and it is annihilated by \(x,y,z\).  Hence the maximal
+ideal \((x,y,z)\) is an associated prime of the quotient, so the quotient has depth
+\(0\) at the origin.  By Exercise 26.1.E, the original local ring has depth \(1\).
+\end{solution}
+
+\exercise{26.1.H}
+\begin{solution}
+Assume the prime case in dimension at most \(r\).  Let \(N\) be a nonzero finitely
+generated module with \(\dim\operatorname{Supp}N\le r\).  Choose a finite prime
+filtration
+\[
+0=N_0\subset N_1\subset\cdots\subset N_s=N
+\]
+with quotients \(N_j/N_{j-1}\cong A/\mathfrak p_j\); all \(\mathfrak p_j\) lie in
+\(\operatorname{Supp}N\), so \(\dim A/\mathfrak p_j\le r\).  The prime case gives
+the required Ext vanishing for every quotient.  Applying the long exact Ext
+sequence successively to
+\[
+0\to N_{j-1}\to N_j\to A/\mathfrak p_j\to 0
+\]
+gives the same vanishing for \(N\).
+\end{solution}
+
+\exercise{26.1.I}
+\begin{solution}
+If \(\mathfrak p\in\operatorname{Ass}M\), then
+\(\operatorname{Hom}_A(A/\mathfrak p,M)\ne 0\).  Lemma 26.1.8 with
+\(N=A/\mathfrak p\) says
+\[
+\operatorname{Ext}^i_A(A/\mathfrak p,M)=0
+\quad\text{for }i<\operatorname{depth}M-\dim A/\mathfrak p.
+\]
+Taking \(i=0\), the nonvanishing of \(\operatorname{Hom}\) forces
+\(\operatorname{depth}M-\dim A/\mathfrak p\le 0\).  Thus
+\(\operatorname{depth}M\le \dim A/\mathfrak p\) for every associated prime, and
+hence for the smallest such dimension.
+\end{solution}
+
+\exercise{26.2.A}
+\begin{solution}
+If \(X\) is locally Noetherian of dimension \(0\), every local ring has dimension
+\(0\), and depth is always at least \(0\).  Hence depth equals dimension.
+
+For dimension \(1\), let \((A,\mathfrak m)\) be a local ring of \(X\).  If
+\(\dim A=0\), it is Cohen-Macaulay as above.  If \(\dim A=1\), then \(A\) is
+Cohen-Macaulay exactly when \(\operatorname{depth}A\ge 1\), i.e. when
+\(\mathfrak m\) is not an associated prime by Exercise 26.1.A.  Thus every local
+ring is Cohen-Macaulay exactly when no non-generic point is associated, which is
+precisely the absence of embedded points.
+\end{solution}
+
+\exercise{26.2.B}
+\begin{solution}
+Let \((A,\mathfrak m)\) be Cohen-Macaulay of dimension \(d\).  For any associated
+prime \(\mathfrak p\), Theorem 26.1.7 gives
+\[
+d=\operatorname{depth}A\le \dim A/\mathfrak p\le d.
+\]
+Thus \(\dim A/\mathfrak p=d\) for every associated prime.  Hence all associated
+primes are minimal of maximal dimension.  Therefore \(\Spec A\) has no embedded
+associated points and all irreducible components have dimension \(d\), i.e. it is
+pure dimensional.
+\end{solution}
+
+\exercise{26.2.C}
+\begin{solution}
+Let \(d=\dim A\).  Since \(x\) is a non-zerodivisor, Exercise 26.1.E gives
+\[
+\operatorname{depth}(A/x)=\operatorname{depth}A-1.
+\]
+Krull's principal ideal theorem gives \(\dim A/x\ge d-1\), while \(x\) avoiding all
+minimal primes gives \(\dim A/x\le d-1\).  Thus \(\dim A/x=d-1\).  Therefore
+\[
+\operatorname{depth}A=d
+\quad\Longleftrightarrow\quad
+\operatorname{depth}(A/x)=d-1=\dim A/x,
+\]
+which is the desired equivalence.
+\end{solution}
+
+\exercise{26.2.D}
+\begin{solution}
+If \(x_1,\ldots,x_r\) is regular, repeated application of the slicing criterion shows
+that \(A/(x_1,\ldots,x_r)\) is Cohen-Macaulay of dimension \(\dim A-r\).
+
+Conversely suppose \(\dim A/(x_1,\ldots,x_r)=\dim A-r\).  We prove by induction
+on \(r\).  For \(r=1\), if \(x_1\) were a zerodivisor, it would lie in an associated
+prime of \(A\).  Since \(A\) is Cohen-Macaulay, associated primes are minimal by
+Exercise 26.2.B, so quotienting by \(x_1\) would leave a component of dimension
+\(\dim A\), contradicting the dimension drop.  Hence \(x_1\) is a non-zerodivisor.
+Then \(A/x_1\) is Cohen-Macaulay by Theorem 26.2.3, and
+\[
+\dim (A/x_1)/(x_2,\ldots,x_r)=\dim(A/x_1)-(r-1).
+\]
+The induction hypothesis gives that \(x_2,\ldots,x_r\) is regular on \(A/x_1\), so
+the whole sequence is regular.
+\end{solution}
+
+\exercise{26.2.E}
+\begin{solution}
+Let \(S=\C[x_0,x_1,x_2]\).  The transverse finite intersection hypothesis says that
+the projective scheme \(V(f,g)\subset\Pp^2\) is reduced of dimension \(0\).  The
+affine cone over it is cut out in \(\A^3\) by \(f,g\) and has dimension \(1\), with the
+origin as its vertex.  Since \(S\) is regular, hence Cohen-Macaulay, and the two
+hypersurfaces cut the expected codimension \(2\), Exercise 26.2.D shows that
+\(f,g\) is an \(S\)-regular sequence.  Therefore \(S/(f,g)\) is Cohen-Macaulay.  In
+dimension \(1\), Cohen-Macaulay means no embedded points.
+
+If \(h\) vanishes on the projective intersection, then in \(S/(f,g)\) the class of \(h\)
+is supported only at the vertex of the cone.  A nonzero element with support only
+at the vertex would make the vertex an embedded associated point.  Since there
+are no embedded points, the class of \(h\) is zero.  Thus \(h\in(f,g)\), after matching
+degrees in the homogeneous ideal.
+\end{solution}
+
+\exercise{26.2.F}
+\begin{solution}
+Let \(H_i=V(f_i)\) and let \(Z\) be their scheme-theoretic intersection.  Since the
+intersection is finite, the homogeneous coordinate ring is obtained from the
+regular Cohen-Macaulay ring \(S=\C[x_0,\ldots,x_n]\) by a sequence
+\(f_1,\ldots,f_n\) cutting the expected codimension \(n\).  By Exercise 26.2.D this
+is a regular sequence, so \(Z\) is a complete intersection.  Exercise 18.6.J
+(Bezout in this form) gives
+\[
+\deg Z=d_1\cdots d_n.
+\]
+For a finite scheme over \(\C\), the degree is the sum of the local lengths at its
+closed points.  Hence the required sum of lengths is \(d_1\cdots d_n\).
+\end{solution}
+
+\exercise{26.2.G}
+\begin{solution}
+Let \(x\in X\) and \(y=\pi(x)\).  On local rings we have
+\[
+\varphi:\OO_{Y,y}\to \OO_{X,x}.
+\]
+The ring \(\OO_{X,x}\) is Cohen-Macaulay because \(X\) is Cohen-Macaulay, and
+\(\OO_{Y,y}\) is regular because \(Y\) is regular.  For non-closed points one must
+use the local fiber at \(x\):
+\[
+\OO_{X,x}\otimes_{\OO_{Y,y}}\kappa(y).
+\]
+The hypothesis that all scheme-theoretic fibers have dimension
+\(\dim X-\dim Y\), together with pure dimensionality and finite type over \(k\),
+implies that this local fiber has pure dimension
+\[
+\dim\OO_{X,x}-\dim\OO_{Y,y}.
+\]
+Indeed, after replacing \(X\) and \(Y\) by affine neighborhoods and then by the
+closures of \(x\) and \(y\), the fiber-dimension hypothesis gives
+\[
+\dim_x X_y=\dim_x X-\dim_y Y.
+\]
+In local algebra this reads
+\[
+\dim\left(\OO_{X,x}\otimes_{\OO_{Y,y}}\kappa(y)\right)
+=\dim\OO_{X,x}-\dim\OO_{Y,y},
+\]
+because the primes of the tensor product are exactly the primes of \(\OO_{X,x}\)
+lying over the maximal ideal of \(\OO_{Y,y}\), and their chains measure the local
+dimension of the fiber through \(x\).  This is the non-closed-point form needed
+here.  The algebraic Miracle Flatness
+Theorem 26.2.10 applies to \(\varphi\), so \(\OO_{X,x}\) is flat over \(\OO_{Y,y}\).
+Since this holds for all \(x\), the morphism \(\pi\) is flat.
+\end{solution}
+
+\exercise{26.2.H}
+\begin{solution}
+Assume (i) and (ii).  Let \(y\in Y\) and \(x\in X_y\).  Choose a regular sequence
+of parameters in \(\OO_{Y,y}\).  Flatness sends each parameter to a non-zerodivisor
+on \(\OO_{X,x}\).  Since \(\OO_{X,x}\) is Cohen-Macaulay, repeated slicing by this
+sequence shows that the local ring of the fiber at \(x\) is Cohen-Macaulay.  The
+fiber dimension condition in (i) gives the required pure dimension.  Thus (iii)
+holds.
+
+Assume (i) and (iii).  Again lift a regular system of parameters from
+\(\OO_{Y,y}\).  The fiber local ring is Cohen-Macaulay, and flatness makes the lifted
+parameters a regular sequence on \(\OO_{X,x}\).  Reversing the slicing criterion shows
+that \(\OO_{X,x}\) is Cohen-Macaulay.  Hence \(X\) is Cohen-Macaulay, so (ii)
+holds.
+
+Assume (ii) and (iii).  The local rings of \(X\) are Cohen-Macaulay and those of
+\(Y\) are regular; the fiber dimension hypothesis in (iii) is exactly the dimension
+hypothesis needed in Theorem 26.2.10 at every point.  Miracle flatness gives
+flatness.  The relative dimension statement follows from the pure dimension of the
+fibers.  Thus (i) holds.
+\end{solution}
+
+\exercise{26.3.A}
+\begin{solution}
+Property \(S_0\) is empty, since it asks for depth at least
+\(\min(0,\dim A_{\mathfrak p})=0\).  If \(\Spec A\) is generically reduced, then at
+each codimension \(0\) prime \(\mathfrak p\), the local ring \(A_{\mathfrak p}\) is a
+field, hence regular; this is \(R_0\).
+
+For \(S_1\), at a prime \(\mathfrak p\) of positive-dimensional localization, the
+condition is \(\operatorname{depth}A_{\mathfrak p}\ge 1\), equivalent by Exercise
+26.1.A to the maximal ideal of \(A_{\mathfrak p}\) not being associated.  This says
+that no nonminimal point is associated.  At zero-dimensional localizations the
+condition is automatic.  Hence \(S_1\) is exactly the absence of embedded points.
+\end{solution}
+
+\exercise{26.3.B}
+\begin{solution}
+Assume \(A\) is \(S_2\), and let \(0\ne g\in A\).  If \(A/(g)\) had an embedded prime
+\(\mathfrak p\), then in \(A_{\mathfrak p}\) the class of \(g\) would be a
+non-zerodivisor but \(A_{\mathfrak p}/(g)\) would have depth \(0\).  By Exercise
+26.1.E this would force \(\operatorname{depth}A_{\mathfrak p}=1\).  Since
+\(\mathfrak p\) is embedded over a principal ideal in a domain, \(\dim A_{\mathfrak p}\ge
+2\), contradicting \(S_2\).
+
+Conversely suppose all \(A/(g)\) have no embedded primes.  Let
+\(\mathfrak p\) be a prime with \(\dim A_{\mathfrak p}\ge 2\).  Since \(A\) is a
+domain, choose \(0\ne g\in\mathfrak p\).  Then \(g\) is a non-zerodivisor on
+\(A_{\mathfrak p}\).  The hypothesis implies that
+\((A/(g))_{\mathfrak p}\) has no embedded associated maximal prime, so its depth
+is at least \(1\).  Exercise 26.1.E gives \(\operatorname{depth}A_{\mathfrak p}\ge 2\).
+The cases of dimension \(0\) and \(1\) are automatic for a domain except for the
+existence of a nonzero non-zerodivisor in the maximal ideal, which the same
+argument supplies.  Thus \(A\) is \(S_2\).
+\end{solution}
+
+\exercise{26.3.C}
+\begin{solution}
+If \(A\) is reduced, then its local rings at minimal primes are fields, so \(R_0\)
+holds.  Also a reduced Noetherian scheme has no embedded associated points:
+otherwise an embedded associated prime would contain a nonzero element killed
+by an ideal not contained in any minimal prime, producing nilpotents after the
+usual primary decomposition argument.  Thus \(S_1\) holds.
+
+Conversely assume \(R_0\) and \(S_1\).  By \(R_0\), \(A\) is reduced at the generic
+point of every irreducible component.  The nilradical sheaf is supported away
+from those generic points.  If it were nonzero, one of its associated primes would
+be an embedded associated prime of \(A\), contradicting \(S_1\).  Hence the
+nilradical is zero and \(A\) is reduced.
+\end{solution}
+
+\exercise{26.3.D}
+\begin{solution}
+Proposition 13.5.24 says that a Noetherian domain is normal if and only if it is
+regular in codimension \(1\) and satisfies the extension property across closed
+subsets of codimension at least \(2\).  Proposition 13.5.26 identifies this extension
+property with \(S_2\): depth at least \(2\) at points of codimension at least \(2\)
+is exactly what prevents functions on the complement of such a closed subset from
+having hidden poles.  Localizing at each prime gives the same criterion for
+Noetherian rings in the book's sense of normality, where every local ring is an
+integrally closed domain.  Hence normality is equivalent to \(R_1+S_2\).
+\end{solution}
+
+\exercise{26.3.E}
+\begin{solution}
+A normal variety satisfies \(R_1\) and \(S_2\) by Serre's criterion.  On a
+two-dimensional variety, every local ring has dimension at most \(2\).  The \(S_2\)
+condition says
+\[
+\operatorname{depth}\OO_{X,x}\ge \min(2,\dim\OO_{X,x})=\dim\OO_{X,x}
+\]
+for every \(x\).  Since depth is always at most dimension, equality holds
+everywhere.  Thus the variety is Cohen-Macaulay.
+\end{solution}
+
+\exercise{26.3.F}
+\begin{solution}
+Let \(A=k[x^3,x^2,xy,y]\subset k[x,y]\).  Exercise 13.5.H shows that \(A\) is not
+integrally closed, so \(\Spec A\) is not normal.  The normalization is
+\(k[x,y]\), and the normalization map is an isomorphism away from the pinch
+locus; in particular the local rings in codimension \(1\) are regular, so \(A\)
+satisfies \(R_1\).  If \(A\) were Cohen-Macaulay, it would satisfy \(S_2\).  Then
+Serre's criterion would imply that \(A\) is normal, contradiction.  Therefore \(A\)
+is not Cohen-Macaulay.
+\end{solution}
+
+\exercise{26.3.G}
+\begin{solution}
+Take a smooth projective surface \(S\) with a very ample embedding that is not
+projectively normal; for example, a general linear projection of the third Veronese
+surface \(v_3(\Pp^2)\subset\Pp^9\) to \(\Pp^5\) is still an embedding but is not
+linearly normal, hence not projectively normal.  Let \(X\) be its affine cone.
+
+Away from the vertex, \(X\) is a \(\G_m\)-bundle over the smooth surface \(S\);
+therefore those local rings are regular, in particular Cohen-Macaulay.  The vertex
+has codimension \(3\) in the threefold cone.  Thus every point of codimension at
+most \(2\) is away from the vertex, so \(X\) is Cohen-Macaulay at all such points
+and satisfies \(R_1\).  But non-projective-normality says exactly that the
+homogeneous coordinate ring of the cone is not integrally closed.  Hence \(X\) is
+not normal.
+\end{solution}
+\exercise{26.3.H}
+\begin{solution}
+Let \(X\subset\Pp^n_k\) be a complete intersection.  Its homogeneous coordinate
+ring is a quotient
+\[
+S/(f_1,\ldots,f_r),\qquad S=k[x_0,\ldots,x_n],
+\]
+where the \(f_i\) form a regular sequence whenever the codimension is \(r\).
+Since \(S\) is Cohen-Macaulay, repeated slicing shows that this coordinate ring is
+Cohen-Macaulay.  In particular it satisfies \(S_2\).
+
+Projective normality is equivalent here to normality of the homogeneous
+coordinate ring, or equivalently of the affine cone.  By Serre's criterion and the
+\(S_2\) just proved, this is equivalent to \(R_1\), i.e. regularity in codimension
+\(1\).  Normality of \(X\) itself is also equivalent to \(R_1+S_2\), and the same
+Cohen-Macaulay argument supplies \(S_2\).  Therefore, for complete intersections
+in projective space,
+\[
+\text{projectively normal}\quad\Longleftrightarrow\quad
+\text{normal}\quad\Longleftrightarrow\quad
+\text{regular in codimension }1.
+\]
+\end{solution}

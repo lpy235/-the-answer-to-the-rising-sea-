@@ -1,0 +1,187 @@
+\subsection{The Structure Sheaf of an Affine Scheme}
+
+\exercise{4.1.A}
+\begin{solution}
+By Exercise 3.5.E, an element $g\in A$ is inverted in
+$\OO_{\Spec A}(D(f))$ precisely when $D(f)\subset D(g)$, equivalently when
+$g$ is a unit in $A_f$.  Thus the localization defining $\OO_{\Spec A}(D(f))$
+inverts no more and no less than the elements already invertible in $A_f$.  The
+natural map $A_f\to\OO_{\Spec A}(D(f))$ is therefore an isomorphism.
+\end{solution}
+
+\exercise{4.1.B}
+\begin{solution}
+Replace $A$ by $A_f$.  Distinguished opens in $D(f)=\Spec A_f$ have the form
+$D(fg)$ in $\Spec A$.  If $D(f)=\bigcup_iD(fg_i)$ and a section of $A_f$ restricts
+to zero in each $(A_f)_{g_i}$, choose a finite subcover and write
+$1=\sum r_i g_i^{N}$ in $A_f$.  After multiplying the section by this identity, each
+summand is zero, so the original section is zero.
+\end{solution}
+
+\exercise{4.1.C}
+\begin{solution}
+Again replace $A$ by $A_f$.  For a cover $D(f)=\bigcup_iD(fg_i)$, sections over
+the $D(fg_i)$ are elements of $(A_f)_{g_i}$.  The partition-of-unity proof for
+$\Spec A$ applies verbatim in the ring $A_f$: reduce to a finite subcover, clear
+denominators uniformly, use an equation $1=\sum r_i h_i$, and glue by
+$r=\sum r_i b_i$.  The infinite case follows by choosing a finite subcover and using
+base identity to compare with any additional member of the cover.
+\end{solution}
+
+\exercise{4.1.D}
+\begin{solution}
+By the same argument as for the structure sheaf, the multiplicative set used on
+$D(f)$ gives $M(D(f))\cong M_f$.  If $D(g)\subset D(f)$, restriction is the
+localization map $M_f\to M_g$ induced by the corresponding further localization.
+The base identity and base gluing proofs for $\OO_{\Spec A}$ carry over word for
+word, replacing ring elements by module elements; equivalently, if
+$(f_i)$ generates $A$, then
+\[
+  0\to M\to\prod_iM_{f_i}\rightrightarrows\prod_{i,j}M_{f_if_j}
+\]
+is exact.  Hence these data define a sheaf on the distinguished base and therefore
+a sheaf $\widetilde M$ on $\Spec A$.
+
+The multiplication maps $A_f\times M_f\to M_f$ over distinguished opens are
+compatible with restriction, so they define an
+$\OO_{\Spec A}$-module structure on $\widetilde M$.
+\end{solution}
+
+\exercise{4.1.E}
+\begin{solution}
+The stalk $\widetilde M_{[\mathfrak p]}$ is the filtered colimit of $M_f$ over
+distinguished neighborhoods $D(f)$ of $[\mathfrak p]$, i.e. over $f\notin\mathfrak p$.
+This is exactly the localization of $M$ at the multiplicative set
+$A\setminus\mathfrak p$:
+\[
+  \widetilde M_{[\mathfrak p]}\cong M_{\mathfrak p}.
+\]
+The isomorphism sends the germ of $m/f^n$ on $D(f)$ to the same fraction in
+$M_{\mathfrak p}$.  For $M=A$ this gives
+$\OO_{\Spec A,[\mathfrak p]}\cong A_{\mathfrak p}$.
+\end{solution}
+
+\exercise{4.1.F}
+\begin{solution}
+\begin{enumerate}
+\item
+If $m\in M$ maps to zero in every $M_{\mathfrak p}$, let
+$I=\operatorname{Ann}(m)$.  For every prime $\mathfrak p$, there is
+$s\notin\mathfrak p$ with $sm=0$, so $I\not\subset\mathfrak p$.  Thus $I$ is not
+contained in any prime ideal.  If $I\neq A$, it would be contained in a maximal
+ideal.  Hence $I=A$, and $m=0$.
+\item
+The element $m$ is a global section of $\widetilde M$.  If all its images in the
+stalks are zero, then all germs of this section are zero.  By Exercise 2.4.A, sections
+of a sheaf are determined by germs, so $m=0$.
+\end{enumerate}
+\end{solution}
+
+\exercise{4.1.G}
+\begin{solution}
+An $A$-linear map $\alpha\colon M\to N$ localizes to maps
+$\alpha_f\colon M_f\to N_f$ compatible with restriction, hence gives an
+$\OO_{\Spec A}$-module map $\widetilde M\to\widetilde N$.
+
+Conversely, an $\OO_{\Spec A}$-module map
+$\Phi\colon\widetilde M\to\widetilde N$ induces on global sections an
+$A$-linear map
+\[
+  M=\Gamma(\Spec A,\widetilde M)\longrightarrow
+  \Gamma(\Spec A,\widetilde N)=N.
+\]
+Localizing this global map on each $D(f)$ recovers $\Phi|_{D(f)}$, because
+$\widetilde M(D(f))=M_f$ and $\widetilde N(D(f))=N_f$.  Since distinguished
+opens form a base, the two constructions are inverse.
+\end{solution}
+
+\subsection{Definition of Schemes}
+
+\exercise{4.3.A}
+\begin{solution}
+A ring isomorphism $\theta\colon A'\to A$ induces an isomorphism of affine
+schemes $\Spec A\to\Spec A'$ by inverse image of primes, together with the
+induced isomorphisms on the distinguished-open localizations.
+
+Conversely, an isomorphism of ringed spaces
+$\pi\colon\Spec A\to\Spec A'$ induces an isomorphism on global sections
+\[
+  \pi^\#\colon A'=\Gamma(\Spec A',\OO_{\Spec A'})
+  \xto{\sim}
+  \Gamma(\Spec A,\OO_{\Spec A})=A.
+\]
+Let $\rho$ be the map on spectra induced by $\pi^\#$.  For a point
+$\mathfrak p\in\Spec A$, a function $a'\in A'$ vanishes at $\pi(\mathfrak p)$ iff
+its pullback $\pi^\#(a')$ vanishes at $\mathfrak p$.  Hence
+\[
+  \pi(\mathfrak p)=\{a'\in A': \pi^\#(a')\in\mathfrak p\}=\rho(\mathfrak p),
+\]
+so $\pi=\rho$ on points.  Since closed sets are defined by vanishing of global
+functions, the topological maps agree.  On $D(a')$, the structure sheaf is the
+localization $A'_{a'}$, and $\pi^\#$ localizes to
+$A'_{a'}\cong A_{\pi^\#a'}$, so the sheaf maps agree on the distinguished base.
+Thus the two constructions are inverse.
+\end{solution}
+
+\exercise{4.3.B}
+\begin{solution}
+The points of $\Spec A_f$ are primes of $A$ not containing $f$, i.e. $D(f)$.  Under
+this identification,
+\[
+  D_{A_f}(g/f^n)=D_A(fg)\subset D_A(f).
+\]
+On such a distinguished open, the structure sheaf of $\Spec A_f$ gives
+$(A_f)_{g/f^n}\cong A_{fg}$, which is exactly the restriction of
+$\OO_{\Spec A}$ to $D_A(fg)$.  These identifications are compatible with
+restriction, giving an isomorphism of ringed spaces
+$(D(f),\OO_{\Spec A}|_{D(f)})\cong(\Spec A_f,\OO_{\Spec A_f})$.
+\end{solution}
+
+\exercise{4.3.C}
+\begin{solution}
+Let $p\in U$.  Since $X$ is a scheme, $p$ has an affine open neighborhood
+$V=\Spec A$ in $X$.  The intersection $U\cap V$ is open in $V$, so it contains a
+distinguished open $D(f)$ containing $p$.  By Exercise 4.3.B, $D(f)$ with the
+restricted sheaf is affine.  Thus every point of $U$ has an affine neighborhood, so
+$(U,\OO_X|_U)$ is a scheme.
+\end{solution}
+
+\exercise{4.3.D}
+\begin{solution}
+For any open set $U\subset X$ and point $p\in U$, the proof of Exercise 4.3.C
+produces an affine open $D(f)$ with
+$p\in D(f)\subset U$.  Therefore affine open subsets form a base.
+\end{solution}
+
+\exercise{4.3.E}
+\begin{solution}
+\begin{enumerate}
+\item
+For finitely many affine schemes $\Spec A_i$, Exercise 3.6.A gives a homeomorphism
+\[
+  \coprod_i\Spec A_i\cong \Spec\left(\prod_i A_i\right).
+\]
+The structure sheaf also matches: on the component $D(e_i)$ corresponding to the
+idempotent $e_i$, the product ring localizes to $A_i$.  Hence the finite disjoint
+union is affine.
+\item
+An affine scheme is quasicompact.  An infinite disjoint union of nonempty affine
+schemes is covered by its components, and no finite subcollection covers it.
+Therefore it is not quasicompact and cannot be affine.
+\end{enumerate}
+\end{solution}
+
+\exercise{4.3.F}
+\begin{solution}
+\begin{enumerate}
+\item
+For a section $f\in\OO_X(U)$, the set where the germ $f_p$ is invertible is open:
+invertibility of a germ is witnessed on some neighborhood by a local inverse.
+In a local ring, $f(p)\neq0$ iff $f_p$ is a unit.  Thus the nonvanishing locus is
+open, and the vanishing locus is closed.
+\item
+If $f$ vanishes nowhere, then $f_p$ is a unit for every $p$.  The local inverses of
+$f$ exist on an open cover and agree on overlaps because inverses are unique.
+They glue to a global inverse for $f$.
+\end{enumerate}
+\end{solution}

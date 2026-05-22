@@ -1,0 +1,1411 @@
+\section*{Chapter 24}
+\addcontentsline{toc}{section}{Chapter 24}
+
+\exercise{24.1.A}
+\begin{solution}
+(a) Every module over a field is a vector space, hence free, hence flat.
+
+(b) As an $A$-module, $A[x_1,\ldots,x_n]$ is free with basis the monomials
+$x_1^{e_1}\cdots x_n^{e_n}$.
+
+(c) The map identifies $\Q[y]$ with a $\Q[x]$-module by $x=y^2$.  Every
+polynomial in $y$ has a unique form $f(y^2)+y g(y^2)$, so
+\[
+  \Q[y]\cong \Q[x]\oplus y\Q[x]
+\]
+as a $\Q[x]$-module.  It is therefore free of rank $2$, hence flat.
+\end{solution}
+
+\exercise{24.1.B}
+\begin{solution}
+Over a PID, a finitely generated module is isomorphic to
+$A^r\oplus\bigoplus_i A/(d_i)$.  It is torsion-free exactly when the torsion
+summand is absent, and then it is free.  Free modules are flat.  Conversely, if
+$M$ is flat and $a\in A$ is nonzero, multiplication by $a$ on $A$ is injective, so
+after tensoring with $M$ multiplication by $a$ on $M$ is injective.  Thus $M$ has
+no torsion.
+\end{solution}
+
+\exercise{24.1.C}
+\begin{solution}
+Let $N'\to N\to N''$ be an exact sequence of $A$-modules.  Then
+\[
+ (M\otimes_B A)\otimes_A N^\bullet \cong M\otimes_B N^\bullet,
+\]
+where $N^\bullet$ denotes the three-term sequence and the $B$-module structure
+on each $N^i$ is by restriction of scalars.  The latter sequence is exact because
+$M$ is $B$-flat.  Hence $M\otimes_B A$ is $A$-flat.
+\end{solution}
+
+\exercise{24.1.D}
+\begin{solution}
+For any exact sequence $N'\to N\to N''$ of $B$-modules, flatness of $A$ over $B$
+gives an exact sequence
+\[
+A\otimes_B N'\to A\otimes_B N\to A\otimes_B N''.
+\]
+Tensoring this sequence over $A$ with the $A$-flat module $M$ remains exact.
+Associativity identifies the result with
+\[
+M\otimes_B N'\to M\otimes_B N\to M\otimes_B N'',
+\]
+so $M$ is $B$-flat.
+\end{solution}
+
+\exercise{24.1.E}
+\begin{solution}
+If $j:U\hookrightarrow X$ is an open embedding and $p\in U$, then the induced
+map on local rings $\OO_{X,j(p)}\to\OO_{U,p}$ is an isomorphism.  Thus
+$\OO_{U,p}$ is a free, hence flat, $\OO_{X,j(p)}$-module for all $p$.
+\end{solution}
+
+\exercise{24.1.F}
+\begin{solution}
+Let $\varphi:B\to A$ and let $M$ be an $A$-module.  If $M$ is $B$-flat and
+$p\in\Spec A$ maps to $q\in\Spec B$, then $M_p$ is a localization of the
+$B_q$-module $M\otimes_B B_q$, so it is $B_q$-flat.
+
+Conversely suppose $\widetilde M$ is flat over $\Spec B$.  If $M$ were not
+$B$-flat, there would be a short exact sequence of $B$-modules for which
+tensoring by $M$ has nonzero kernel $K$.  Choose a prime $p$ of $A$ in the
+support of $K$ as an $A$-module; let $q=\varphi^{-1}p$.  Localizing at $p$ gives a
+failure of exactness after tensoring by $M_p$, contradicting flatness at $p$.
+This proves the assertion for modules, and the ring case is the special case
+$M=A$.
+\end{solution}
+
+\exercise{24.1.G}
+\begin{solution}
+(a) On an affine neighborhood $\Spec A$ of $p$ corresponding to
+$\mathfrak p\subset A$, the map is $\Spec A_{\mathfrak p}\to\Spec A$.
+Localization is flat.
+
+(b) This is the morphism $\Spec A[x_1,\ldots,x_n]\to\Spec A$, and the source ring
+is a free $A$-module on the monomials.
+
+(c) Locally on $X$, a locally free sheaf is $\OO_X^{\oplus r}$, and the projective
+bundle is $\Pp_X^{r-1}=\operatorname{Proj}\OO_X[x_1,\ldots,x_r]$.  On the standard
+affine opens it is affine space over the base, hence flat; flatness is local on the
+source and target.
+
+(d) The ring map $k[t]/(t^2)\to k$ sends $t$ to $0$.  Multiplication by $t$ is
+injective on the ideal $(t)\subset k[t]/(t^2)$ viewed as the sequence
+$0\to (t)\to k[t]/(t^2)$ only after the appropriate inclusion, but after tensoring
+with $k$ the nonzero module $(t)\otimes k\cong k$ maps to $k$ by multiplication
+by the image of $t$, hence by zero.  Exactness fails.
+\end{solution}
+
+\exercise{24.1.H}
+\begin{solution}
+Exactness of a sequence of quasicoherent sheaves can be checked on stalks.
+For $p\in X$ and $q=\pi(p)$,
+\[
+  (\pi^*\F)_p\cong \F_q\otimes_{\OO_{Y,q}}\OO_{X,p}.
+\]
+If $\pi$ is flat, $\OO_{X,p}$ is a flat $\OO_{Y,q}$-module, so tensoring an exact
+sequence of stalks on $Y$ gives an exact sequence of stalks on $X$.
+\end{solution}
+
+\exercise{24.1.I}
+\begin{solution}
+For $p\in X$, let $q=\pi(p)$ and $r=\psi(q)$.  By hypothesis $\F_p$ is flat over
+$\OO_{Y,q}$ and $\OO_{Y,q}$ is flat over $\OO_{Z,r}$.  Flatness is preserved by
+composition of ring maps and modules, so $\F_p$ is flat over $\OO_{Z,r}$.
+\end{solution}
+
+\exercise{24.1.J}
+\begin{solution}
+The assertion is local on $X,Y,Y'$, so reduce to rings.  For a diagram
+$B\to A$ and $B\to B'$, with $M$ an $A$-module flat over $B$, the pullback module
+is $M\otimes_B B'$ over $A\otimes_B B'$.  Exercise 24.1.C says it is flat over
+$B'$.  This proves the sheaf statement on affine opens, hence globally.  The final
+claim follows because every module over a field is flat.
+\end{solution}
+
+\exercise{24.1.K}
+\begin{solution}
+It suffices to prove the local algebra statement at $p\in X$, with
+$q=\pi(p)$.  Put $(B,\mathfrak n)=\OO_{Y,q}$ and
+$(A,\mathfrak m)=\OO_{X,p}$, with $A$ flat over $B$.  Suppose $\mathfrak n$ is not
+associated to $B$.  Since $B$ is Noetherian, prime avoidance gives an element
+$f\in\mathfrak n$ not contained in any associated prime of $B$; equivalently $f$ is
+a non-zerodivisor on $B$.  By flatness, multiplication by $f$ on $A$ is injective.
+Since $f$ maps into $\mathfrak m$, this shows there is an element of $\mathfrak m$
+which is a non-zerodivisor on $A$, so $\mathfrak m$ is not an associated prime of
+$A$.  The contrapositive says associated points map to associated points.
+
+For a coherent sheaf $\F$ flat over $Y$, replace $A$ by the finite $A$-module
+$\F_p$ and use the same argument.
+\end{solution}
+
+\exercise{24.1.L}
+\begin{solution}
+(a) The source has associated points $(x)$ and $(y)$.  The point $(y)$ maps to
+$(0)\in\Spec k[x]$, but $(x)$ maps to the closed point $(x)$.  The target
+$\Spec k[x]$ is integral, so its only associated point is $(0)$.  Hence the map is
+not flat.
+
+(b) In $k[x,y]/(y^2,xy)$ the ideal $(y)$ is killed by $x$ and is supported at
+$(x,y)$, so $(x,y)$ is an associated prime.  It maps to $(x)\subset k[x]$, not to
+the generic point, so flatness is impossible.
+
+(c) Pull back the blow-up of $\A^2$ at the origin along a line through the origin.
+The base change is the blow-up of the line at the origin, together with the
+exceptional fiber over the origin; locally it contains the same associated-point
+phenomenon as a component lying only over the closed point.  If the original
+morphism were flat, this base change would be flat, contradicting part (a).
+\end{solution}
+
+\exercise{24.1.M}
+\begin{solution}
+First suppose $\rho$ is affine.  This is Exercise 18.7.B(b): compute
+$R^i\pi_*\F$ by a Cech complex on an affine cover of $X$ over an affine open of
+$Y$.  Pullback by the flat morphism $\rho$ tensors that complex by a flat algebra,
+so its cohomology is the tensor product of the original cohomology.
+
+For general flat $\rho$, cover $Y'$ by affine opens $V'_\alpha$ lying over affine
+opens $V_\alpha\subset Y$.  On each $V'_\alpha$ the affine case gives the desired
+isomorphism.  These isomorphisms are the natural push-pull maps, hence agree
+on overlaps.  Since both sides are quasicoherent sheaves on $Y'$, the local
+isomorphisms glue.  Separatedness of $\pi$ ensures the usual finite-intersection
+affine Cech computations for higher pushforwards.
+\end{solution}
+
+\exercise{24.1.N}
+\begin{solution}
+(a) Locally on $Y$, write $D$ as the vanishing of a non-zerodivisor $f\in A$.
+For an affine open $\Spec B\subset X$ over $\Spec A$, flatness of $B$ over $A$
+implies multiplication by $f$ on $B$ is injective.  Thus the pullback ideal is
+generated by a non-zerodivisor, so the pullback is an effective Cartier divisor.
+
+(b) A regular embedding is locally a successive intersection of effective Cartier
+divisors cut out by a regular sequence.  Pull back the first divisor using part
+(a), then restrict to it and repeat; flat base change preserves the needed
+non-zerodivisor condition at each stage.
+\end{solution}
+
+\exercise{24.1.O}
+\begin{solution}
+(a) Work affine: let $B\to A$ and let $I\subset B$.  The ideal of
+$\Spec A\times_{\Spec B}\Spec(B/I)$ is $IA\subset A$.  Hence the ideal of the
+pullback of the closed subscheme cut out by $I^n$ is $I^nA$, while the $n$th
+power of the pulled-back ideal is $(IA)^n=I^nA$.
+
+(b) Let $I=(x_1,\ldots,x_n)\subset k[x_1,\ldots,x_n]$ and $J=I\OO_X$.  Since
+$\pi$ is flat, $J/J^2\cong \pi^*(I/I^2)$ is locally free on $W$ with basis the
+images of $x_1,\ldots,x_n$.  The origin is a regular embedding, so
+$I^r/I^{r+1}\cong \operatorname{Sym}^r(I/I^2)$.  Tensoring this isomorphism
+with $\OO_X$ remains exact by flatness and gives
+$J^r/J^{r+1}\cong \operatorname{Sym}^r(J/J^2)$.  Therefore
+\[
+  \bigoplus_{r\ge 0}J^r/J^{r+1}\cong
+  \operatorname{Sym}_{\OO_W}(J/J^2)\cong \OO_W[x_1,\ldots,x_n]
+\]
+as graded $\OO_W$-algebras.
+\end{solution}
+
+\exercise{24.1.P}
+\begin{solution}
+(a) Let $I$ be the ideal of $Z\subset Y$.  Under flat base change
+$X\to Y$, Exercise 24.1.O gives
+\[
+  \bigoplus_{n\ge0} I^n\OO_X \cong
+  \left(\bigoplus_{n\ge0} I^n\right)\otimes_{\OO_Y}\OO_X .
+\]
+Relative Proj commutes with this flat pullback, so
+\[
+  (\operatorname{Bl}_Z Y)\times_Y X
+  = \operatorname{Proj}_X\bigoplus I^n\OO_X
+  \cong \operatorname{Bl}_{Z\times_Y X}X.
+\]
+
+(b) Let $Y=\A^2_k=\Spec k[x,y]$, $Z$ the origin, and
+$X=\Spec k[x]$ the $x$-axis.  The base change of $\operatorname{Bl}_0\A^2$ to
+$X$ has fiber over the origin equal to the exceptional $\Pp^1$ cut by the chosen
+line, whereas the blow-up of the regular curve $X$ at its Cartier divisor origin
+is isomorphic to $X$.  Thus the two base changes are not isomorphic.
+\end{solution}
+
+\exercise{24.2.A}
+\begin{solution}
+Resolve $A/(x)$ by $0\to A\xrightarrow{x}A\to A/(x)\to0$.  Tensoring with
+$M$ gives the two-term complex
+\[
+  0\to M\xrightarrow{x}M\to0.
+\]
+Its cokernel is $M/xM$, its kernel is $(M:x)$, and there are no other nonzero
+terms.  These are respectively $\operatorname{Tor}_0$, $\operatorname{Tor}_1$, and
+$0$ for $i>1$.
+\end{solution}
+
+\exercise{24.2.B}
+\begin{solution}
+Take a free resolution $P_\bullet\to N$ over $A$.  Since $B$ is $A$-flat,
+$B\otimes_A P_\bullet\to B\otimes_A N$ is a free $B$-resolution.  Then
+\[
+ (B\otimes_A M)\otimes_B (B\otimes_A P_\bullet)
+ \cong B\otimes_A(M\otimes_A P_\bullet).
+\]
+Flatness of $B$ over $A$ lets $B\otimes_A-$ commute with homology, giving
+\[
+B\otimes_A\operatorname{Tor}^A_i(M,N)\cong
+\operatorname{Tor}^B_i(B\otimes_A M,B\otimes_A N).
+\]
+\end{solution}
+
+\exercise{24.2.C}
+\begin{solution}
+The long exact Tor sequence for $0\to N'\to N\to N''\to0$, using the symmetric
+form of Tor, contains
+\[
+\operatorname{Tor}^A_1(N'',M)\to M\otimes_A N'\to M\otimes_A N\to
+M\otimes_A N''\to0.
+\]
+Since $N''$ is flat, the Tor term is zero, and the desired sequence is exact.
+\end{solution}
+
+\exercise{24.2.D}
+\begin{solution}
+Exactness may be checked on stalks.  At $p\in X$ mapping to $q\in Y$, the
+pulled-back sequence is obtained from
+$0\to\F'_q\to\F_q\to\F''_q\to0$ by tensoring with $\OO_{X,p}$ over
+$\OO_{Y,q}$.  Since $\F''_q$ is flat, Exercise 24.2.C gives exactness.
+\end{solution}
+
+\exercise{24.2.E}
+\begin{solution}
+For any $A$-module $N$, apply the long exact Tor sequence.
+
+(a) If $M$ and $M''$ are flat, then $\operatorname{Tor}_i(M,N)$ and
+$\operatorname{Tor}_i(M'',N)$ vanish for all $i>0$.  The long exact sequence
+then forces $\operatorname{Tor}_i(M',N)=0$ for all $i>0$, so $M'$ is flat.
+
+(b) If $M'$ and $M''$ are flat, the same long exact sequence gives
+$\operatorname{Tor}_1(M,N)=0$ for all $N$, hence $M$ is flat.
+
+(c) Take $0\to 2\Z\to \Z\to \Z/2\Z\to0$.  The first two modules are free
+abelian groups, but $\Z/2\Z$ is not flat over $\Z$.
+\end{solution}
+
+\exercise{24.2.F}
+\begin{solution}
+Let $Z_i=\ker(M_i\to M_{i+1})=\operatorname{im}(M_{i-1}\to M_i)$, with
+$M_1=0$ if needed after reindexing.  The sequence breaks into short exact
+sequences
+\[
+0\to Z_i\to M_i\to Z_{i+1}\to0.
+\]
+Starting from the right, the quotients $Z_{i+1}$ are flat by repeated use of
+Exercise 24.2.E(a) and (b).  Tensoring each short exact sequence with any module
+therefore remains exact by Exercise 24.2.C, and splicing gives exactness of the
+whole tensor complex.
+\end{solution}
+
+\exercise{24.2.G}
+\begin{solution}
+Break the finite exact sequence into short exact sequences
+$0\to K_i\to M_i\to K_{i+1}\to0$, where $K_0=M_0$ and the final $K$ is a
+submodule of a flat module appearing in a short exact sequence with flat middle
+and quotient.  Working from the right and applying Exercise 24.2.E(a), if the
+middle and quotient are flat then the kernel is flat.  Induction gives that $M_0$
+is flat.
+\end{solution}
+
+\exercise{24.2.H}
+\begin{solution}
+The closed immersion $V\hookrightarrow X$ gives
+$0\to I_{V/X}\to\OO_X\to\OO_V\to0$.  Pulling back along $\alpha$ gives
+\[
+\alpha^*I_{V/X}\to\OO_W\to\OO_{Y\times_Z V}\to0.
+\]
+Because $V$ is flat over $Z$, Exercise 24.2.D applied to this short exact sequence
+after base change by $Y\to Z$ shows that the left map is injective.  Its image is
+exactly the kernel of $\OO_W\to\OO_{Y\times_Z V}$, namely
+$I_{Y\times_ZV/W}$.
+\end{solution}
+
+\exercise{24.2.I}
+\begin{solution}
+Since $X$ is separated, the open immersion $j$ is affine by the Cancellation
+Theorem applied on affine opens: the intersection of $\Spec A$ with any affine
+open of $X$ is affine.  Hence $j_*\OO_{\Spec A}$ is quasicoherent.  On an affine
+open \(V=\Spec R\subset X\), the inverse image \(j^{-1}V\to V\) is an open
+immersion of affine schemes, say \(\Spec S\to\Spec R\).  Open immersions are flat
+(Exercise 24.1.E), so \(S\) is a flat \(R\)-module.  These affine-local flatness
+checks show that \(j_*\OO_{\Spec A}\) is flat.
+\end{solution}
+
+\exercise{24.2.J}
+\begin{solution}
+Restrict to an affine open $V\subset X$.  Each intersection $U_I\cap V$ is affine
+because $X$ is separated.  The augmented Cech complex on $V$ is the usual
+alternating Cech complex for the finite affine cover $\{U_i\cap V\}$ of $V$ with
+coefficients in $\OO_V$, hence is exact by the sheaf axiom.  The terms are finite
+direct sums of sheaves $j_{I*}\OO_{U_I}$, which are flat quasicoherent by
+Exercise 24.2.I.  Exactness and flatness are local on $X$.
+\end{solution}
+
+\exercise{24.2.K}
+\begin{solution}
+Filter the total complex by the degree in $F_\bullet$.  For fixed $p$,
+$C_\bullet\otimes_A F_p$ is exact because $F_p$ is flat.  Thus each column of
+the double complex is exact.  The standard finite filtration spectral sequence for
+a double complex has first page equal to the homology of these columns, hence
+zero.  Therefore the homology of the total complex is zero.  Equivalently, one can
+induct on the length of $F_\bullet$ by splitting it into short exact sequences of
+complexes.
+\end{solution}
+
+\exercise{24.2.L}
+\begin{solution}
+This is local on $X$, so restrict to an affine open $V=\Spec A$.  The complex
+$C^\bullet_{X,\mathrm{aug}}(\mathcal U)|_V$ corresponds to a finite exact sequence
+of flat $A$-modules by Exercise 24.2.J.  Tensoring it with the $A$-module
+$\F(V)$ remains exact by Exercise 24.2.F.  Translating back to sheaves gives the
+claim.
+\end{solution}
+
+\exercise{24.2.M}
+\begin{solution}
+Pullback preserves exactness of this augmented Cech complex because
+$\pi_X:X\times_kY\to X$ is flat: it is the base change of $Y\to\Spec k$, and all
+schemes are flat over a field.  Pullback also preserves quasicoherence and
+flatness over the structure sheaf.  Hence $\pi_X^*C^\bullet_{X,\mathrm{aug}}$ is an
+exact complex of flat quasicoherent sheaves.
+\end{solution}
+
+\exercise{24.2.N}
+\begin{solution}
+The augmented versions $\pi_X^*C^\bullet_{X,\mathrm{aug}}$ and
+$\pi_Y^*C^\bullet_{Y,\mathrm{aug}}$ are finite exact complexes of flat sheaves except
+for their augmentation kernels, both identified with the corresponding structure
+sheaf.  Applying Exercise 24.2.K locally on affine opens to their tensor double
+complex shows that the tensor product of the two resolutions is a flat resolution
+of
+\[
+\pi_X^*\OO_X\otimes\pi_Y^*\OO_Y\cong\OO_{X\times_kY}.
+\]
+Removing the initial augmentation gives $C_X^\bullet\boxtimes C_Y^\bullet$,
+which is exact except at the first step with that kernel.
+\end{solution}
+
+\exercise{24.2.O}
+\begin{solution}
+Tensor the complex in Exercise 24.2.N with $\F\boxtimes\G$.  Locally on affine
+opens, Exercise 24.2.N gives a finite exact complex of flat modules resolving the
+ring, and Exercise 24.2.F shows that tensoring with an arbitrary module preserves
+exactness.  The first kernel becomes
+$(\F\boxtimes\G)\otimes\OO_{X\times Y}\cong\F\boxtimes\G$.
+\end{solution}
+
+\exercise{24.2.P}
+\begin{solution}
+Choose the affine Cech covers above.  The complex computing
+$H^\bullet(X\times_kY,\F\boxtimes\G)$ is the global-section complex of
+$(\F\boxtimes\G)\otimes(C_X^\bullet\boxtimes C_Y^\bullet)$.  Its degree $n$ term
+is
+\[
+  \bigoplus_{i+j=n}
+  \Gamma(X,\F\otimes C_X^i)\otimes_k
+  \Gamma(Y,\G\otimes C_Y^j),
+\]
+with the usual total differential.  Thus it is the tensor product, over the field
+$k$, of the two Cech complexes computing $H^\bullet(X,\F)$ and
+$H^\bullet(Y,\G)$.  Over a field, every short exact sequence of vector spaces
+splits; decomposing each complex as boundaries, cohomology representatives,
+and complements shows directly that the cohomology of the total tensor complex
+is
+\[
+  \bigoplus_{i+j=n} H^i(X,\F)\otimes_k H^j(Y,\G).
+\]
+\end{solution}
+
+\exercise{24.3.A}
+\begin{solution}
+Use the ideal criterion: $M$ is flat iff $I\otimes_A M\to M$ is injective for every
+finitely generated ideal $I$.
+
+Assume $M$ is flat and suppose $\sum_i a_i m_i=0$.  Let $I=(a_1,\ldots,a_r)$
+and let $e_i$ be the standard generators of $A^r$.  The element
+$\sum_i a_i\otimes m_i\in I\otimes M$ maps to zero in $M$, hence is zero.
+The exact sequence
+\[
+0\to R\to A^r\to I\to0,\qquad e_i\mapsto a_i,
+\]
+after tensoring with $M$, says that $\sum_i e_i\otimes m_i$ comes from an
+element of $R\otimes M$.  Write this preimage as a finite sum
+$\sum_j(\sum_i a_{ij}e_i)\otimes m'_j$, where each
+$\sum_i a_i a_{ij}=0$.  Comparing coefficients gives
+$m_i=\sum_j a_{ij}m'_j$.
+
+Conversely assume the equational condition.  Let
+$\sum_i b_i\otimes m_i\in I\otimes M$ map to zero, where $I$ is generated by
+$b_1,\ldots,b_r$.  Then $\sum_i b_i m_i=0$.  The condition writes
+$m_i=\sum_j a_{ij}m'_j$ with $\sum_i b_i a_{ij}=0$.  Hence
+\[
+\sum_i b_i\otimes m_i=\sum_j\left(\sum_i b_i a_{ij}\right)\otimes m'_j=0
+\]
+in $I\otimes M$.  Thus $I\otimes M\to M$ is injective for every finitely
+generated ideal, so $M$ is flat.
+\end{solution}
+
+\exercise{24.3.B}
+\begin{solution}
+Flat modules are torsion-free by Observation 24.1.2.  Conversely, over a PID
+every ideal is principal, say $I=(a)$.  If $a=0$ there is nothing to prove.  If
+$a\ne0$, the map $I\otimes_A M\to M$ identifies, via $I\cong A$, with
+multiplication by $a$ on $M$, which is injective because $M$ is torsion-free.
+The ideal criterion gives flatness.
+\end{solution}
+
+\exercise{24.3.C}
+\begin{solution}
+A DVR is a PID and every nonzero element is a unit times a power of the
+uniformizer $t$.  Thus $M$ is torsion-free iff multiplication by $t$ is injective.
+Exercise 24.3.B then says this is equivalent to flatness.
+\end{solution}
+
+\exercise{24.3.D}
+\begin{solution}
+Let $A=k[t]/(t^2)$.  Its ideals are $0$, $(t)$, and $A$.  By the ideal criterion, it
+suffices to test injectivity of
+\[
+  (t)\otimes_A M\longrightarrow M.
+\]
+As an $A$-module, $(t)\cong A/(t)$ via $1\mapsto t$, so
+$(t)\otimes_A M\cong M/tM$.  Under this identification the map to $M$ is
+$\bar m\mapsto tm$, whose image is $tM$.  Therefore it is injective exactly when
+the induced map $M/tM\to tM$ is an isomorphism.
+\end{solution}
+
+\exercise{24.3.E}
+\begin{solution}
+(a) The assertion is local on $Y$.  If $Y=\Spec A$ and $X=\Spec B$ with $B$
+finite flat over the Noetherian ring $A$, then $B$ is a finite $A$-module.  On an
+affine open of $X$ where $\F$ is free of rank $r$, $\Gamma(\F)$ is a finite
+$B$-module and hence a finite $A$-module.  Also $\F$ is $Y$-flat because it is
+locally $\OO_X^{\oplus r}$ and $\OO_X$ is $Y$-flat.  Thus $\pi_*\F$ is a finite
+presented flat sheaf on $Y$; by Corollary 24.3.7 it is locally free.
+
+(b) The rank can be checked at the generic point.  There,
+$X_\eta=\Spec(B\otimes_A K)$ is a finite $K=\kappa(\eta)$-scheme of degree
+$n$, so $\Gamma(X_\eta,\OO_{X_\eta})$ has $K$-dimension $n$.  Since
+$\F_\eta$ is locally free of rank $r$ on the finite scheme $X_\eta$, its global
+sections have $K$-dimension $nr$.  Therefore the locally free sheaf $\pi_*\F$ has
+rank $nr$ at $\eta$, and hence rank $nr$ on the irreducible base.
+\end{solution}
+
+\exercise{24.3.F}
+\begin{solution}
+If $M$ is projective it is flat.  Conversely suppose $M$ is finitely presented and
+flat.  For every maximal ideal $\mathfrak m$, the module $M_{\mathfrak m}$ is
+finitely presented and flat over the local ring $A_{\mathfrak m}$, hence free by
+Theorem 24.3.5.
+
+It remains to recall that a finitely presented module which is locally free at every
+maximal ideal is projective.  Choose a finite presentation
+$A^s\to A^r\to M\to0$.  The surjection $A^r\to M$ locally splits at every maximal
+ideal because $M_{\mathfrak m}$ is free.  A splitting is the same as a solution of
+finitely many linear equations, so the locus where a splitting exists is open.
+These opens cover $\Spec A$, and the standard local criterion for projectivity
+(equivalently, the vanishing of the finitely presented obstruction module
+$\operatorname{Ext}^1_A(M,K)$ locally) gives a global projective module.  Hence
+$M$ is projective.
+\end{solution}
+
+\exercise{24.3.G}
+\begin{solution}
+For a finite morphism, $\pi_*\OO_X$ is coherent.  If $\pi$ is flat, then
+$\pi_*\OO_X$ is a finite presented flat $\OO_Y$-module locally on $Y$, hence
+locally free by Corollary 24.3.7.  A locally free sheaf has locally constant rank.
+
+If $\pi_*\OO_X$ is locally free, it is flat, so $\pi$ is flat.  Finally assume the
+fiber rank function is locally constant.  Since $Y$ is reduced and locally
+Noetherian, Exercise 14.3.K implies that a coherent sheaf with locally constant
+fiber dimension is locally free.  Applying this to $\pi_*\OO_X$ proves the
+criterion.
+\end{solution}
+
+\exercise{24.3.H}
+\begin{solution}
+For the nodal cubic, the normalization map is finite and is an isomorphism away
+from the node.  Hence the fiber degree is $1$ over every non-nodal point.  Over the
+node the normalization has two preimages, so the fiber degree is $2$.  The degree
+function is not locally constant, so Exercise 24.3.G implies the normalization is
+not flat.
+\end{solution}
+
+\exercise{24.3.I}
+\begin{solution}
+The fiber over the origin of $\A^2=\Spec k[a,b]$ is obtained by imposing
+$w-y=0$ and $x-z=0$ on
+$R=k[w,x,y,z]/(wy,wz,xy,xz)$.  Thus $y=w$ and $z=x$, and the fiber ring is
+\[
+ k[w,x]/(w^2,wx,xw,x^2)=k[w,x]/(w,x)^2,
+\]
+which has $k$-dimension $3$.  Over a general point not on the coordinate axes,
+the two planes contribute the two reduced points
+\[
+(w,x,y,z)=(a,b,0,0),\qquad (w,x,y,z)=(0,0,-a,-b),
+\]
+so the finite fiber has length \(2\).  If the morphism were finite flat near the origin, the fiber
+length would be locally constant.  Equivalently, the fiber dimension jumps.  Hence
+the morphism is not flat.
+\end{solution}
+
+\exercise{24.3.J}
+\begin{solution}
+Let $p\in X$, $q=\pi(p)$, and set $A=\OO_{X,p}$, $B=\OO_{Y,q}$.  If $q$ is the
+generic point of a component, then $B$ is a field and flatness is automatic.  If $q$
+is a closed point of the regular curve, then $B$ is a DVR with uniformizer $t$.
+By Exercise 24.3.C, $A$ is $B$-flat iff multiplication by $t$ is injective on $A$.
+This fails exactly when $t$ lies in an associated prime of $A$, i.e. when some
+associated point of $X$ specializing to $p$ maps to the closed point $q$.  Therefore
+$\pi$ is flat at every point iff no associated point of $X$ maps to a closed point of
+$Y$, equivalently all associated points map to generic points.
+\end{solution}
+
+\exercise{24.3.K}
+\begin{solution}
+Let $Y''\subset X$ be closed, flat over the DVR $A$, and with generic fiber $Y$.
+It must contain the scheme-theoretic closure $Y'$ of $Y$.  If the inclusion were
+proper, its ideal quotient would give a nonzero coherent sheaf supported on the
+closed fiber.  That sheaf is killed by a power of the uniformizer $t$, so
+multiplication by $t$ is a zerodivisor on $\OO_{Y''}$ or on a quotient compatible
+with $\OO_{Y''}$.  This contradicts flatness over the DVR, which is equivalent to
+$t$-torsion-freeness.  Hence $Y''=Y'$.
+\end{solution}
+
+\exercise{24.3.L}
+\begin{solution}
+(a) In $\A^2\times\A^1=\Spec\C[x,y,t]$, the two points are cut out away from no
+parameter by
+\[
+  (x,y)\cap(x-3t,y-4t).
+\]
+The flat limit is the closure, whose ideal is generated by
+\[
+  4x-3y,\qquad x(x-3t),\qquad x(y-4t),\qquad y(y-4t).
+\]
+At $t=0$ this becomes
+\[
+  (4x-3y,\ x^2,\ xy,\ y^2)=(4x-3y,\ x^2),
+\]
+a length two tangent vector at the origin in the direction $(3,4)$.
+
+(b) Put $s=1/t$ and rescale near infinity.  The second point has coordinates
+$(3/s,4/s)$, so in the original affine plane it escapes to infinity.  The closure in
+$\A^2\times\A^1_s$ has only the section $(0,0)$ over $s=0$; there is no length
+two flat limit inside $\A^2$.  In a projective compactification the missing point
+limits to the point at infinity in the direction $[3:4]$.
+\end{solution}
+
+\exercise{24.3.M}
+\begin{solution}
+Complete locally at $p$ and choose a uniformizer $u$ for the smooth curve
+$C$.  The family $\{p,q\}$ over $q\ne p$ is locally the two sections $u=0$ and
+$u=t$, where $t$ is the parameter on the base copy of $C$.  The closure has ideal
+$(u(u-t))$ in $k[[u,t]]$.  The special fiber at $t=0$ is $k[[u]]/(u^2)$, the first
+infinitesimal neighborhood of $p$ in the tangent direction determined by $u$.
+Under the embedding $C\subset\A^2$, this tangent vector is exactly the tangent
+line to $C$ at $p$.
+\end{solution}
+
+\exercise{24.3.N}
+\begin{solution}
+For $t\ne0$ the union is cut out by
+\[
+  (y,z)\cap(x,z-t)=(xy,\ y(z-t),\ xz,\ z(z-t)).
+\]
+Take the same ideal in $k[x,y,z,t]$ and saturate with respect to $t$ to remove
+components supported on the special fiber.  Since
+\[
+z=(z-t)+t,\qquad (y,z)(x,z-t)\ne (xy,z),
+\]
+the saturated ideal is
+\[
+ I=(xy,\ yz-ty,\ xz,\ z^2-tz).
+\]
+At $t=0$ the special fiber is
+\[
+  \Spec k[x,y,z]/(xy,\ yz,\ xz,\ z^2).
+\]
+It contains the two coordinate axes in the $xy$-plane, and has an additional
+embedded length-one nilpotent direction generated by $z$ at the origin.
+Flatness over $k[t]$ follows from Exercise 24.3.C: using the normal form
+$f(x,t)+g(y,t)+h(t)z$ with the constant terms of $f$ and $g$ not double-counted,
+the relation $t\alpha=0$ forces $\alpha=0$.  Thus this special fiber is the flat
+limit.
+\end{solution}
+
+\exercise{24.3.O}
+\begin{solution}
+On $\Spec k[t,t^{-1}]$, set $M=m/t$.  Then
+\[
+m^2-t^2(x+1)=t^2(M^2-(x+1)),\qquad ty-mx=t(y-Mx).
+\]
+Since $t$ is invertible, the family is isomorphic to
+\[
+\Spec k[x,y,M,t,t^{-1}]/(M^2-(x+1),\,y-Mx),
+\]
+which is the pullback from $\Spec k$ of
+$\Spec k[x,y,M]/(M^2-(x+1),y-Mx)$.  Every $k$-scheme is flat over $\Spec k$,
+and flatness is preserved by base change.
+\end{solution}
+
+\exercise{24.3.P}
+\begin{solution}
+Let
+\[
+B=k[x,y,m,t]/(m^2-t^2(x+1),\,ty-mx,\,y^2-x^2(x+1)).
+\]
+Multiplying $my-tx(x+1)$ by $t$ gives
+\[
+tmy-t^2x(x+1)=m(ty)-x\,t^2(x+1)=m(mx)-x m^2=0
+\]
+in $B$.
+
+The element itself is nonzero.  Modulo $t$, the ring maps to
+$k[x,y,m]/(m^2,mx,y^2-x^2(x+1))$, and the image is $my$.  This is nonzero:
+for instance quotient further by $(x)$ to obtain $k[y,m]/(m^2,y^2)$, where
+$my\ne0$.
+\end{solution}
+
+\exercise{24.3.Q}
+\begin{solution}
+Use the relations
+\[
+ty=mx,\quad m^2=t^2(x+1),\quad y^2=x^2(x+1),\quad my=tx(x+1).
+\]
+They reduce every monomial containing both $m$ and $y$, every power $m^a$ with
+$a\ge2$, and every power $y^b$ with $b\ge2$ to a sum of terms of the form
+$f(t)m+g(x,t)y+h(x,t)$.  Thus such expressions span.
+
+For uniqueness, eliminate \(m\) on the open \(t\ne0\), where the algebra becomes
+the coordinate ring of the smooth normalization of the nodal cubic with parameter
+\(x\).  The displayed spanning expression maps to
+\[
+f(t)\,t(x+1)+g(x,t)\,tx+h(x,t)
+\]
+inside \(k[t,t^{-1},x]\).  If it is zero, multiplying by a power of \(t\) and comparing
+the parts of degree at most one in the integral element that separates the two
+branches forces \(f=g=h=0\).  Equivalently, the four relations form a confluent
+rewriting system after replacing the leading term \(ty\) by the relation
+\(ty=mx\) only to remove \(ty\)-factors, so no normal monomial is divisible by a
+chosen leading term.  Thus the normal form is unique.  Multiplication by \(t\)
+preserves this normal form and multiplies all coefficients by \(t\), so \(t\) is not a
+zerodivisor.  Since \(k[t]\) is a PID, Exercise 24.3.B shows \(A\) is flat over
+\(k[t]\).
+\end{solution}
+
+\exercise{24.3.R}
+\begin{solution}
+At $t=0$ the ring is
+\[
+C=k[x,y,m]/(m^2,mx,my,y^2-x^2-x^3).
+\]
+The nilradical is generated by $m$: it squares to zero and is killed by $x$ and
+$y$.  The reduced quotient is
+$k[x,y]/(y^2-x^2-x^3)$, the nodal cubic.  Thus $I_{X_{\mathrm{red}}}=(m)$.
+As a module over the reduced curve, $(m)$ is killed by the maximal ideal
+$(x,y)$ of the node, so it is a skyscraper sheaf supported at the origin with
+one-dimensional value $k\cdot m$.  Hence the nonreduced structure has length
+$1$ at the node.
+\end{solution}
+
+\exercise{24.3.S}
+\begin{solution}
+Homogenize the affine family in $\Pp^3_{[W:X:Y:M]}\times\A^1_t$, where
+$W=1$ on the affine chart.  A precise projective family is cut out by
+\[
+tYW-MX,\qquad M^2-t^2XW-t^2W^2,\qquad
+Y^2-X^2W-X^3,\qquad MY-tX(X+W).
+\]
+On $W\ne0$ this restricts to the affine flat family of Exercise 24.3.Q.  For
+$t\ne0$, after setting $M'=M/t$, the equations describe the image of the
+normalization of the nodal cubic under the automorphism scaling the $M$-
+coordinate by $t$.  The special fiber is the projective nodal cubic
+$Y^2W=X^2W+X^3$ with the length-one embedded nilpotent structure at the node
+described in Exercise 24.3.R.
+\end{solution}
+
+\exercise{24.4.A}
+\begin{solution}
+Grade by monomials.  For a monomial $x^\alpha=x_1^{a_1}\cdots x_r^{a_r}$,
+the part of the Koszul complex spanned by basis vectors whose coefficients are
+divisors of $x^\alpha$ is the augmented simplicial chain complex of the simplex
+on the set $\{i:a_i>0\}$.  This complex is exact unless all $a_i=0$.  In degree
+$0$, the cokernel is $A/(x_1,\ldots,x_r)=k$.  Thus the Koszul complex is exact
+except at the last term, where the homology is $k$.
+\end{solution}
+
+\exercise{24.4.B}
+\begin{solution}
+The tensor product of the two-term complexes
+$0\to A\xrightarrow{f_i}A\to0$ has degree $p$ term
+\[
+\bigoplus_{|I|=p} A e_I \cong \bigwedge^p A^r.
+\]
+The total differential is the alternating sum of the differentials in each factor,
+which sends
+\[
+e_{i_1}\wedge\cdots\wedge e_{i_p}
+\mapsto
+\sum_j (-1)^{j+1} f_{i_j}
+e_{i_1}\wedge\cdots\widehat{e_{i_j}}\cdots\wedge e_{i_p}.
+\]
+This is exactly the Koszul differential.
+\end{solution}
+
+\exercise{24.4.C}
+\begin{solution}
+Induct on $r$.  For $r=1$, the complex is
+$0\to A\xrightarrow{f_1}A\to0$, exact except at the cokernel because $f_1$ is a
+non-zerodivisor.  For $r>1$, write
+$K(f_1,\ldots,f_r)=K(f_1,\ldots,f_{r-1})\otimes K(f_r)$.  By induction
+$K(f_1,\ldots,f_{r-1})$ resolves $A/I$, $I=(f_1,\ldots,f_{r-1})$.  Tensoring
+with $K(f_r)$ computes the two-term complex
+\[
+0\to A/I\xrightarrow{f_r}A/I\to0.
+\]
+Because $f_r$ is a non-zerodivisor on $A/I$, its only homology is the cokernel
+$A/(I,f_r)$.  Hence the Koszul complex has the claimed homology.
+\end{solution}
+
+\exercise{24.4.D}
+\begin{solution}
+In a regular local ring, generators $f_1,\ldots,f_n$ of the maximal ideal form a
+regular sequence.  By Exercise 24.4.C, the Koszul complex on them is a free
+resolution of $A/\mathfrak m$ of length $n$.  Computing Tor with this resolution
+gives $\operatorname{Tor}^A_i(M,A/\mathfrak m)=0$ for $i>n$.
+\end{solution}
+
+\exercise{24.4.E}
+\begin{solution}
+From $0\to K\to A^{\oplus a}\to M\to0$, the long exact Tor sequence gives, for
+$i>1$,
+\[
+\operatorname{Tor}^A_i(M,A/\mathfrak m)\cong
+\operatorname{Tor}^A_{i-1}(K,A/\mathfrak m),
+\]
+because $A^{\oplus a}$ is flat.  If the left side vanishes for $i>b$, then the right
+side vanishes for $i-1>b-1$.  The case $i=1$ is not needed because $b\ge1$.
+\end{solution}
+
+\exercise{24.4.F}
+\begin{solution}
+Choose a finite free module $F_0$ surjecting onto $M$, with kernel $K_1$.
+Exercise 24.4.D gives vanishing of Tor above $n$ for $M$, and Exercise 24.4.E
+gives vanishing above $n-1$ for $K_1$.  Continue.  After $n$ steps the kernel
+$K_n$ satisfies $\operatorname{Tor}^A_i(K_n,A/\mathfrak m)=0$ for all $i>0$.
+In particular $\operatorname{Tor}^A_1(K_n,A/\mathfrak m)=0$, so $K_n$ is free by
+Theorem 24.3.5.  This yields a free resolution of length at most $n$.
+\end{solution}
+
+\exercise{24.4.G}
+\begin{solution}
+Take $M=A/\mathfrak m$ for a regular local ring $A$ of dimension $n$.  The
+Koszul resolution has length $n$, and
+\[
+\operatorname{Tor}^A_n(A/\mathfrak m,A/\mathfrak m)\cong
+\bigwedge^n(\mathfrak m/\mathfrak m^2)\ne0.
+\]
+If $A/\mathfrak m$ had a shorter free resolution, this Tor group would vanish.
+Thus the bound cannot be improved.
+\end{solution}
+
+\exercise{24.4.H}
+\begin{solution}
+Sheafify the Koszul resolution of the irrelevant ideal
+$(x_0,\ldots,x_n)\subset A[x_0,\ldots,x_n]$.  The term
+$\bigwedge^j\OO_{\Pp^n_A}(-1)^{\oplus(n+1)}$ is
+$\OO_{\Pp^n_A}(-j)^{\oplus \binom{n+1}{j}}$, and the final map is given by the
+sections $x_0,\ldots,x_n$.  Thus one obtains the exact sequence
+\[
+0\to\OO(-n-1)\to\cdots\to
+\OO(-j)^{\oplus \binom{n+1}{j}}\to\cdots\to
+\OO(-1)^{\oplus(n+1)}\to\OO\to0.
+\]
+\end{solution}
+
+\exercise{24.4.I}
+\begin{solution}
+Assume $C_\bullet\ne0$ and choose a nonzero homogeneous element $c$ of least
+degree.  Its image in $C_\bullet\otimes_{S_\bullet}k=C_\bullet/S_+C_\bullet$ is
+zero, so $c\in S_+C_\bullet$.  Thus
+$c=\sum_i x_i c_i$ with each nonzero $c_i$ homogeneous of degree strictly smaller
+than $\deg c$, contradicting the choice of $c$.  Hence $C_\bullet=0$.
+\end{solution}
+
+\exercise{24.4.J}
+\begin{solution}
+Choose a finite graded free module $F_0\to M_\bullet$ surjecting onto
+$M_\bullet$, and let $K_1$ be the kernel.  The Koszul resolution of $k$ over
+$S_\bullet=k[x_0,\ldots,x_n]$ has length $n+1$, so
+$\operatorname{Tor}^{S_\bullet}_i(M_\bullet,k)=0$ for $i>n+1$.  As in
+Exercise 24.4.E, each syzygy lowers the range of possible nonzero Tor by one.
+After $n+1$ steps the last kernel $K_{n+1}$ satisfies
+$\operatorname{Tor}^{S_\bullet}_1(K_{n+1},k)=0$, so Proposition 24.4.5 makes it a
+finite direct sum of twists $S(-a)$.  This gives the desired graded free
+resolution of length at most $n+1$.
+\end{solution}
+
+\exercise{24.4.K}
+\begin{solution}
+Let $\F$ be a coherent sheaf on $\Pp^n_k$.  It is associated to a finitely generated
+graded $S=k[x_0,\ldots,x_n]$-module $M_\bullet$ after replacing by the module
+of twisted global sections in sufficiently high degree.  By Exercise 24.4.J,
+$M_\bullet$ has a finite graded free resolution by sums of $S(-a)$.  Sheafifying
+gives a finite locally free resolution of $\F$ by sums of $\OO_{\Pp^n}(-a)$, which
+is the Hilbert Syzygy Theorem in sheaf form; the module form is exactly
+Exercise 24.4.J.
+\end{solution}
+
+\exercise{24.5.A}
+\begin{solution}
+If $M$ is faithfully flat and $M\otimes_B N=0$, then the complex
+$0\to N\to0$ becomes exact after tensoring with $M$, so it was exact and
+$N=0$.
+
+Conversely suppose $M$ is flat and detects zero modules.  For a complex
+$N'\to N\to N''$, flatness implies that homology after tensoring is
+$M\otimes_B H$, where $H$ is the relevant homology module of the original
+complex.  If the tensor complex is exact, then $M\otimes_B H=0$, so $H=0$.
+Thus exactness is reflected.
+\end{solution}
+
+\exercise{24.5.B}
+\begin{solution}
+(a) implies (b) because $\kappa(\mathfrak p)\ne0$ and a faithfully flat module
+does not kill nonzero modules.  (b) implies (c) by restricting to maximal primes.
+
+Assume (c).  If $N\ne0$, choose a maximal ideal $\mathfrak m$ in the support of
+$N$.  More concretely, choose a nonzero cyclic submodule \(B/I\subset N\), and
+then choose a maximal ideal \(\mathfrak m\supset I\).  Flatness makes the
+injection \(B/I\into N\) remain injective after tensoring with \(M\), so it is
+enough to see \(M/IM\ne0\).  Since \(M/IM\) surjects onto
+\(M\otimes_B\kappa(\mathfrak m)\), and this vector space is nonzero by (c), we
+have \(M/IM\ne0\).  Hence \(M\otimes_B(B/I)\ne0\), and its injection into
+\(M\otimes_BN\) shows \(M\otimes_BN\ne0\).  Exercise 24.5.A gives faithful
+flatness.
+\end{solution}
+
+\exercise{24.5.C}
+\begin{solution}
+By Exercise 24.1.F, $A$ is flat over $B$ iff $\Spec A\to\Spec B$ is flat.  For a flat
+map, Exercise 24.5.B says faithful flatness is equivalent to
+$A\otimes_B\kappa(\mathfrak p)\ne0$ for every prime $\mathfrak p\subset B$.
+But this tensor product is the coordinate ring of the fiber over $\mathfrak p$, so it
+is nonzero iff that fiber is nonempty.  Nonempty fibers for all primes are exactly
+surjectivity of $\Spec A\to\Spec B$.
+\end{solution}
+
+\exercise{24.5.D}
+\begin{solution}
+(a) If $\pi$ is faithfully flat it is surjective, so every closed point is in its image.
+Conversely, let $\mathfrak m$ be a maximal ideal of $B$.  If the closed point
+$\mathfrak m$ is in the image, then
+$A\otimes_B\kappa(\mathfrak m)\ne0$.  By Exercise 24.5.B(c), $A$ is faithfully
+flat.
+
+(b) Let $(B,\mathfrak m_B)\to(A,\mathfrak m_A)$ be a flat local homomorphism.
+The preimage of $\mathfrak m_A$ is $\mathfrak m_B$, so the closed point of
+$\Spec B$ is in the image of $\Spec A$.  Part (a) gives faithful flatness.
+\end{solution}
+
+\exercise{24.5.E}
+\begin{solution}
+(a) Localize at $\mathfrak q'$ and then at $\mathfrak p'$.  The map
+$B_{\mathfrak q'}\to A_{\mathfrak p'}$ is a flat local homomorphism, hence
+faithfully flat.  Therefore
+\[
+\Spec A_{\mathfrak p'}\to\Spec B_{\mathfrak q'}
+\]
+is surjective.  The prime $\mathfrak qB_{\mathfrak q'}$ has a preimage prime in
+$A_{\mathfrak p'}$; contracting it to $A$ gives $\mathfrak p\subset\mathfrak p'$
+lying over $\mathfrak q$.
+
+(b) Geometrically: if a point $p'$ of $X$ lies over a specialization $q'$ of $q$ in
+$Y$, then inside the closure of $p'$ there is a point mapping to $q$.
+
+(c) In parallel with going-up: for a flat morphism $\pi:X\to Y$, given a
+specialization chain $q_0\leadsto q_1\leadsto\cdots\leadsto q_r$ in $Y$ and a point
+$p_r$ over $q_r$, there is a specialization chain
+$p_0\leadsto p_1\leadsto\cdots\leadsto p_r$ in $X$ with $p_i$ over $q_i$.
+Apply part (a) repeatedly to the corresponding inclusions of prime ideals.
+\end{solution}
+
+\exercise{24.5.F}
+\begin{solution}
+Integral morphisms satisfy going-up, and flat morphisms satisfy going-down.  Let
+$x\in X$ map to $y\in Y$.  Chains of specializations in $X$ through $x$ project to
+chains in $Y$, so $\dim_x X\le n$ because fibers of integral morphisms are
+zero-dimensional.  Conversely, any maximal chain in $Y$ through $y$ lifts through
+$x$ by going-up and going-down.  Hence every irreducible component of $X$ has
+dimension $n$.
+\end{solution}
+
+\exercise{24.5.G}
+\begin{solution}
+It suffices to show $\pi(X)$ is open, because the restriction of a locally finite type
+flat morphism to an open subset of $X$ is again locally finite type and flat.  The
+question is local on $Y$ and $X$, so assume $X=\Spec A$ and $Y=\Spec B$ with
+$A$ a finite type $B$-algebra and $B$ Noetherian.  By Chevalley's theorem,
+$\pi(X)$ is constructible.
+
+If $q'\in\pi(X)$ and $q\subset q'$ is a generization, choose $p'$ over $q'$.  Going
+down for the flat map gives $p\subset p'$ over $q$, so $q\in\pi(X)$.  Thus
+$\pi(X)$ is stable under generization.  A constructible subset of a Noetherian
+space stable under generization is open by Exercise 8.4.C.  Hence $\pi$ is open.
+\end{solution}
+
+\exercise{24.5.H}
+\begin{solution}
+The proof is by approximation.  Work affine locally with
+$B\to A$ finitely presented.  Choose a finitely generated $\Z$-subalgebra
+$B_0\subset B$ and a finitely presented $B_0$-algebra $A_0$ such that
+$A\cong A_0\otimes_{B_0}B$ and the given flatness descends after possibly
+localizing $B_0$.  The corresponding morphism of Noetherian schemes is flat and
+locally of finite type, hence open by Exercise 24.5.G.  The original morphism is
+obtained by base change, and openness of the relevant images is checked after
+this affine base change.  Therefore locally finitely presented flat morphisms are
+open.
+\end{solution}
+
+\exercise{24.5.I}
+\begin{solution}
+Exercise 12.4.A gives
+$\operatorname{codim}_X p\le \operatorname{codim}_Y q+
+\operatorname{codim}_{X_q}p$.  For the reverse inequality, take a chain of
+irreducible closed subsets in $Y$ of length $a$ ending at $\overline{\{q\}}$, and a
+chain in the fiber $X_q$ of length $b$ ending at $\overline{\{p\}}$ inside the fiber.
+The fiber chain gives $b$ specializations in $X$ over $q$.  The chain in $Y$ lifts
+through the generic point of the top member of the fiber chain by repeated
+going-down, producing $a$ further specializations in $X$.  Concatenating gives a
+chain in $X$ of length $a+b$ through $p$.  Taking suprema over such chains gives
+the opposite inequality.
+\end{solution}
+
+\exercise{24.5.J}
+\begin{solution}
+If $\pi$ is flat of relative dimension $n$, Proposition 24.5.6 gives, at every
+closed point of an irreducible component,
+\[
+\dim X=\dim Y+n
+\]
+locally, and purity of $Y$ implies all components of $X$ have this dimension.
+
+Conversely suppose $X$ has pure dimension $\dim Y+n$.  For any $q\in Y$ and
+$p\in X_q$, Proposition 24.5.6 gives
+\[
+\operatorname{codim}_{X_q}p=
+\operatorname{codim}_Xp-\operatorname{codim}_Yq.
+\]
+Because codimension equals dimension difference in pure-dimensional finite type
+$k$-schemes, every component of every fiber has dimension $n$.  Thus $\pi$ is
+flat of relative dimension $n$.
+\end{solution}
+
+\exercise{24.5.K}
+\begin{solution}
+Flatness and local finite type are preserved by arbitrary base change.  The fiber
+of the base-changed morphism over a point $y'\in Y'$ is
+\[
+X\times_Y\Spec\kappa(y'),
+\]
+which is obtained from the fiber $X_y$ by extension of the residue field
+$\kappa(y)\to\kappa(y')$.  Exercise 12.2.M says pure dimension is preserved under
+field extension.  Hence all fibers still have pure dimension $n$.
+\end{solution}
+
+\exercise{24.5.L}
+\begin{solution}
+The composite is flat and locally of finite type by composition.  For $z\in Z$,
+the fiber of $\rho\circ\pi$ over $z$ is
+$X\times_Y Y_z\to Y_z$, the base change of $\pi$ to $Y_z$.  By Exercise 24.5.K
+this map is flat of relative dimension $m$, while $Y_z$ has pure dimension $n$.
+Thus the total fiber has pure dimension $m+n$ by Exercise 24.5.J.
+\end{solution}
+
+\exercise{24.6.A}
+\begin{solution}
+At the origin of the target in Exercise 24.3.I, slice by the regular parameter
+$a=w-y$.  If the morphism were flat, the quotient by $a$ would remain flat over
+the regular local ring $k[b]_{(b)}$ by the slicing criterion.  In the quotient
+$w=y$, and at the point over the origin the remaining coordinate $b=x-z$ acts as
+a zerodivisor on the local ring: the class of \(w\) is nonzero, while
+\[
+(x-z)w=xw-zw=xw-xy=0
+\]
+because after the slice \(w=y\), the relations \(xy=0\) and \(wz=0\) give
+\(xw=0\) and \(zw=0\).  This contradicts flatness over the DVR
+$k[b]_{(b)}$.
+\end{solution}
+
+\exercise{24.6.B}
+\begin{solution}
+The morphism to $\A^n_k$ corresponds locally to
+$B=k[x_1,\ldots,x_n]_{(x_1,\ldots,x_n)}\to A$, $x_i\mapsto f_i$.  The sequence
+$x_1,\ldots,x_n$ is a regular sequence in $B$.  Apply the slicing criterion on the
+target repeatedly.  Flatness of $M$ over $B$ is equivalent to $x_1$ acting as a
+non-zerodivisor on $M$, then $M/x_1M$ being flat over $B/(x_1)$; iterating gives
+exactly that $f_1,\ldots,f_n$ is an $M$-regular sequence.  Taking $M=A$ gives the
+ring statement.
+\end{solution}
+
+\exercise{24.6.C}
+\begin{solution}
+If $f_1,\ldots,f_n$ is $M$-regular, Exercise 24.6.B says $M$ is flat over
+$k[x_1,\ldots,x_n]_{(x)}$ via $x_i\mapsto f_i$.  Any reordering corresponds to an
+automorphism of the polynomial ring permuting the variables.  Flatness over the
+same regular local base is unchanged, so applying Exercise 24.6.B again shows
+the reordered sequence is $M$-regular.
+\end{solution}
+
+\exercise{24.6.D}
+\begin{solution}
+Locally a codimension $r$ regular embedding is cut out by a regular sequence
+$f_1,\ldots,f_r$ in a Noetherian local $k$-algebra $A$.  By Exercise 24.6.B, the
+map $\Spec A\to\A^r_k$ determined by the $f_i$ is flat.  Pulling back the origin,
+the conormal module is
+\[
+I/I^2\cong (x_1,\ldots,x_r)/(x_1,\ldots,x_r)^2\otimes_{k[x]} A/I,
+\]
+which is free of rank $r$ over $A/I$.  These local bases glue to show the conormal
+sheaf is locally free of rank $r$.
+\end{solution}
+
+\exercise{24.6.E}
+\begin{solution}
+With notation as in the previous solution, the regular embedding is flat locally
+over the coordinate subspace model $\A^r_k$ via $x_i\mapsto f_i$.  For the origin
+in $\A^r$, the associated graded algebra of the ideal $(x_1,\ldots,x_r)$ is the
+polynomial algebra
+\[
+\operatorname{Sym}_{k}((x)/(x)^2).
+\]
+Flat pullback preserves the powers and quotients of the ideal, so
+\[
+\bigoplus I^n/I^{n+1}\cong
+\operatorname{Sym}_{A/I}(I/I^2),
+\]
+and the degree $n$ piece is the desired isomorphism.
+\end{solution}
+
+\exercise{24.6.F}
+\begin{solution}
+By Exercise 24.6.B, the map $k[x_1,\ldots,x_r]_{(x)}\to A$ sending
+$x_i$ to $f_i$ makes $A$ flat over the regular local polynomial ring.  The Koszul
+complex $K_\bullet(x_1,\ldots,x_r)$ resolves
+$k[x]_{(x)}/(x_1,\ldots,x_r)$ by Exercise 24.4.A localized at the origin.  Tensor
+this resolution with the flat module $A$.  The result is
+$K_\bullet(f_1,\ldots,f_r)$, and its homology is
+$A/(f_1,\ldots,f_r)$ in degree $0$ and zero otherwise.
+\end{solution}
+
+\exercise{24.6.G}
+\begin{solution}
+Flatness of a coherent sheaf over a locally Noetherian scheme is local on source
+and target.  Given $p\in X$ mapping to $q\in Y$ and $r\in Z$, take the local rings
+\[
+(A,\mathfrak m)=\OO_{X,p},\quad
+(B,\mathfrak n)=\OO_{Y,q},\quad
+(R,\mathfrak r)=\OO_{Z,r},
+\]
+and $M=\F_p$.  The hypotheses that $\F$ is flat over $Z$ and that each fiber
+$\F|_{X_r}$ is flat over $Y_r$ become exactly the hypotheses of Theorem 24.6.14:
+$M$ is $R$-flat and $M/\mathfrak rM$ is flat over $B/\mathfrak rB$.  The
+conclusion is that $M$ is $B$-flat for every $p$, i.e. $\F$ is flat over $Y$.
+\end{solution}
+
+\exercise{24.6.H}
+\begin{solution}
+If $M$ is flat over $B$ and $B$ is flat over $R$, then $M$ is flat over $R$ by
+composition.  Also
+\[
+M/\mathfrak rM\cong M\otimes_B (B/\mathfrak rB),
+\]
+which is flat over $B/\mathfrak rB$ by base change for flat modules.
+\end{solution}
+
+\exercise{24.6.I}
+\begin{solution}
+By Theorem 24.6.14, hypotheses (a)(i) and (a)(ii) imply that $M$ is flat over
+$B$.  To see it is faithful, use Exercise 24.5.B(c).  For a maximal ideal
+$\mathfrak n\subset B$, since the local maps send maximal ideals to maximal
+ideals, $\mathfrak rB\subset\mathfrak n$.  Then
+\[
+M\otimes_B\kappa(\mathfrak n)
+\cong (M/\mathfrak rM)\otimes_{B/\mathfrak rB}\kappa(\mathfrak n).
+\]
+The module $M/\mathfrak rM$ is flat over the local ring $B/\mathfrak rB$, and it is
+nonzero because $M$ is nonzero and $M$ is $R$-flat, so Nakayama prevents
+$M/\mathfrak rM$ from vanishing.  Hence its tensor with the residue field is
+nonzero.  Therefore $M$ is faithfully flat over $B$.
+\end{solution}
+
+\exercise{24.7.A}
+\begin{solution}
+By Corollary 24.7.2 the Hilbert polynomial $P_q(m)$ of the fiber $X_q$ is
+constant on the connected base.  The degree is the leading coefficient of this
+polynomial multiplied by the appropriate factorial, so it is constant.  The
+dimension is the degree of the Hilbert polynomial, so it is constant.  The
+arithmetic genus is $1-P_q(0)$ for projective curves, and in general is determined
+by the constant Euler characteristic $\chi(\OO_{X_q})=P_q(0)$ with the usual
+sign convention; hence it is constant as well.
+\end{solution}
+
+\exercise{24.7.B}
+\begin{solution}
+A finite morphism from a curve with no embedded points to an irreducible
+regular curve has all associated points mapping to the generic point: associated
+points of the source are generic points of irreducible components, and a finite
+map cannot send such a component to a closed point unless it is constant on that
+component.  Exercise 24.3.J gives flatness.  Since the morphism is finite and
+projective, Exercise 24.7.A(a) says the degree of the fibers is constant.
+\end{solution}
+
+\exercise{24.7.C}
+\begin{solution}
+(a) On standard affine opens of $\operatorname{Proj}S_\bullet$, the coordinate rings
+are degree-zero parts of localizations $S_{(f)}$.  Localization preserves flatness
+over $A$, and taking degree-zero direct summands of graded flat modules remains
+flat.  Thus $\operatorname{Proj}S_\bullet$ is flat over $A$.
+
+(b) Put $S=\bigoplus_{m\ge m_0}\pi_*\OO_X(m)$, with multiplication induced by
+the section ring.  The hypothesis makes $S$ flat over $\OO_Y$.  The usual
+reconstruction of a projective scheme from sufficiently high twists gives
+$X\cong\operatorname{Proj}_Y S$, so part (a) gives flatness.
+
+(c) Locally embed $X$ into projective space over an affine base.  The graded
+module $\bigoplus_{m\ge m_0}\pi_*\F(m)$ is flat by local freeness of each graded
+piece, and the associated sheaf on $\operatorname{Proj}$ is $\F$.  The same affine
+standard-open argument as in (a) gives that $\F$ is flat over $Y$.
+
+(d) If the Hilbert polynomial is locally constant and $Y$ is reduced, then for
+$m\gg0$ the fiber dimensions of $\pi_*\F(m)$ are locally constant and higher
+cohomology vanishes.  Exercise 14.3.K gives that $\pi_*\F(m)$ is locally free for
+all large $m$.  Part (c) then implies that $\F$ is flat over $Y$.
+\end{solution}
+
+\exercise{24.7.D}
+\begin{solution}
+Intersection numbers in Definition 20.1.1 are obtained by iterated finite
+differences of Euler characteristics:
+\[
+(L_1\cdots L_n\cdot \F)_q
+\]
+is the alternating sum of
+$\chi(X_q,\F_q\otimes L_1^{\epsilon_1}\otimes\cdots\otimes L_n^{\epsilon_n})$
+over $\epsilon_i\in\{0,1\}$, up to the sign convention of that definition.  Each
+sheaf
+\[
+\F\otimes L_1^{\epsilon_1}\otimes\cdots\otimes L_n^{\epsilon_n}
+\]
+is coherent and flat over $Y$, because tensoring by a line bundle is locally
+tensoring by $\OO_X$.  Theorem 24.7.1 makes each Euler characteristic locally
+constant on $Y$.  Since $Y$ is connected, the finite alternating sum is constant.
+\end{solution}
+
+\exercise{24.7.E}
+\begin{solution}
+Reflexivity is obtained by taking $Y=\Spec k$ and the line bundle $L_1$ on
+$X\times Y$.  Symmetry follows by interchanging the two marked points.
+
+For transitivity, suppose $L_1$ is connected to $L_2$ by a line bundle on
+$X\times Y$ with marked points $y_1,y_2$, and $L_2$ is connected to $L_3$ by a
+line bundle on $X\times Z$ with marked points $z_1,z_2$.  Glue $Y$ and $Z$ by
+identifying the closed points $y_2$ and $z_1$.  The resulting scheme is connected.
+The two line bundles on $X\times Y$ and $X\times Z$ have identified restrictions
+to $X$ over the glued point, both being $L_2$, so they glue to a line bundle on
+$X\times(Y\cup Z)$ connecting $L_1$ and $L_3$.
+
+If $L$ and $M$ are algebraically equivalent to $\OO_X$, choose connected
+families carrying them to $\OO_X$.  Their product family over the product of the
+two parameter schemes connects $L\otimes M$ to $\OO_X$.  The dual of a family
+connecting $L$ to $\OO_X$ connects $L^{-1}$ to $\OO_X$.  Hence the classes
+algebraically equivalent to $\OO_X$ form a subgroup of $\Pic X$.
+\end{solution}
+
+\exercise{24.7.F}
+\begin{solution}
+Each $X_i$ is obtained from the smooth threefold $U_i$ by blowing up a smooth
+conic and then the smooth proper transform of the other conic.  Blow-ups of
+smooth schemes along smooth centers are smooth by Theorem 22.3.10.  The two
+smooth schemes glue along the common open subset, so $X$ is smooth.
+
+Over $C_i\setminus\{p_1,p_2\}$ the conic $C_i$ is disjoint from $C_{3-i}$, so the
+second blow-up does not affect the exceptional divisor of the first.  The
+exceptional divisor of the blow-up of a smooth threefold along a smooth curve is
+the projectivized rank-two normal bundle, hence a $\Pp^1$-bundle over the curve.
+Projective bundles are flat.
+\end{solution}
+
+\exercise{24.7.G}
+\begin{solution}
+The scheme $\overline E_i$ is locally Noetherian and maps to the regular curve
+$C_i$.  Away from $p_1,p_2$ the map is the $\Pp^1$-bundle of Exercise 24.7.F, so
+its associated points map to the generic point of $C_i$.  Taking the closure adds
+no associated points supported only over $p_1$ or $p_2$: locally it is the closure
+of a Cartier exceptional divisor in a smooth blow-up chart, hence has no embedded
+associated point in the special fiber.  By the criterion over a regular curve,
+Exercise 24.3.J, $\overline E_i\to C_i$ is flat.
+\end{solution}
+
+\exercise{24.7.H}
+\begin{solution}
+Near $p_i$, first blow up $C_i$.  Its exceptional fiber over $p_i$ is a copy of
+$\Pp^1$; call it $Y_i$.  The proper transform of $C_{3-i}$ meets this exceptional
+surface in one point corresponding to the tangent direction of $C_{3-i}$ at
+$p_i$.  Blowing up that proper transform introduces a second exceptional
+$\Pp^1$ over $p_i$; call it $Z_i$.  The two curves meet at the single point
+representing that tangent direction.  Tracking which exceptional divisor came
+from which conic gives
+$Y_i,Y_{3-i},Z_{3-i}\subset \overline E_i$ while $Z_i$ is not contained in
+$\overline E_i$.
+\end{solution}
+
+\exercise{24.7.I}
+\begin{solution}
+Assume $X$ is projective and let $L$ be very ample.  Then $L$ has positive
+degree on every integral curve in $X$, in particular on each $Y_i$ and $Z_i$.
+The flat family $\overline E_i\to C_i$ has general fiber a $\Pp^1$.  At the two
+special points, Exercise 24.7.H identifies the fibers so that constancy of
+intersection degree in the flat family gives
+\[
+\deg_{Y_i}L=\deg_{Y_{3-i}}L+\deg_{Z_{3-i}}L.
+\]
+Applying this for $i=1,2$ and adding gives
+\[
+\deg_{Y_1}L+\deg_{Y_2}L
+=\deg_{Y_1}L+\deg_{Y_2}L+\deg_{Z_1}L+\deg_{Z_2}L,
+\]
+impossible because the $Z_i$ have positive degree.  Thus $X$ is not projective.
+\end{solution}
+
+\exercise{24.8.A}
+\begin{solution}
+After reordering variables, assume the relevant $r\times r$ Jacobian minor in
+the variables $x_1,\ldots,x_r$ is invertible at $p$.  Start with
+$\A_B^{n+r}$, which is flat over $B$.  Suppose
+$V(f_1,\ldots,f_{j-1})$ is smooth and flat over $B$ at $p$.  On this scheme,
+$f_j$ cuts out the next member.  The nonvanishing of the appropriate Jacobian
+minor implies that $f_j$ is a regular parameter on each fiber at $p$; the fibers
+remain smooth, hence reduced, so $f_j$ is a non-zerodivisor on the fiber local
+ring.  The slicing criterion on the source then gives flatness of
+$V(f_1,\ldots,f_j)$ over $B$ at $p$.  The Jacobian criterion also gives smoothness
+of this intermediate scheme at $p$.  Induction proves all members in the chain
+are smooth and flat at $p$, especially $X$.
+\end{solution}
+
+\exercise{24.8.B}
+\begin{solution}
+If $\pi$ is smooth of relative dimension $n$, then it is locally finitely presented
+by definition, flat by Proposition 24.8.7, has fibers smooth of dimension $n$, and
+$\Omega_\pi$ is locally free of rank $n$ by the standard differential description of
+smooth morphisms.  Thus (i) implies (ii).
+
+Assume (ii).  For $q\in Y$, the fiber $X_q\to\Spec\kappa(q)$ is locally finitely
+presented, and
+\[
+\Omega_{X_q/\kappa(q)}\cong \Omega_{X/Y}|_{X_q}
+\]
+is locally free of rank $n$.  Since the morphism is flat of relative dimension $n$,
+the fiber has pure dimension $n$.  Redefinition 21.2.28 identifies this with
+smoothness of the fiber.  Hence (ii) implies (iii).
+
+Finally, smoothness of a finite type scheme over a field is unchanged by field
+extension.  Therefore the fibers over residue fields are smooth of pure dimension
+$n$ iff the fibers after extension to algebraic closures are smooth of pure
+dimension $n$.  This is the equivalence of (iii) and (iv).
+\end{solution}
+
+\exercise{24.8.C}
+\begin{solution}
+An \'etale morphism is, by definition, smooth of relative dimension $0$.  By
+Theorem 24.8.8 this is equivalent to being locally finitely presented, flat of
+relative dimension $0$, and having $\Omega_{X/Y}$ locally free of rank $0$, i.e.
+$\Omega_{X/Y}=0$.  Conversely, if $\pi$ is locally finitely presented, flat, and
+$\Omega_{X/Y}=0$, then all fibers are smooth of dimension $0$ by the same
+criterion, so Theorem 24.8.8 makes $\pi$ smooth of relative dimension $0$, hence
+\'etale.
+\end{solution}
+
+\exercise{24.8.D}
+\begin{solution}
+By Exercise 24.8.C, \'etale means locally finitely presented, flat, and
+$\Omega_{X/Y}=0$.  Vanishing of $\Omega_{X/Y}$ is equivalent to being
+unramified for locally finitely presented morphisms, so (a), (b), and (c) are
+equivalent.
+
+For a field $K$, a finite type $K$-scheme is unramified and smooth of dimension
+$0$ iff it is a finite disjoint union of spectra of finite separable field extensions of
+$K$.  Applying this to every fiber gives the equivalence of (c) and (d).  After
+base change to a separable algebraic closure, such extensions split as disjoint
+copies of the geometric point, giving (e).  Conversely, if every geometric fiber is
+a disjoint union of copies of the geometric point, then the ordinary fibers are
+finite separable zero-dimensional schemes, so (d) holds.
+\end{solution}
+
+\exercise{24.8.E}
+\begin{solution}
+Let $(B,\mathfrak n)=\OO_{Y,q}$ and $(A,\mathfrak m)=\OO_{X,p}$.  The map is
+flat and unramified.  We prove by induction on $d=\dim B$ that $A$ is regular of
+dimension $d$.
+
+If $d=0$, then $B$ is a field because it is regular local.  The fiber ring
+$A/\mathfrak nA$ is finite separable over $B$ after localizing at $p$, hence a field;
+flatness and locality imply $A$ is a zero-dimensional regular local ring.
+
+For $d>0$, choose $t\in\mathfrak n\setminus\mathfrak n^2$ that is part of a
+regular system of parameters of $B$.  Then $t$ is a non-zerodivisor on $B$, and
+flatness makes its image a non-zerodivisor on $A$.  The base change
+$A/tA$ is \'etale over the regular local ring $B/tB$ at the corresponding point, so
+by induction $A/tA$ is regular of dimension $d-1$.  Since $t\in
+\mathfrak m\setminus\mathfrak m^2$ and is a non-zerodivisor, the slicing criterion
+for regularity shows $A$ is regular of dimension $d$.
+\end{solution}
+
+\exercise{24.8.F}
+\begin{solution}
+(a) Since $\pi$ is unramified, $\Omega_{X/Y}=0$.  The cotangent exact sequence is
+\[
+\pi^*\Omega_Y\to\Omega_X\to\Omega_{X/Y}\to0,
+\]
+so $\pi^*\Omega_Y\to\Omega_X$ is surjective.  The source is locally free of rank
+$n$ because $Y$ is smooth, and $\Omega_X$ has rank at least $n$ at smooth points
+of the pure $n$-dimensional variety $X$.  Thus $\Omega_X$ is generated by $n$
+elements everywhere; by the differential criterion for smoothness over $k$, $X$
+is smooth.
+
+(b) At a closed point $x\in X$ over $y\in Y$, the fiber is smooth of dimension
+$m-n$, so $\Omega_{X_y}$ is locally free of rank $m-n$.  The cotangent sequence
+\[
+\mathfrak m_y/\mathfrak m_y^2\otimes\kappa(x)\to
+\mathfrak m_x/\mathfrak m_x^2\to
+\mathfrak m_{x\text{ in }X_y}/\mathfrak m_{x\text{ in }X_y}^2\to0
+\]
+shows the embedding dimension of $X$ at $x$ is at most
+$n+(m-n)=m$.  Since $X$ has pure dimension $m$, equality holds and the local
+ring is regular.  Hence $X$ is smooth over $k$.
+\end{solution}
+
+\exercise{24.8.G}
+\begin{solution}
+(a) The morphism is locally of finite type.  Since $X$ and $Y$ are smooth, they
+are regular.  For $q\in Y$, the fibers are smooth of dimension $m-n$ by
+hypothesis.  The local dimension formula for regular local rings and the slicing
+criterion for flatness, applied to a regular system of parameters of $\OO_{Y,q}$,
+show that $\OO_{X,p}$ is flat over $\OO_{Y,q}$.  Thus $\pi$ is flat with smooth
+fibers of pure dimension $m-n$, so Theorem 24.8.8 gives smoothness of relative
+dimension $m-n$.
+
+(b) The injectivity of $\pi^*\Omega_Y\to\Omega_X$ with locally free cokernel of
+rank $m-n$ makes the cotangent sequence identify
+$\Omega_{X/Y}$ with that cokernel.  Hence $\Omega_{X/Y}$ is locally free of rank
+$m-n$.  The same local slicing argument gives flatness: choose regular parameters
+on $Y$; their differentials remain independent in $\mathfrak m_x/\mathfrak m_x^2$,
+so their pullbacks form part of a regular system of parameters on $X$ and hence
+an $\OO_{X,p}$-regular sequence.  Exercise 24.6.B gives flatness over $Y$.
+Theorem 24.8.8 then implies that $\pi$ is smooth of relative dimension $m-n$.
+\end{solution}

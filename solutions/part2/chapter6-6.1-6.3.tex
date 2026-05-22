@@ -1,0 +1,195 @@
+\subsection{Quasicoherent Sheaves}
+
+\exercise{6.1.A}
+\begin{solution}
+After localizing the descent diagram at $f_if_j$, both routes in the triangle are
+the restriction of the same original gluing isomorphism
+\[
+  \varphi_{ij}\colon (M_i)_{f_j}\xto{\sim}(M_j)_{f_i}.
+\]
+The construction of $M=\ker(\gamma)$ uses precisely the condition that the two
+images agree in $M_{ij}$ on overlaps.  Hence the map $M_{f_if_j}\to(M_i)_{f_j}$
+followed by $\varphi_{ij}$ equals the map $M_{f_if_j}\to(M_j)_{f_i}$, which is the
+commutativity of (6.1.2.2).
+\end{solution}
+
+\exercise{6.1.B}
+\begin{solution}
+\begin{enumerate}
+\item
+Let $X=\Spec k[t]$ and let $F$ be the skyscraper sheaf at $(t)$ with stalk
+$k(t)=k(t)$, the function field.  If $F$ were quasicoherent, then on the affine
+scheme $X$ it would be $\widetilde M$ for $M=\Gamma(X,F)=k(t)$.  But on
+$D(t)$ the skyscraper sheaf has no sections, whereas
+$\widetilde M(D(t))=M_t=k(t)\neq0$.  Thus $F$ is not quasicoherent.
+\item
+Let $\eta=(0)$.  Define $F(U)=k(t)$ if $\eta\in U$ and $F(U)=0$ otherwise, with
+the evident restrictions; the $\OO_X$-module structure is induced by
+$k[t]\subset k(t)$.  This is $\widetilde{k(t)}$ as a $k[t]$-module: for a distinguished
+open $D(f)$, the section module is $k(t)_f=k(t)$ if $f\neq0$, and $0$ if
+$D(f)=\emptyset$.  Thus $F$ is quasicoherent.  In the distinguished topology, every
+nonempty $D(f)$ contains $\eta$, so the restriction maps between nonempty
+distinguished opens are the identity on $k(t)$; restrictions to the empty set are the
+zero map.
+\end{enumerate}
+\end{solution}
+
+\subsection{The Distinguished Affine Base}
+
+\exercise{6.2.A}
+\begin{solution}
+Let $s,t\in F^b(U)$ have the same germ at every point of the affine open $U$.
+For each $p\in U$, choose a distinguished neighborhood $D(f_p)\subset U$ on
+which $s$ and $t$ restrict equally.  The distinguished opens $D(f_p)$ cover $U$.
+By the identity axiom for the sheaf on the distinguished affine base, equality on
+this distinguished cover implies $s=t$.
+\end{solution}
+
+\exercise{6.2.B}
+\begin{solution}
+Let $\phi^b\colon F^b\to G^b$ be a morphism on the distinguished affine base.
+For an open set $U$, define $\phi_U$ on compatible germs by
+\[
+  (s_p)_{p\in U}\longmapsto (\phi_p(s_p))_{p\in U}.
+\]
+Local representability is preserved because $\phi^b$ commutes with restrictions
+on distinguished inclusions.  These maps commute with restrictions in $U$, so
+they define a morphism of sheaves.  It is unique because every section of the
+associated sheaf is locally represented by sections on the distinguished affine base.
+\end{solution}
+
+\exercise{6.2.C}
+\begin{solution}
+Apply the compatible-germs construction to the underlying sheaf of abelian groups.
+The module action is defined stalkwise:
+\[
+  (a_p)_{p\in U}\cdot (m_p)_{p\in U}=(a_pm_p)_{p\in U}.
+\]
+If the two families are locally represented on a distinguished affine open
+$\Spec A$ by $a\in\OO_X(\Spec A)$ and $m\in F^b(\Spec A)$, then the product is
+locally represented by $am$.  Hence the result is an $\OO_X$-module whose
+restriction to the distinguished affine base is the given one.
+\end{solution}
+
+\exercise{6.2.D}
+\begin{solution}
+If $F$ is quasicoherent and $U=\Spec A$, then $F|_U\cong\widetilde M$ with
+$M=\Gamma(U,F)$.  For $D(f)=\Spec A_f\subset U$,
+\[
+  \Gamma(D(f),F)=M_f,
+\]
+so the displayed map $\alpha$ is an isomorphism.
+
+Conversely, suppose all such $\alpha$ are isomorphisms.  On each affine open
+$U=\Spec A$, let $M=\Gamma(U,F)$.  The restriction of $F$ to the distinguished
+affine base of $U$ has sections $M_f$ on every $D(f)$, exactly as
+$\widetilde M$ does.  By the distinguished-base reconstruction theorem, the two
+sheaves on $U$ are isomorphic.  Hence $F$ is quasicoherent.
+\end{solution}
+
+\exercise{6.2.E}
+\begin{solution}
+Let $N(A)$ be the nilradical.  If $a/s\in A_f$ is nilpotent, then
+$(a/s)^n=0$, so for some power $f^r$ we have $f^ra^n=0$.  Hence $(f^ra)^n=0$
+in $A$, and $a/s=(f^ra)/(f^rs)$ comes from $N(A)_f$.  The reverse inclusion is
+clear, so $N(A_f)\cong N(A)_f$.
+
+Therefore the assignment $\Spec A\mapsto N(A)$ satisfies the localization
+criterion of Exercise 6.2.D.  It defines a quasicoherent ideal sheaf
+$\mathcal N_X\subset\OO_X$, the sheaf of nilpotents.
+\end{solution}
+
+\exercise{6.2.F}
+\begin{solution}
+Let $U=\Spec A$ be affine, with
+$M=\Gamma(U,F)$ and $N=\Gamma(U,G)$.  Define on the distinguished affine base
+\[
+  \Gamma(U,F\otimes G)=M\otimes_A N.
+\]
+For $D(f)\subset U$, quasicoherence gives sections $M_f$ and $N_f$, and the
+restriction is
+\[
+  M\otimes_A N\longrightarrow M_f\otimes_{A_f}N_f
+  \cong (M\otimes_A N)_f.
+\]
+This satisfies the criterion of Exercise 6.2.D, so it determines a quasicoherent
+sheaf.  Its stalks are $F_p\otimes_{\OO_{X,p}}G_p$, hence it is the usual tensor
+product sheaf.
+\end{solution}
+
+\exercise{6.2.G}
+\begin{solution}
+Choose a finite affine cover $X=\bigcup_iU_i$ such that each $U_i\cap U_j$ is
+covered by finitely many affine opens $U_{ijk}$.  Since $F$ is a sheaf,
+\[
+0\to\Gamma(X,F)\to\bigoplus_i\Gamma(U_i,F)\to
+\bigoplus_{i,j,k}\Gamma(U_{ijk},F)
+\]
+is exact.  Tensor this exact sequence with the flat
+$\Gamma(X,\OO_X)$-algebra $\Gamma(X,\OO_X)_f$.
+
+The $\Gamma(X,\OO_X)$-module structure on $\Gamma(U_i,F)$ is by restriction of
+global functions to $U_i$.  Therefore
+\[
+  \Gamma(U_i,F)\otimes_{\Gamma(X,\OO_X)}\Gamma(X,\OO_X)_f
+  \cong \Gamma(U_i,F)_{f|_{U_i}} .
+\]
+On each affine $U_i$, Exercise 6.2.D identifies this localization with
+$\Gamma((U_i)_f,F)$, where $(U_i)_f=U_i\cap X_f$; similarly the localized
+$U_{ijk}$-terms are $\Gamma((U_{ijk})_f,F)$, and these cover
+$(U_i\cap U_j)\cap X_f$.  The localized exact sequence is therefore the Cech
+equalizer sequence for the finite affine cover of $X_f$.  It identifies
+\[
+  \Gamma(X,F)_f\cong\Gamma(X_f,F),
+\]
+and the isomorphism is compatible with the restriction map from $X$ to $X_f$.
+\end{solution}
+
+\exercise{6.2.H}
+\begin{solution}
+Let
+\[
+  X=\coprod_{n\ge1}\Spec k[\epsilon]/(\epsilon^n),\qquad F=\OO_X,
+\]
+and let $f\in\Gamma(X,\OO_X)=\prod_{n\ge1}k[\epsilon]/(\epsilon^n)$ be the
+section whose $n$th component is $\epsilon$.  On each component,
+$D(\epsilon)=\emptyset$, since $\epsilon$ is nilpotent, so $X_f=\emptyset$ and
+$\Gamma(X_f,\OO_X)=0$.  But
+\[
+  \Gamma(X,\OO_X)_f=
+  \left(\prod_{n\ge1}k[\epsilon]/(\epsilon^n)\right)_f
+\]
+is nonzero: localization at $f$ would be zero only if some power $f^N$ were zero,
+but the component of $f^N$ is nonzero for every $n>N$.  Thus the Qcqs lemma
+fails without quasicompactness.
+\end{solution}
+
+\subsection{Quasicoherent Sheaves Form an Abelian Category}
+
+\exercise{6.3.A}
+\begin{solution}
+If the sequence is exact on every member $U_i=\Spec A_i$ of an affine cover, then
+the sequence of $A_i$-modules of sections is exact.  Sheafifying this exact module
+sequence gives an exact sequence on $U_i$, hence exactness on all stalks over
+$U_i$.  Since the $U_i$ cover $X$, the original sequence is exact.  Conversely, if
+the sequence is exact as a sequence of quasicoherent sheaves, then on an affine
+open $\Spec A$ it corresponds to an exact sequence of $A$-modules, because
+kernels and cokernels in quasicoherent sheaves are computed on affine sections.
+Thus taking sections over an affine open is exact, and exactness can be checked on
+any chosen affine cover.
+\end{solution}
+
+\exercise{6.3.B}
+\begin{solution}
+If $F$ is quasicoherent and $U=\Spec A$, then
+$F|_U\cong\widetilde M$ for some $A$-module $M$.  Choose a surjection
+$A^{\oplus J}\to M$ from a free module, and then a surjection
+$A^{\oplus I}\to\ker(A^{\oplus J}\to M)$.  Sheafifying gives an exact sequence
+\[
+  \OO_U^{\oplus I}\to\OO_U^{\oplus J}\to F|_U\to0.
+\]
+Conversely, if $F$ is locally the cokernel of a map of free $\OO_U$-modules on an
+open cover, then on each affine open in that cover it is the cokernel of a map of
+quasicoherent sheaves, hence quasicoherent.  Quasicoherence is local on affine
+opens, so $F$ is quasicoherent.
+\end{solution}

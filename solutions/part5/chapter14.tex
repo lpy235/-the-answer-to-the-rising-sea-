@@ -1,0 +1,1077 @@
+\section*{Chapter 14}
+\addcontentsline{toc}{section}{Chapter 14}
+
+\exercise{14.1.A}
+\begin{solution}
+Let $\phi_i:\pi^{-1}(U_i)\to U_i\times \mathbb R^n$ be the trivialization, so
+the coordinate vector of a section $s$ over $U_i$ is $\vec s_i$ when
+$\phi_i(s(p))=(p,\vec s_i(p))$.  By definition the transition function
+$T_{ij}$ is the change of coordinates from the $U_i$-trivialization to the
+$U_j$-trivialization:
+\[
+\phi_j\phi_i^{-1}(p,v)=(p,T_{ij}(p)v).
+\]
+Applying this to $v=\vec s_i(p)$ gives $\vec s_j=T_{ij}\vec s_i$ on
+$U_i\cap U_j$.
+\end{solution}
+
+\exercise{14.1.B}
+\begin{solution}
+(a) Since pullback is $\pi^{-1}(\cdot)\otimes_{\pi^{-1}\OO_Y}\OO_X$,
+\[
+\pi^*(\OO_Y^{\oplus n})
+=\pi^{-1}(\OO_Y^{\oplus n})\otimes_{\pi^{-1}\OO_Y}\OO_X
+\cong(\pi^{-1}\OO_Y)^{\oplus n}\otimes_{\pi^{-1}\OO_Y}\OO_X
+\cong\OO_X^{\oplus n}.
+\]
+(b) If $\G|_U\cong \OO_U^{\oplus n}$, then
+$(\pi^*\G)|_{\pi^{-1}U}\cong(\pi|_{\pi^{-1}U})^*(\G|_U)\cong
+\OO_{\pi^{-1}U}^{\oplus n}$, so $\pi^*\G$ is locally free of rank $n$.
+(c) With trivializations on $U_i$, the transition matrix on
+$U_i\cap U_j$ is an automorphism of $\OO^{\oplus n}$ given by a matrix
+$T_{ij}$ of functions.  Pulling back the two trivializations gives
+trivializations on $\pi^{-1}U_i$, and their change-of-basis matrix is
+obtained by applying $\OO_Y(U_i\cap U_j)\to
+\OO_X(\pi^{-1}(U_i\cap U_j))$ entrywise to $T_{ij}$.
+\end{solution}
+
+\exercise{14.1.C}
+\begin{solution}
+The assertion is local on $X$.  On an open set where
+$\F\cong \OO_X^{\oplus m}$ and $\G\cong \OO_X^{\oplus n}$,
+\[
+\Hom_{\OO_X}(\F,\G)\cong
+\Hom_{\OO_X}(\OO_X^{\oplus m},\OO_X^{\oplus n})
+\cong \OO_X^{\oplus mn},
+\]
+the entries of an $n\times m$ matrix.  Hence $\Hom(\F,\G)$ is locally free
+of rank $mn$.
+\end{solution}
+
+\exercise{14.1.D}
+\begin{solution}
+Let the transition matrices of $E$ be $T_{ij}$, with column vectors
+satisfying $v_j=T_{ij}v_i$.  A dual section is a row vector $\lambda_i$,
+and the scalar $\lambda_i v_i$ must be independent of the trivialization:
+\[
+\lambda_j v_j=\lambda_i v_i,\qquad v_j=T_{ij}v_i.
+\]
+Thus $\lambda_jT_{ij}=\lambda_i$, or equivalently
+$\lambda_j=\lambda_iT_{ij}^{-1}$.  If dual vectors are written as columns,
+the transition matrices are $(T_{ij}^{-1})^t$.
+
+The canonical map $E\to E^{\vee\vee}$ is local.  For
+$E\cong\OO_X^{\oplus n}$ it is the usual evaluation isomorphism from a
+finite free module to its double dual.  These local isomorphisms are
+canonical and therefore glue.
+\end{solution}
+
+\exercise{14.1.E}
+\begin{solution}
+The question is local.  If $\F\cong\OO_X^{\oplus m}$ and
+$\G\cong\OO_X^{\oplus n}$ on an open set, then
+\[
+\F\otimes_{\OO_X}\G\cong
+\OO_X^{\oplus m}\otimes_{\OO_X}\OO_X^{\oplus n}
+\cong\OO_X^{\oplus mn}.
+\]
+Thus $\F\otimes\G$ is locally free.  If $\F$ is invertible, then locally
+$\F\cong \OO_X$ and $\F^\vee\cong\OO_X$, and the evaluation map
+$\F\otimes\F^\vee\to\OO_X$ is locally the multiplication isomorphism
+$\OO_X\otimes\OO_X\to\OO_X$.  Hence it is an isomorphism globally.
+\end{solution}
+
+\exercise{14.1.F}
+\begin{solution}
+Exactness of sheaves may be checked on stalks, and
+$(\G\otimes\F)_p\cong \G_p\otimes_{\OO_{X,p}}\F_p$.  Since $\F$ is locally
+free, $\F_p$ is a free $\OO_{X,p}$-module.  Tensoring an exact sequence of
+$\OO_{X,p}$-modules with a free module is the same as taking a direct sum
+of copies of that exact sequence, hence is exact.
+\end{solution}
+
+\exercise{14.1.G}
+\begin{solution}
+All three sheaves are functorial in the data, so it suffices to check the
+claim where $E\cong\OO_X^{\oplus r}$.  Then
+$E^\vee\cong\OO_X^{\oplus r}$ and
+$\G\otimes E\cong\G^{\oplus r}$, while
+\[
+\Hom(\F,\G\otimes E)\cong\Hom(\F,\G^{\oplus r})
+\cong\Hom(\F,\G)^{\oplus r}
+\cong\Hom(\F,\G)\otimes E.
+\]
+Similarly $\F\otimes E^\vee\cong \F^{\oplus r}$, so
+\[
+\Hom(\F\otimes E^\vee,\G)\cong\Hom(\F^{\oplus r},\G)
+\cong\Hom(\F,\G)^{\oplus r}.
+\]
+The local identifications are the standard evaluation/coevaluation
+identities and are independent of the chosen basis, hence glue.  Taking
+\(\F=\OO_X\) gives
+\[
+\Hom(D,\G)\cong\Hom(\OO_X\otimes D,\G)\cong
+\Hom(\OO_X,\G)\otimes D^\vee\cong \G\otimes D^\vee,
+\]
+which is \(D^\vee\otimes\G\) by symmetry of tensor product.
+\end{solution}
+
+\exercise{14.1.H}
+\begin{solution}
+Tensor products of invertible sheaves are invertible by Exercise 14.1.E.
+The identity element is $\OO_X$, since $\F\otimes\OO_X\cong\F$.  The
+inverse of an invertible sheaf $\mathcal L$ is $\mathcal L^\vee$, because
+$\mathcal L\otimes\mathcal L^\vee\cong\OO_X$.  Associativity and commutativity are inherited
+from the canonical associativity and symmetry isomorphisms of tensor
+product of $\OO_X$-modules.  Thus isomorphism classes of invertible sheaves
+form an abelian group.
+\end{solution}
+
+\exercise{14.1.I}
+\begin{solution}
+For a morphism of ringed spaces $\pi:X\to Y$, define
+\[
+\pi^*:\operatorname{Pic} Y\to\operatorname{Pic} X,\qquad [\mathcal L]\mapsto[\pi^*\mathcal L].
+\]
+Exercise 14.1.B shows that $\pi^*\mathcal L$ is invertible, and pullback preserves
+tensor products and $\OO$:
+\[
+\pi^*(\mathcal L\otimes\mathcal M)\cong\pi^*\mathcal L\otimes\pi^*\mathcal M,\qquad
+\pi^*\OO_Y\cong\OO_X.
+\]
+Hence this is a group homomorphism.  The canonical isomorphisms
+$(\id_X)^*\cong\id$ and $(\pi\circ\rho)^*\cong\rho^*\pi^*$ give
+contravariant functoriality.
+\end{solution}
+
+\exercise{14.1.J}
+\begin{solution}
+(a) Choose an algebraic open cover $\{U_i\}$ of $X$ trivializing $\mathcal L$ with
+transition functions $g_{ij}\in\OO_X^*(U_i\cap U_j)$.  Analytify the cover
+and the functions: $U_i^{an}$ covers $X^{an}$ and
+$g_{ij}^{an}\in\OO_{X^{an}}^*(U_i^{an}\cap U_j^{an})$.  These still satisfy
+the cocycle condition, so they define an invertible sheaf $\mathcal L^{an}$ on
+$X^{an}$.  Refining the trivializing cover gives the same cocycle on a
+common refinement, so the result is well-defined up to unique isomorphism.
+
+(b) The tensor product of line bundles corresponds to multiplying
+transition functions.  Analytification preserves multiplication, so
+$(\mathcal L\otimes\mathcal M)^{an}\cong \mathcal L^{an}\otimes\mathcal M^{an}$ and
+$\OO_X^{an}\cong\OO_{X^{an}}$.  Thus $\operatorname{Pic} X\to\operatorname{Pic} X^{an}$ is a group
+homomorphism.
+
+(c) If $\pi:X\to Y$ and $\mathcal L$ has transition functions $g_{ij}$ on
+$V_i\subset Y$, then $\pi^*\mathcal L$ has transition functions $\pi^\#(g_{ij})$ on
+$\pi^{-1}V_i$.  Analytifying gives the same analytic functions as first
+analytifying $g_{ij}$ and then pulling them back along $\pi^{an}$.  Hence
+$(\pi^*\mathcal L)^{an}\cong(\pi^{an})^*(\mathcal L^{an})$, which is the desired
+commutativity.
+\end{solution}
+
+\exercise{14.1.K}
+\begin{solution}
+Let $R=\OO_K$.  For a nonzero fractional ideal $\mathfrak a\subset K$,
+let $\widetilde{\mathfrak a}$ be the quasicoherent sheaf on $\Spec R$
+associated to the $R$-module $\mathfrak a$.  Since $R$ is a Dedekind
+domain, $R_\mathfrak p$ is a discrete valuation ring for every nonzero
+prime $\mathfrak p$, and $\mathfrak a_\mathfrak p$ is a principal
+fractional ideal of $K$.  At the generic point it is $K$.  Thus
+$\widetilde{\mathfrak a}$ is locally free of rank $1$.
+
+If $\mathfrak b=r\mathfrak a$ with $r\in K^*$, multiplication by $r$ gives
+an isomorphism $\widetilde{\mathfrak a}\cong\widetilde{\mathfrak b}$.
+Conversely, an isomorphism
+$\widetilde{\mathfrak a}\cong\widetilde{\mathfrak b}$ restricts at the
+generic point to multiplication by some $r\in K^*$, because both generic
+fibers are one-dimensional $K$-vector spaces.  The sheaf map being global
+then says precisely $r\mathfrak a=\mathfrak b$.
+
+Every invertible sheaf on $\Spec R$ is represented by an invertible
+fractional ideal: choose local generators at finitely many primes where it
+is not the standard generator and take the corresponding valuation data.
+Hence
+\[
+\{\text{fractional ideals}\}/K^* \;\xrightarrow{\sim}\; \operatorname{Pic}(\Spec R),
+\qquad \mathfrak a\mapsto[\widetilde{\mathfrak a}].
+\]
+\end{solution}
+
+\exercise{14.2.A}
+\begin{solution}
+Quasicoherence is local on the scheme.  On any open set where a locally
+free sheaf $\F$ is free, $\F|_U\cong \OO_U^{\oplus I}$, which is
+quasicoherent because on affines it is associated to the free module
+$A^{\oplus I}$.  Hence $\F$ is quasicoherent.
+\end{solution}
+
+\exercise{14.2.B}
+\begin{solution}
+In Exercise 6.1.B(b) one has a quasicoherent sheaf whose rank is not
+locally constant; for instance on $\A^1_k$ the sheaf associated to
+$k[t]/(t)$ has one-dimensional fiber at the origin and zero fiber at the
+generic point and at every closed point different from the origin.  A
+locally free sheaf has locally constant rank.  Therefore this
+quasicoherent sheaf is not locally free.
+\end{solution}
+
+\exercise{14.2.C}
+\begin{solution}
+Let $\F$ be a rank $n$ locally free sheaf on $\A^1_k=\Spec k[t]$.  By
+Exercise 14.2.A, $\F=\widetilde M$ for a $k[t]$-module $M$.  Since $\F$ is
+finite rank locally free, it is finite type, so $M$ is finitely generated.
+The module $M$ is projective because $\widetilde M$ is locally free, hence
+torsion-free.  Over the PID $k[t]$, a finitely generated torsion-free
+module is free.  Its rank is $n$, so $M\cong k[t]^{\oplus n}$ and
+$\F\cong \OO_{\A^1}^{\oplus n}$.
+\end{solution}
+
+\exercise{14.2.D}
+\begin{solution}
+For an open set $U$ on which $\F|_U\cong \OO_U^{\oplus r}$, write
+$s|_U=(f_1,\dots,f_r)$.  Define $V(s)\cap U$ to be the closed subscheme
+cut out by the ideal sheaf $(f_1,\dots,f_r)\subset\OO_U$.  If another
+trivialization is used, the new column vector is obtained from the old one
+by multiplication by an invertible matrix; the generated ideal is unchanged.
+Thus these local closed subschemes agree on overlaps and glue.
+
+Equivalently, $V(s)$ is the largest closed subscheme $i:Z\hookrightarrow X$
+such that the pullback section $i^*s$ is zero: locally this says exactly
+that all $f_i$ vanish in $\OO_Z$.
+\end{solution}
+
+\exercise{14.2.E}
+\begin{solution}
+Let $U=X\setminus Z$, where $Z$ has codimension at least $2$, and let
+$s\in\Gamma(U,\F|_U)$.  Choose an open cover trivializing
+$\F\cong\OO_X^{\oplus r}$.  On each trivializing open $V$, the section is
+an $r$-tuple of regular functions on $V\cap U$.  Since $X$ is locally
+Noetherian normal, Algebraic Hartogs extends each component uniquely to
+$V$.  The extensions agree on overlaps because they agree on
+$V\cap V'\cap U$, which is dense in the normal local situation and the
+extension is unique.  Hence they glue to a unique section of $\F$ on $X$.
+\end{solution}
+
+\exercise{14.2.F}
+\begin{solution}
+The assertion is local.  On a trivializing open set for the invertible
+sheaf, the rational section is a rational function.  Having no poles means
+that this rational function has nonnegative valuation at every codimension
+$1$ point.  By Exercise 13.5.I, equivalently by Algebraic Hartogs for
+normal locally Noetherian schemes, such a rational function is regular.
+Thus the original rational section is regular in each trivialization, and
+therefore globally.
+\end{solution}
+
+\exercise{14.2.G}
+\begin{solution}
+(a) On $U=\Spec A$, write the sequence as
+\[
+0\to A^{\oplus a}\to M\to A^{\oplus b}\to0.
+\]
+Since $A^{\oplus b}$ is free, choose lifts in $M$ of its standard basis.
+These lifts split the surjection, so
+$M\cong A^{\oplus a}\oplus A^{\oplus b}$ compatibly with the sequence.
+Hence $\F|_U$ is free and the sequence is the tautological one after
+choosing such a splitting.
+
+(b) On overlaps, the change of trivialization of $\F$ must preserve the
+subsheaf $\F'$ and induce the change of trivialization of $\F''$ on the
+quotient.  In bases adapted to the exact sequence, its matrix therefore has
+the block form
+\[
+\begin{pmatrix}
+T'_{ij} & *\\
+0 & T''_{ij}
+\end{pmatrix},
+\]
+where $T'_{ij}$ and $T''_{ij}$ are the transition matrices of $\F'$ and
+$\F''$.
+\end{solution}
+
+\exercise{14.2.H}
+\begin{solution}
+(a) The problem is local on $X$, so write the sequence on $\Spec A$ as
+\[
+0\to K\to A^{\oplus m}\xrightarrow{M} A^{\oplus n}\to0.
+\]
+Surjectivity implies that at every point some $n\times n$ minor of $M$ is
+nonzero in the residue field, hence invertible on a distinguished
+neighborhood.  On such a neighborhood, after permuting columns and applying
+an invertible change of basis in the source, $M$ becomes
+$(I_n\;0)$.  Then $K\cong A^{\oplus(m-n)}$.  These neighborhoods cover
+$X$, so $\F'$ is locally free.
+
+(b) On $\A^1_k=\Spec k[t]$, the exact sequence
+\[
+0\to tk[t]\to k[t]\to k[t]/(t)\to0
+\]
+has first two terms free of rank $1$ because $tk[t]\cong k[t]$, but the
+cokernel is supported only at the origin, so it is not locally free.
+\end{solution}
+
+\exercise{14.2.I}
+\begin{solution}
+(a) Locally the given sequence is
+$0\to A^{\oplus a}\to A^{\oplus(a+b)}\to A^{\oplus b}\to0$ by
+Exercise 14.2.G.  Dualizing gives
+$0\to (A^{\oplus b})^\vee\to(A^{\oplus(a+b)})^\vee\to
+(A^{\oplus a})^\vee\to0$, again exact and free.  These local sequences
+glue to
+\[
+0\to\F''^\vee\to\F^\vee\to\F'^\vee\to0.
+\]
+
+(b) Let $K_i=\ker(\F_i\to\F_{i-1})$ for $i\ge1$, with $K_0=\F_0$.  The
+given exact complex breaks into short exact sequences
+$0\to K_i\to\F_i\to K_{i-1}\to0$.  By repeated use of Exercise 14.2.H(a),
+the $K_i$ are finite rank locally free.  Dualizing each short exact
+sequence by part (a) gives
+$0\to K_{i-1}^\vee\to\F_i^\vee\to K_i^\vee\to0$, which splice to the
+claimed exact dual complex.
+\end{solution}
+
+\exercise{14.2.J}
+\begin{solution}
+If $\varphi$ is locally the standard rank $a$ map
+\[
+\OO_U^{\oplus(a+b)}\twoheadrightarrow \OO_U^{\oplus a}
+\hookrightarrow \OO_U^{\oplus(a+c)},
+\]
+then its cokernel is locally $\OO_U^{\oplus c}$.
+
+Conversely, suppose $\coker\varphi$ is locally free of rank $c$.  Locally
+we have a short exact sequence
+\[
+0\to\im\varphi\to \F\to\coker\varphi\to0.
+\]
+Exercise 14.2.H(a) makes $\im\varphi$ locally free of rank $a$.  The
+surjection $\mathcal E\to\im\varphi$ has locally free target, so locally splits,
+and its kernel is locally free by Exercise 14.2.H(a).  Choosing bases
+adapted to these two split sequences puts $\varphi$ in the standard rank
+$a$ form.  Thus $\varphi$ is a rank $a$ map of vector bundles.
+\end{solution}
+
+\exercise{14.2.K}
+\begin{solution}
+The question is local near $p$, so write $\varphi:A^m\to A^n$ over the local
+ring \((A,\mathfrak m,\kappa)\). The natural map
+\[
+(\ker\varphi)\otimes_A\kappa\to\ker(\varphi\otimes\kappa)
+\]
+need not be injective in general; the exercise asks precisely when it is
+surjective.
+
+If $\varphi$ is a map of vector bundles near $p$, it is locally equivalent
+to projection onto $a$ summands followed by inclusion, and the assertion is
+immediate.
+
+Conversely, assume the map on kernels is surjective. Choose elements
+\(e_1,\ldots,e_b\in\ker\varphi\) whose images form a basis of
+\(\ker(\varphi|_p)\). Extend them to a basis of \(\mathcal E_p\), and shrink so
+that they are part of a basis of \(\mathcal E\) on a neighborhood of \(p\). Then
+\[
+\mathcal E\simeq K\oplus E'
+\]
+with \(K\subset\ker\varphi\) free of rank \(b=\dim\ker(\varphi|_p)\). The induced
+map \(E'\to\mathcal F\) has injective fiber at \(p\). After shrinking, some
+\(a\times a\) minor, where \(a=\operatorname{rank}E'\), is invertible, so its image is
+a rank \(a\) direct summand of \(\mathcal F\). In bases adapted to
+\(\mathcal E=K\oplus E'\) and to this direct summand of \(\mathcal F\), the map is
+projection away from \(K\) followed by inclusion. Thus \(\varphi\) is a map of
+vector bundles near \(p\).
+\end{solution}
+
+\exercise{14.2.L}
+\begin{solution}
+The constructions commute with restriction, so reduce to
+$\F\cong\OO_X^{\oplus m}$.  Then
+$T^n\F\cong \OO_X^{\oplus m^n}$, with basis all words of length $n$ in
+$m$ letters.  The symmetric power $\Sym^n\F$ is free with basis the
+monomials of total degree $n$ in $m$ variables, hence rank
+$\binom{m+n-1}{n}$.  The exterior power $\bigwedge^n\F$ is free with basis
+$e_{i_1}\wedge\cdots\wedge e_{i_n}$ for $1\le i_1<\cdots<i_n\le m$,
+hence rank $\binom mn$ for $0\le n\le m$ and $0$ for $n>m$.
+\end{solution}
+
+\exercise{14.2.M}
+\begin{solution}
+Work locally where the sequence is identified with
+$0\to A^{\oplus p}\to A^{\oplus(p+q)}\to A^{\oplus q}\to0$.  Let $G^i$
+be the submodule of $\Sym^r(A^{p+q})$ spanned by monomials containing at
+least $i$ factors from $A^p$.  This gives
+\[
+\Sym^r F=G^0\supseteq G^1\supseteq\cdots\supseteq G^{r+1}=0.
+\]
+The quotient $G^i/G^{i+1}$ remembers exactly the terms with $i$ factors
+from $F'$ and $r-i$ factors from $F''$, so it is
+\[
+\Sym^i F'\otimes \Sym^{r-i}F''.
+\]
+The construction is intrinsic: $G^i$ is the image of
+\[
+\bigoplus_{j\ge i} \Sym^jF'\otimes \Sym^{r-j}F\to \Sym^rF,
+\]
+so the local filtrations agree on overlaps and glue.
+\end{solution}
+
+\exercise{14.2.N}
+\begin{solution}
+As in the symmetric case, work locally with
+$F\cong F'\oplus F''$.  Define $G^i\subseteq\bigwedge^rF$ to be generated
+by wedges having at least $i$ entries from $F'$.  Equivalently it is the
+image of
+\[
+\bigoplus_{j\ge i}\bigwedge^jF'\otimes\bigwedge^{r-j}F\to\bigwedge^rF.
+\]
+Then $G^i/G^{i+1}$ consists of wedges with exactly $i$ entries from $F'$
+and $r-i$ entries from $F''$, hence is canonically
+\[
+\bigwedge^iF'\otimes\bigwedge^{r-i}F''.
+\]
+For $r=\operatorname{rank}F$, all subquotients vanish except
+$i=\operatorname{rank}F'$, giving
+\[
+\det F\cong \det F'\otimes\det F''.
+\]
+\end{solution}
+
+\exercise{14.2.O}
+\begin{solution}
+The map is wedge product:
+\[
+\bigwedge^r\F\times\bigwedge^{n-r}\F\to\bigwedge^n\F,\qquad
+(\alpha,\beta)\mapsto\alpha\wedge\beta.
+\]
+It induces
+\[
+\bigwedge^r\F\to
+\Hom\!\left(\bigwedge^{n-r}\F,\bigwedge^n\F\right)
+\cong\left(\bigwedge^{n-r}\F\right)^\vee\otimes\bigwedge^n\F.
+\]
+Locally for a basis $e_1,\dots,e_n$, the basis element
+$e_{i_1}\wedge\cdots\wedge e_{i_r}$ pairs nontrivially with exactly the
+complementary wedge, up to the sign of the corresponding permutation.
+Thus the displayed map is locally an isomorphism, hence globally an
+isomorphism.
+\end{solution}
+
+\exercise{14.2.P}
+\begin{solution}
+Break the exact sequence into short exact sequences by setting
+$K_i=\ker(\F_i\to\F_{i+1})$ and using
+$0\to K_i\to\F_i\to K_{i+1}\to0$ with the evident indexing.  By
+Exercise 14.2.H(a), all $K_i$ are finite rank locally free.  For each
+short exact sequence, Exercise 14.2.N gives
+\[
+\det\F_i\cong \det K_i\otimes\det K_{i+1}.
+\]
+Multiplying these identities with alternating signs makes all determinant
+factors $\det K_i$ cancel, leaving the trivial line bundle.  This is
+precisely
+\[
+\det(\F_1)\otimes\det(\F_2)^\vee\otimes\det(\F_3)\otimes\cdots
+\otimes \det(\F_n)^{(-1)^{n+1}}\cong\OO_X .
+\]
+\end{solution}
+
+\exercise{14.2.Q}
+\begin{solution}
+For every affine open $U=\Spec A$ with $\F|_U=\widetilde M$, define
+\[
+(T^n\F)|_U=\widetilde{T_A^nM},\qquad
+(\Sym^n\F)|_U=\widetilde{\Sym_A^nM},\qquad
+\left(\bigwedge^n\F\right)|_U=\widetilde{\bigwedge_A^nM}.
+\]
+If $D(f)\subset U$, localization gives canonical identifications
+$T_A^n(M)_f\cong T_{A_f}^n(M_f)$, and similarly for symmetric and exterior
+powers because these are quotients of tensor powers by relations that
+localize.  Hence the affine constructions are compatible with restriction
+to distinguished opens.  By the affine characterization of
+quasicoherent sheaves, they glue to quasicoherent sheaves on $X$.
+\end{solution}
+
+\exercise{14.3.A}
+\begin{solution}
+(a) The assertion is local.  On an open $U$ choose a finite presentation
+\[
+\OO_U^{\oplus m}\to\OO_U^{\oplus n}\to\F|_U\to0.
+\]
+Applying $\Hom(-,\G|_U)$ gives an exact sequence
+\[
+0\to\Hom(\F,\G)|_U\to \G|_U^{\oplus n}\to \G|_U^{\oplus m}.
+\]
+The kernel of a morphism of quasicoherent sheaves is quasicoherent, so
+$\Hom(\F,\G)$ is quasicoherent.
+
+(b) If $\G$ is coherent, the two finite direct sums of $\G|_U$ are
+coherent, and kernels of maps of coherent sheaves are coherent.  Thus
+$\Hom(\F,\G)$ is coherent.
+
+(c) The sheaf Hom functor is left-exact in its second argument and
+contravariantly left-exact in its first by the usual kernel-cokernel
+description on sections.  Parts (a) and (b) show that, under the stated
+finite presentation hypotheses, these functors land in the advertised
+categories.
+\end{solution}
+
+\exercise{14.3.B}
+\begin{solution}
+The question is local, so assume $X=\Spec A$, $\Hh=\widetilde{A^{\oplus I}}$,
+and the sequence corresponds to
+\[
+0\to M\to N\to A^{\oplus I}\to0.
+\]
+The surjection splits by lifting each standard basis vector of the free
+module $A^{\oplus I}$ to $N$.  Thus $N\cong M\oplus A^{\oplus I}$
+compatibly with the sequence.  Applying $\Hom_A(-,E)$ gives
+\[
+0\to \Hom_A(A^{\oplus I},E)\to \Hom_A(N,E)\to \Hom_A(M,E)\to0,
+\]
+which sheafifies to the desired exact sequence.  If the sheaves are
+coherent and $\Hh$ is locally free, Exercise 14.3.A makes the duals
+coherent.
+\end{solution}
+
+\exercise{14.3.C}
+\begin{solution}
+(a) The assertion is local on affine opens.  If
+$X=\Spec A$ and $\F=\widetilde M$ with $M$ finitely generated, then
+\[
+\operatorname{Supp}\F=\{\mathfrak p:M_\mathfrak p\ne0\}
+=V(\operatorname{Ann}M),
+\]
+using finite generation.  Hence the support is closed.
+
+(b) Let $A=\mathbb C[t]$ and
+$M=\bigoplus_{a\in\mathbb C} A/(t-a)$.  Then
+$\operatorname{Supp}\widetilde M$ is the set of all closed points of
+$\A^1_\mathbb C$.  It does not contain the generic point, but its closure
+is all of $\A^1_\mathbb C$.  Thus the support is not closed.  The direct
+sum is essential: localization at the generic point kills every summand.
+\end{solution}
+
+\exercise{14.3.D}
+\begin{solution}
+Shrink $U$ to an affine open $\Spec A$ containing $p$, and write
+$\F|_{\Spec A}=\widetilde M$.  The sections $a_i$ define a map
+$A^{\oplus n}\to M$ with cokernel $C$.  The hypothesis says
+$C\otimes_A\kappa(p)=0$.  Since $M$ is finite type, after shrinking the
+$a_i$ may be taken together with finitely many local generators, so $C$ is
+finite type near $p$.  Nakayama gives $C_p=0$, hence there is
+$f\notin p$ such that $C_f=0$.  On $D(f)$ the $a_i$ generate
+$M_f=\F(D(f))$, and therefore generate every stalk and every fiber over
+$D(f)$.  If $\F|p=0$, take $n=0$.
+\end{solution}
+
+\exercise{14.3.E}
+\begin{solution}
+Let $F_p$ be free of rank $n$.  Choose sections $s_1,\dots,s_n$ over an
+open neighborhood of $p$ whose germs form a basis of $F_p$.  By
+Exercise 14.3.D, after shrinking to an open $Y$, these sections generate
+$F|_Y$, giving a surjection
+\[
+\OO_Y^{\oplus n}\twoheadrightarrow F|_Y.
+\]
+Let $K$ be its kernel.  Since $F$ is finitely presented, $K$ is finite type
+after shrinking.  The map on stalks at $p$ is an isomorphism, so $K_p=0$.
+By Exercise 14.3.C, $\operatorname{Supp}K$ is closed in a further affine
+neighborhood and does not contain $p$.  Removing it, the surjection becomes
+an isomorphism.  Thus $F$ is locally free near $p$.  The final equivalence
+follows by applying this at every point; the converse is immediate.
+\end{solution}
+
+\exercise{14.3.F}
+\begin{solution}
+(a) At every point of a regular curve, the local ring is either a field or
+a discrete valuation ring.  A coherent sheaf has finitely generated stalks,
+and a finitely generated torsion-free module over a DVR is free.  By
+Exercise 14.3.E, the sheaf is locally free.
+
+(b) The support of a torsion coherent sheaf is closed.  It does not contain
+the generic point of the integral curve, so it is a proper closed subset.
+On a quasicompact curve, a proper closed subset is a finite set of closed
+points.
+
+(c) Let $\F_{\mathrm{tors}}$ be the subsheaf of local torsion sections; on
+affines this is the torsion submodule.  The quotient
+$\F_{\mathrm{lf}}=\F/\F_{\mathrm{tors}}$ is torsion-free and coherent,
+hence locally free by (a).  This gives the canonical exact sequence
+\[
+0\to \F_{\mathrm{tors}}\to\F\to\F_{\mathrm{lf}}\to0.
+\]
+\end{solution}
+
+\exercise{14.3.G}
+\begin{solution}
+Let $A=k[t]$ and $M=A/(t)$.  At the generic point $(0)$,
+$M_{(0)}=0$, so the rank is $0$.  At a closed point $(t-a)$ with
+$a\ne0$, $t$ is invertible in $A_{(t-a)}$, so again $M_{(t-a)}=0$ and the
+rank is $0$.  At the origin $(t)$,
+\[
+M_{(t)}\otimes_{A_{(t)}}k\cong k,
+\]
+so the rank is $1$.
+\end{solution}
+
+\exercise{14.3.H}
+\begin{solution}
+At a point $p$, fiber commutes with direct sums and tensor products:
+\[
+(\F\oplus\G)|_p\cong \F|_p\oplus\G|_p,\qquad
+(\F\otimes\G)|_p\cong \F|_p\otimes_{\kappa(p)}\G|_p.
+\]
+Taking dimensions over $\kappa(p)$ gives
+\[
+\operatorname{rank}_p(\F\oplus\G)=\operatorname{rank}_p\F+
+\operatorname{rank}_p\G
+\]
+and
+\[
+\operatorname{rank}_p(\F\otimes\G)=
+(\operatorname{rank}_p\F)(\operatorname{rank}_p\G).
+\]
+\end{solution}
+
+\exercise{14.3.I}
+\begin{solution}
+Let $\eta$ be the generic point of the integral scheme.  Localizing the
+exact sequence at $\eta$ gives an exact sequence of finite-dimensional
+$K(X)$-vector spaces
+\[
+0\to\F_\eta\to\G_\eta\to\Hh_\eta\to0.
+\]
+Taking dimensions over $K(X)$ gives
+$\operatorname{rank}\G=\operatorname{rank}\F+\operatorname{rank}\Hh$, i.e.
+$\operatorname{rank}\F-\operatorname{rank}\G+\operatorname{rank}\Hh=0$.
+\end{solution}
+
+\exercise{14.3.J}
+\begin{solution}
+For upper semicontinuity it suffices to show that
+$\{q:\operatorname{rank}_q\F\le n\}$ is open.  If
+$\operatorname{rank}_p\F\le n$, choose $n$ elements of $\F|_p$ spanning
+the fiber.  Lift them to sections near $p$.  By Geometric Nakayama,
+Exercise 14.3.D, after shrinking they generate $\F$ on a neighborhood of
+$p$.  Hence every fiber on that neighborhood is generated by $n$ elements,
+so has dimension at most $n$.
+\end{solution}
+
+\exercise{14.3.K}
+\begin{solution}
+(a) Let $p\in X$ and $n=\operatorname{rank}_p\F$.  By
+Exercise 14.3.D, after replacing a neighborhood of $p$ by an affine
+$\Spec A$, there is a surjection
+\[
+\varphi:A^{\oplus n}\twoheadrightarrow M
+\]
+corresponding to $\F$.  If $\ker\varphi\ne0$, choose
+$r=(r_1,\dots,r_n)\in\ker\varphi$ with some $r_i\ne0$.  Since $A$ is
+reduced, there is a prime $\mathfrak q$ not containing $r_i$.  Over
+$A_\mathfrak q$, the relation expresses the $i$th generator in terms of
+the others, so the fiber at $\mathfrak q$ is generated by fewer than $n$
+elements, contradicting constant rank.  Thus $\varphi$ is an isomorphism.
+
+(b) On each irreducible component, the generic rank is finite.  By upper
+semicontinuity, the locus where the rank equals this generic value is a
+dense open subset of that component.  Intersecting these opens over the
+finitely many components of an affine neighborhood gives a dense open on
+which the rank is locally constant.  Part (a) makes $\F$ locally free
+there.
+
+(c) Let $A=k[\epsilon]/(\epsilon^2)$ and $M=k=A/(\epsilon)$.  The scheme
+has one point, so the fiber rank is constantly $1$.  But $M$ is not a free
+$A$-module, so the corresponding sheaf is not locally free.
+\end{solution}
+
+\exercise{14.3.L}
+\begin{solution}
+If $\varphi$ is a rank $a$ map of vector bundles, its standard local form
+shows that every fiber map has rank $a$.
+
+Conversely, suppose every fiber map has rank $a$.  By Exercise 14.2.J it
+is enough to show that $\coker\varphi$ is locally free of the expected
+rank.  The fiber of $\coker\varphi$ at $p$ is the cokernel of
+$\varphi|_p$, hence has dimension $\operatorname{rank}\F-a$, independent
+of $p$.  Since $X$ is reduced and $\coker\varphi$ is finite type,
+Exercise 14.3.K(a) implies that $\coker\varphi$ is locally free.  Thus
+$\varphi$ is a rank $a$ map of vector bundles.
+\end{solution}
+
+\exercise{14.3.M}
+\begin{solution}
+Let $p\in Y$.  Affine-locally write $Y=\Spec B$, $X=\Spec A$ with $A$ a
+finite $B$-algebra and $p=\mathfrak p$.  The fiber is
+\[
+X\times_Y\Spec\kappa(p)=\Spec(A\otimes_B\kappa(p)).
+\]
+By definition, the degree at $p$ is
+\[
+\dim_{\kappa(p)}\left((\pi_*\OO_X)_p\otimes_{\OO_{Y,p}}\kappa(p)\right)
+=\dim_{\kappa(p)}(A\otimes_B\kappa(p)),
+\]
+which is the dimension of the ring of functions on the scheme-theoretic
+fiber.  This vector space is zero exactly when the fiber ring is zero,
+equivalently when the fiber is empty.
+\end{solution}
+
+\exercise{14.4.A}
+\begin{solution}
+Let $\pi$ correspond to $B\to A$.  For a distinguished open $D(f)\subset
+\Spec B$,
+\[
+(\pi_*\widetilde M)(D(f))
+=\widetilde M(\pi^{-1}D(f))
+=\widetilde M(D(fA))
+=M_f,
+\]
+where $M_f$ is $M$ localized as a $B$-module.  This is exactly
+$\widetilde{M_B}(D(f))$.  The identifications are compatible with
+restriction to smaller distinguished opens, so
+$\pi_*\widetilde M\cong\widetilde{M_B}$.
+\end{solution}
+
+\exercise{14.4.B}
+\begin{solution}
+Exactness can be checked on an affine open cover of $Y$.  If
+$V=\Spec B\subset Y$, then $\pi^{-1}V=\Spec A$ is affine because $\pi$ is
+affine.  A short exact sequence of quasicoherent sheaves on $\pi^{-1}V$
+corresponds to a short exact sequence of $A$-modules.  By Exercise 14.4.A,
+pushforward to $V$ is restriction of scalars from $A$-modules to
+$B$-modules, which is exact.  Hence $\pi_*$ is exact on quasicoherent
+sheaves.
+\end{solution}
+
+\exercise{14.4.C}
+\begin{solution}
+The assertion is local on $Y$, so assume $Y=\Spec A$.  Since $\pi$ is
+quasicompact and quasiseparated, $X$ is qcqs.  For $f\in A$, the Qcqs
+Lemma applied to the quasicoherent sheaf $\F$ gives
+\[
+\Gamma(\pi^{-1}D(f),\F)\cong \Gamma(X,\F)_f.
+\]
+Thus the restriction of $\pi_*\F$ to each distinguished open $D(f)$ has
+sections obtained by localizing the $A$-module $\Gamma(X,\F)$.  By the
+affine criterion for quasicoherence,
+\[
+\pi_*\F\cong \widetilde{\Gamma(X,\F)}
+\]
+on $\Spec A$.  Hence $\pi_*\F$ is quasicoherent.
+\end{solution}
+
+\exercise{14.4.D}
+\begin{solution}
+A finite morphism is affine, so locally write
+$Y=\Spec B$ and $X=\Spec A$ with $A$ a finite $B$-algebra.  Since $Y$ is
+locally Noetherian, $B$ is Noetherian.  First
+$\pi_*\OO_X\cong\widetilde{A_B}$, and $A$ is a finite $B$-module, so this
+is coherent.  If $\F$ is coherent on $X$, then on $\Spec A$ it corresponds
+to a finite $A$-module $M$.  Since $A$ is finite over $B$, $M$ is also a
+finite $B$-module.  Exercise 14.4.A gives
+$\pi_*\F\cong\widetilde{M_B}$, coherent on $Y$.
+\end{solution}
+
+\exercise{14.5.A}
+\begin{solution}
+Let $Y=\Spec B$, let $\G=\widetilde N$, and let $\F$ be an $\OO_X$-module.
+For an affine open $U=\Spec A\subset X$ mapping into $Y$, the construction
+of $\pi^*\G$ has sections $N\otimes_B A$.  A map
+$\pi^*\G\to\F$ is therefore locally the same as compatible $A$-linear maps
+$N\otimes_B A\to\F(U)$.  By the tensor-Hom adjunction for modules, these
+are the same as compatible $B$-linear maps $N\to\F(U)$.
+Compatibility over all affine opens is exactly a map
+$\G\to\pi_*\F$.  This gives the required functorial bijection
+\[
+\Hom_{\OO_X}(\pi^*\G,\F)\cong \Hom_{\OO_Y}(\G,\pi_*\F).
+\]
+\end{solution}
+
+\exercise{14.5.B}
+\begin{solution}
+For an $\OO_U$-module $E$, a morphism $\F|_U\to E$ gives by adjunction for
+restriction and extension by direct image a morphism
+\[
+\F\to i_*E
+\]
+by restricting $\F$ to $U$ and then applying the given map.  Conversely,
+any map $\F\to i_*E$ restricts on $U$ to a map
+$\F|_U\to (i_*E)|_U=E$.  These two constructions are inverse because
+$i^{-1}i_*E\cong E$ for an open embedding.  The construction is plainly
+functorial in $E$.
+\end{solution}
+
+\exercise{14.5.C}
+\begin{solution}
+For an $\OO_X$-module $\F$, a map
+\[
+\pi^{-1}\G\otimes_{\pi^{-1}\OO_Y}\OO_X\to\F
+\]
+of $\OO_X$-modules is the same as a
+$\pi^{-1}\OO_Y$-linear map $\pi^{-1}\G\to\F$, where $\F$ is viewed as a
+$\pi^{-1}\OO_Y$-module through $\pi^{-1}\OO_Y\to\OO_X$.  By the adjunction
+between $\pi^{-1}$ and $\pi_*$ for sheaves of abelian groups, such maps
+are the same as $\OO_Y$-linear maps
+\[
+\G\to\pi_*\F.
+\]
+These bijections are natural in $\F$, so the explicit construction
+satisfies the universal property.
+\end{solution}
+
+\exercise{14.5.D}
+\begin{solution}
+The pullback constructed as
+$\pi^{-1}\G\otimes_{\pi^{-1}\OO_Y}\OO_X$ is functorial on all
+$\OO_Y$-modules.  It remains to see that it preserves quasicoherence.  This
+is local on $Y$ and $X$.  If $\Spec A\subset X$ maps into
+$\Spec B\subset Y$ and $\G|_{\Spec B}=\widetilde N$, then the affine
+description gives
+\[
+(\pi^*\G)|_{\Spec A}\cong \widetilde{N\otimes_B A}.
+\]
+Thus $\pi^*\G$ is quasicoherent.  Hence $\pi^*$ restricts to a covariant
+functor $\operatorname{QCoh}Y\to\operatorname{QCoh}X$.
+\end{solution}
+
+\exercise{14.5.E}
+\begin{solution}
+Given an exact sequence
+$\G'\to\G\to\G''\to0$ of quasicoherent sheaves on $Y$, restrict to affine
+opens $\Spec B\subset Y$ and $\Spec A\subset X$ mapping into them.  The
+sequence corresponds to a right-exact sequence of $B$-modules
+$N'\to N\to N''\to0$.  Pullback corresponds on $\Spec A$ to tensoring with
+$A$:
+\[
+N'\otimes_B A\to N\otimes_B A\to N''\otimes_B A\to0,
+\]
+which is right-exact.  Therefore $\pi^*$ is right-exact.
+\end{solution}
+
+\exercise{14.5.F}
+\begin{solution}
+The question is local on $Y$.  If $\G$ is finite type, locally there is a
+surjection $\OO_Y^{\oplus n}\to\G\to0$.  Applying the right-exact functor
+$\pi^*$ gives
+\[
+\OO_X^{\oplus n}\to\pi^*\G\to0,
+\]
+so $\pi^*\G$ is finite type.
+
+If $\G$ is finitely presented, locally there is a presentation
+\[
+\OO_Y^{\oplus m}\to\OO_Y^{\oplus n}\to\G\to0.
+\]
+Pulling back gives
+\[
+\OO_X^{\oplus m}\to\OO_X^{\oplus n}\to\pi^*\G\to0,
+\]
+so $\pi^*\G$ is finitely presented.
+\end{solution}
+
+\exercise{14.5.G}
+\begin{solution}
+Using the explicit construction,
+\[
+\xi^*\pi^*\G
+=\xi^{-1}\!\left(\pi^{-1}\G\otimes_{\pi^{-1}\OO_Y}\OO_X\right)
+\otimes_{\xi^{-1}\OO_X}\OO_W.
+\]
+Since inverse image commutes with tensor products, this is canonically
+\[
+(\pi\circ\xi)^{-1}\G
+\otimes_{(\pi\circ\xi)^{-1}\OO_Y}\xi^{-1}\OO_X
+\otimes_{\xi^{-1}\OO_X}\OO_W
+\cong
+(\pi\circ\xi)^{-1}\G\otimes_{(\pi\circ\xi)^{-1}\OO_Y}\OO_W
+=(\pi\circ\xi)^*\G.
+\]
+\end{solution}
+
+\exercise{14.5.H}
+\begin{solution}
+(a) Work on affine neighborhoods $\Spec A\subset X$ and
+$\Spec B\subset Y$ with $\pi(\Spec A)\subset\Spec B$, and write
+$\G|_{\Spec B}=\widetilde N$.  If $p$ corresponds to $\mathfrak p\subset A$
+and $q$ to $\mathfrak q\subset B$, then
+\[
+(\pi^*\G)_p\cong (N\otimes_B A)_\mathfrak p
+\cong N_\mathfrak q\otimes_{B_\mathfrak q} A_\mathfrak p
+\cong \G_q\otimes_{\OO_{Y,q}}\OO_{X,p}.
+\]
+
+(b) Tensor (a) over $\OO_{X,p}$ with $\kappa(p)$.  Since
+\[
+\G_q\otimes_{\OO_{Y,q}}\kappa(p)
+\cong(\G_q\otimes_{\OO_{Y,q}}\kappa(q))\otimes_{\kappa(q)}\kappa(p),
+\]
+we get
+\[
+(\pi^*\G)|_p\cong \G|_q\otimes_{\kappa(q)}\kappa(p).
+\]
+\end{solution}
+
+\exercise{14.5.I}
+\begin{solution}
+On affine opens $\Spec A\subset X$ mapping into $\Spec B\subset Y$, write
+$\G=\widetilde M$ and $\G'=\widetilde N$.  Then
+\[
+\pi^*(\G\otimes_{\OO_Y}\G')|_{\Spec A}
+\cong \widetilde{(M\otimes_B N)\otimes_B A}.
+\]
+The natural associativity map identifies this module with
+\[
+(M\otimes_B A)\otimes_A(N\otimes_B A),
+\]
+which corresponds to
+$(\pi^*\G\otimes_{\OO_X}\pi^*\G')|_{\Spec A}$.  These affine
+identifications are canonical and glue.
+\end{solution}
+
+\exercise{14.5.J}
+\begin{solution}
+The exact sequence corresponds to
+\[
+0\to tk[t]\to k[t]\to k\to0.
+\]
+Restricting to the origin is pullback along $k[t]\to k$, i.e. tensoring
+with $k$.  This gives
+\[
+tk[t]\otimes_{k[t]}k\to k[t]\otimes_{k[t]}k\to k\otimes_{k[t]}k\to0.
+\]
+Under $tk[t]\cong k[t]$, the first map becomes multiplication by $t$
+followed by reduction modulo $t$, hence is the zero map $k\to k$.  Thus
+the pulled-back sequence begins
+\[
+k\xrightarrow{0}k\to k\to0,
+\]
+which is not left-exact.
+\end{solution}
+
+\exercise{14.5.K}
+\begin{solution}
+Start with $\psi^*\pi_*\F$ on $Y'$.  By adjunction for
+$(\pi'^*,\pi'_*)$, a map
+\[
+\psi^*\pi_*\F\to\pi'_*(\psi')^*\F
+\]
+is equivalent to a map
+\[
+\pi'^*\psi^*\pi_*\F\to(\psi')^*\F
+\]
+on $X'$.  Using functoriality of pullback and commutativity of the square,
+the source is canonically $(\psi')^*\pi^*\pi_*\F$.  Apply $(\psi')^*$ to
+the counit map $\pi^*\pi_*\F\to\F$.  The adjoint of the resulting map is
+the required push-pull morphism.  It is functorial in $\F$ because it is
+constructed only from functorial pullback isomorphisms and the adjunction
+counit.
+\end{solution}
+
+\exercise{14.5.L}
+\begin{solution}
+(a) The counit $\pi^*\pi_*\F\to\F$, tensored with $\pi^*\G$, gives
+\[
+\pi^*(\pi_*\F\otimes\G)\cong\pi^*\pi_*\F\otimes\pi^*\G
+\to \F\otimes\pi^*\G.
+\]
+Adjunction yields
+\[
+(\pi_*\F)\otimes\G\to\pi_*(\F\otimes\pi^*\G).
+\]
+
+(b) The claim is local on $Y$.  If $\G\cong\OO_Y^{\oplus r}$, the map is
+\[
+(\pi_*\F)^{\oplus r}\to\pi_*(\F^{\oplus r}),
+\]
+which is the evident isomorphism.  Since locally free sheaves are locally
+free on an open cover, the result glues.
+
+(c) If $\pi$ is affine, work over $Y=\Spec B$, $X=\Spec A$, with
+$\F=\widetilde M$ and $\G=\widetilde N$.  The map becomes the standard
+isomorphism of $B$-modules
+\[
+M_B\otimes_B N\;\xrightarrow{\sim}\;(M\otimes_A(A\otimes_B N))_B,
+\qquad m\otimes n\mapsto m\otimes(1\otimes n).
+\]
+\end{solution}
+
+\exercise{14.6.A}
+\begin{solution}
+Choose a homogeneous $f\notin\mathfrak p$ of positive degree.  On the
+distinguished open $D(f)$, the sheaf is associated to the
+$((S_\bullet)_f)_0$-module $((M_\bullet)_f)_0$.  The stalk at
+$[\mathfrak p]$ is therefore
+\[
+\left(((M_\bullet)_f)_0\right)_{\mathfrak p}
+\]
+where the localization is at the corresponding prime of
+$((S_\bullet)_f)_0$.  Localizing homogeneous fractions further at all
+homogeneous elements outside $\mathfrak p$ gives exactly
+$((M_\bullet)_\mathfrak p)_0$.  The identification is independent of
+$f$ and is compatible on smaller distinguished opens.
+\end{solution}
+
+\exercise{14.6.B}
+\begin{solution}
+Exactness may be checked on the standard affine opens $D(f)$ with $f$
+homogeneous of positive degree.  On such an open, the functor sends a
+graded module $M_\bullet$ to the module $((M_\bullet)_f)_0$.  Localization
+is exact, and taking the degree-zero part of a graded exact sequence is
+exact because exactness holds degree by degree.  Hence the associated
+sequence of sheaves is exact.
+\end{solution}
+
+\exercise{14.6.C}
+\begin{solution}
+For a relevant homogeneous prime $\mathfrak p$, every element of
+$((M_\bullet)_\mathfrak p)_0$ can be written as $m/s$ with $m$ and $s$
+homogeneous of the same sufficiently large degree after multiplying
+numerator and denominator by a homogeneous element outside $\mathfrak p$
+of positive degree.  Thus the stalks of $\widetilde M_\bullet$ depend only
+on the graded pieces in all sufficiently high degrees.  If
+$M_\bullet$ and $M'_\bullet$ agree in high degree, their stalks are
+canonically identified at every point, compatibly with restriction, so the
+sheaves are isomorphic.
+
+Consequently the functor is not faithful, hence not an equivalence.  For
+example, $S_\bullet$ and the truncation $S_{\ge1}$ are generally not
+isomorphic as graded $S_\bullet$-modules, but they agree in degrees
+$\ge1$, so they define the same sheaf on $\operatorname{Proj} S_\bullet$.
+\end{solution}
+
+\exercise{14.6.D}
+\begin{solution}
+For $m\in M_0$ and a standard open $D(f)$ with $f$ homogeneous of positive
+degree, the element $m/1\in((M_\bullet)_f)_0$ defines a section over
+$D(f)$.  These sections are compatible under restriction, so they glue to
+a global section of $\widetilde M_\bullet$.  This gives the natural
+$S_0$-linear map
+\[
+M_0\to \Gamma(\operatorname{Proj} S_\bullet,\widetilde M_\bullet),\qquad
+m\mapsto\{m/1\}_{D(f)}.
+\]
+\end{solution}
+
+\exercise{14.6.E}
+\begin{solution}
+By Exercise 14.6.B, applying $\sim$ to
+\[
+0\to I_\bullet\to S_\bullet\to S_\bullet/I_\bullet\to0
+\]
+gives an exact sequence
+\[
+0\to \widetilde I_\bullet\to \OO_{\operatorname{Proj} S_\bullet}\to
+\widetilde{S_\bullet/I_\bullet}\to0.
+\]
+On a standard affine $D(f)=\Spec((S_\bullet)_f)_0$, this is the exact
+sequence associated to
+\[
+0\to ((I_\bullet)_f)_0\to ((S_\bullet)_f)_0\to
+(((S_\bullet/I_\bullet)_f)_0)\to0.
+\]
+The quotient is the coordinate ring of
+$D(f)\cap\operatorname{Proj}(S_\bullet/I_\bullet)$, and the ideal is the localized
+homogeneous ideal cutting out that closed subscheme.  Therefore the
+sequence is exactly the closed subscheme exact sequence for
+\[
+\operatorname{Proj}(S_\bullet/I_\bullet)\hookrightarrow \operatorname{Proj} S_\bullet.
+\]
+\end{solution}

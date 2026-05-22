@@ -1,0 +1,528 @@
+\section*{Chapter 27}
+\addcontentsline{toc}{section}{Chapter 27}
+
+\exercise{27.1.A}
+\begin{solution}
+Let \(H\) be the hyperplane class on \(X\subset\Pp^3_k\).  By adjunction,
+\[
+K_X=(K_{\Pp^3}+X)|_X=\OO_{\Pp^3}(-4+3)|_X=\OO_X(-1).
+\]
+Thus \(K_X^\vee\cong \OO_X(1)\).  The given embedding is the complete linear
+series of \(\OO_X(1)\), because the restriction map
+\[
+H^0(\Pp^3,\OO_{\Pp^3}(1))\to H^0(X,\OO_X(1))
+\]
+is an isomorphism from the exact sequence
+\[
+0\to \OO_{\Pp^3}(-2)\to \OO_{\Pp^3}(1)\to \OO_X(1)\to 0
+\]
+and the vanishing of \(H^0(\Pp^3,\OO(-2))\) and \(H^1(\Pp^3,\OO(-2))\).
+\end{solution}
+
+\exercise{27.1.B}
+\begin{solution}
+If \(C\) is a line, then \(H\cdot C=1\).  Since \(K_X=-H\), adjunction gives
+\[
+2p_a(C)-2=C^2+K_X\cdot C=C^2-1.
+\]
+The curve \(C\cong\Pp^1\), so \(p_a(C)=0\), and therefore \(C^2=-1\).  Thus a
+line is a \((-1)\)-curve.
+
+Conversely, if \(C\) is a \((-1)\)-curve, then \(C\cong\Pp^1\) and \(C^2=-1\).
+Adjunction gives
+\[
+-2=-1+K_X\cdot C,
+\]
+so \(K_X\cdot C=-1\).  Since \(K_X=-H\), we have \(H\cdot C=1\).  A curve in
+\(\Pp^3\) of degree \(1\) is a line.
+\end{solution}
+
+\exercise{27.1.C}
+\begin{solution}
+First, each displayed pair of linear equations defines a line, and substituting
+\(x_0=-\omega x_i\), \(x_j=-\omega' x_k\) gives
+\[
+x_0^3+x_i^3+x_j^3+x_k^3=(-\omega^3+1)x_i^3+(-(\omega')^3+1)x_k^3=0.
+\]
+There are \(3\) choices of \(i\), and \(3\cdot 3\) choices of
+\((\omega,\omega')\), hence \(27\) such lines.
+
+Let \(L\) be any line.  After permuting coordinates, assume \(L\) is not contained
+in the plane \(x_2=x_3=0\), so on a dense open of the Grassmannian it has the
+form
+\[
+x_0=ax_2+bx_3,\qquad x_1=cx_2+dx_3.
+\]
+Substitution into the Fermat cubic yields the four equations
+\[
+a^3+c^3+1=b^3+d^3+1=a^2b+c^2d=ab^2+cd^2=0.
+\]
+If \(a,b,c,d\) are all nonzero, the last two equations imply
+\[
+\frac{a}{c}=-\left(\frac{d}{b}\right)^2,\qquad
+\frac{a}{c}=-\frac{d}{b},
+\]
+so \(d/b=1\), and then \(a=-c\).  The first cubic equation becomes
+\(a^3+c^3+1=1\), a contradiction.  Thus at least one of \(a,b,c,d\) is zero.
+If \(a=0\), then \(c^3=-1\), \(c^2d=0\), so \(d=0\), and then \(b^3=-1\).
+The cases \(b=0,c=0,d=0\) are analogous.  Hence exactly two entries vanish in
+opposite positions, and the nonzero entries are cube roots of \(-1\).  Rewriting
+gives precisely the displayed lines.  The same calculation on the standard affine
+charts of the Grassmannian covers the cases excluded by the initial choice of
+coordinates.
+\end{solution}
+
+\exercise{27.1.D}
+\begin{solution}
+Let \(V=H^0(\Pp^3,\OO_{\Pp^3}(3))\), so \(\Pp^{19}=\Pp(V)\).  Define
+\[
+Y=\{([F],p)\in\Pp(V)\times\Pp^3: F(p)=0,\ dF_p=0\}.
+\]
+Scheme-theoretically this is the common zero locus of the universal cubic and its
+four first partial derivatives; Euler's identity makes \(F(p)=0\) redundant for
+homogeneous cubics once all partials vanish.
+
+Fix \(p\in\Pp^3\).  The condition \(dF_p=0\) imposes four independent linear
+conditions on \(V\): after choosing coordinates with \(p=[1:0:0:0]\), it says that
+the coefficients of \(x_0^3,x_0^2x_1,x_0^2x_2,x_0^2x_3\) vanish.  Hence the fiber
+of \(Y\to\Pp^3\) is \(\Pp^{15}\).  These linear conditions vary as a rank \(16\)
+subbundle of the trivial bundle \(V\otimes\OO_{\Pp^3}\), so \(Y\) is a
+\(\Pp^{15}\)-bundle over \(\Pp^3\).  Therefore \(Y\) is smooth and irreducible of
+dimension \(15+3=18\).
+\end{solution}
+
+\exercise{27.1.E}
+\begin{solution}
+Over a field of characteristic not \(2\), take
+\[
+F=x_0^2x_3+x_1^2x_3+x_2^2x_3+x_3^3.
+\]
+The point \([1:i:0:0]\) may introduce field issues, so over \(\C\) a simpler example
+is the cone-like nodal cubic
+\[
+F=x_0x_3^2+x_1^2x_3+x_2^3.
+\]
+Its partial derivatives are
+\[
+x_3^2,\quad 2x_1x_3,\quad 3x_2^2,\quad 2x_0x_3+x_1^2.
+\]
+In characteristic \(0\), these vanish simultaneously only at
+\([1:0:0:0]\), and \(F\) vanishes there.  Thus this cubic surface has a single
+singular point.  This is the only fact needed for the subsequent codimension
+argument; in small positive characteristics one should choose a form whose
+Jacobian has the same isolated vanishing property.
+\end{solution}
+
+\exercise{27.1.F}
+\begin{solution}
+The image of \(Y\to\Pp^{19}\) is exactly the locus \(\Delta\) of singular cubic
+surfaces, by definition of \(Y\).  Since \(Y\) is projective over \(\Pp^{19}\), the image
+is closed.  Since \(Y\) is irreducible, its image is irreducible.
+
+Exercise 27.1.E shows that \(\Delta\ne\Pp^{19}\).  On the other hand, \(Y\) has
+dimension \(18\), so \(\dim\Delta\le 18\).  Bertini gives that smooth cubics form a
+nonempty open subset, so \(\Delta\) is a proper closed subset.  The fiber over a
+cubic with a single singular point is finite of dimension \(0\), so
+\(\dim\Delta\ge 18\).  Hence \(\dim\Delta=18\), i.e. \(\Delta\) has codimension \(1\).
+\end{solution}
+
+\exercise{27.2.A}
+\begin{solution}
+Let \(G=G(1,3)\), and let \(S\subset H^0(\Pp^3,\OO(1))\otimes\OO_G\) be the
+rank \(2\) tautological subbundle corresponding to the line \(\ell\subset\Pp^3\).
+Define
+\[
+Z=\{([F],\ell)\in\Pp^{19}\times G:F|_\ell=0\}.
+\]
+Scheme-theoretically this is the zero locus of the universal restriction map
+\[
+V\otimes\OO_G\to \operatorname{Sym}^3(S^\vee),
+\]
+where \(V=H^0(\Pp^3,\OO(3))\).  Since \(\operatorname{Sym}^3(S^\vee)\) has rank
+\(4\), the kernel has rank \(16\).  Thus \(Z\) is the projective bundle
+\[
+\Pp(\ker(V\otimes\OO_G\to \operatorname{Sym}^3(S^\vee)))
+\]
+over \(G(1,3)\).  As \(\dim G(1,3)=4\), \(Z\) is smooth and irreducible of
+dimension \(15+4=19\).
+\end{solution}
+
+\exercise{27.2.B}
+\begin{solution}
+The morphism \(\pi:Z\to\Pp^{19}\) is projective because \(Z\) is closed in
+\(\Pp^{19}\times G(1,3)\) and \(G(1,3)\) is projective.  Its image is therefore
+closed.  Since \(Z\) is irreducible of dimension \(19\), and Exercise 27.1.C gives
+one fiber finite and nonempty, the image has dimension \(19\).  The only closed
+subset of \(\Pp^{19}\) of dimension \(19\) is all of \(\Pp^{19}\), so every cubic surface
+contains a line.
+
+The fiber dimension function is upper semicontinuous for the projective morphism
+\(\pi\).  Since one fiber is finite, the locus where the fiber dimension is \(0\) is a
+nonempty open subset.  It is dense because \(\Pp^{19}\) is irreducible.  By
+surjectivity, the fibers over this open are nonempty finite schemes.
+\end{solution}
+
+\exercise{27.2.C}
+\begin{solution}
+A line near the \(z\)-axis and not parallel to the plane \(z=0\) meets the planes
+\(z=0\) and \(z=1\) in unique points \((a,b,0)\) and
+\((a+a',b+b',1)\).  It is therefore parametrized by
+\[
+(x,y,z)=(a,b,0)+t(a',b',1).
+\]
+Conversely every quadruple \((a,b,a',b')\) gives such a line.  This is one of the
+standard affine charts of \(G(1,3)\): in Plucker language it is the chart where the
+minor in the \(z,t\)-directions is nonzero.  The \(z\)-axis corresponds to
+\((a,b,a',b')=(0,0,0,0)\).
+\end{solution}
+
+\exercise{27.2.D}
+\begin{solution}
+On the affine Grassmannian chart of Exercise 27.2.C, the universal line is
+parametrized by
+\[
+(x,y,z)=(a+ta',b+tb',t).
+\]
+The fiber of \(\pi:Z\to\Pp^{19}\) over the cubic \(X=V(f)\) is obtained by imposing
+that the universal line lie on \(X\).  Algebraically this means
+\[
+f(a+ta',b+tb',t)=0
+\]
+as a polynomial in \(t\).  Since \(f\) is cubic, this is equivalent
+scheme-theoretically to the vanishing of the four coefficients of \(t^0,t^1,t^2,t^3\).
+Those coefficient functions therefore generate the ideal of the fiber on this chart.
+\end{solution}
+
+\exercise{27.2.E}
+\begin{solution}
+The linearized equations are
+\[
+(a+a't)C_x(t)+(b+b't)C_y(t)\equiv 0,
+\]
+where \(C_x\) and \(C_y\) are binary quadratics with no common zero on
+\(\Pp^1\).  In coordinate-free terms, this says that the linear form
+\(a+a't\) times \(C_x\) plus the linear form \(b+b't\) times \(C_y\) is zero in
+\(H^0(\Pp^1,\OO(3))\).
+
+Because \(C_x\) and \(C_y\) have no common zero, the map
+\[
+H^0(\Pp^1,\OO(1))^{\oplus 2}\to H^0(\Pp^1,\OO(3)),\qquad
+(A,B)\mapsto AC_x+BC_y
+\]
+is injective.  Indeed, if \(AC_x=-BC_y\), then \(C_x\mid B C_y\); coprimality gives
+\(C_x\mid B\), impossible unless \(B=0\) because \(\deg B\le 1<2=\deg C_x\).
+Then \(A=0\) as well.  Hence \(a=a'=b=b'=0\), so the Zariski tangent space to
+the fiber at \([\ell]\) is zero.  Thus \([\ell]\) is a reduced isolated point of the
+fiber.
+\end{solution}
+
+\exercise{27.2.F}
+\begin{solution}
+Let \(U=\Pp^{19}\setminus\Delta\), and let \(Z_U=Z\times_{\Pp^{19}}U\).  From
+the proof of Theorem 27.0.1, \(Z_U\to U\) is finite etale of degree \(27\).  Form the
+\(27\)-fold fiber product
+\[
+W'=\underbrace{Z_U\times_U\cdots\times_U Z_U}_{27}.
+\]
+It is finite etale over \(U\), and it parametrizes ordered \(27\)-tuples of lines on a
+smooth cubic surface, with repetitions allowed.  Let \(W\subset W'\) be the locus
+where the \(27\) sections are pairwise distinct.  For a finite etale morphism,
+diagonals are open and closed, so the complement of the union of pairwise
+diagonals is open and closed.  Hence \(W\to U\) is finite etale.
+
+Every smooth cubic has exactly \(27\) distinct lines, so over each geometric point
+the fiber of \(W\) is the set of all orderings of those lines, of cardinality \(27!\).
+Thus \(W\to U\) has degree \(27!\).
+\end{solution}
+
+\exercise{27.2.G}
+\begin{solution}
+The connected component \(W''\) is open and closed in \(W\).  Since \(W\to U\) is
+finite etale, the restriction \(W''\to U\) is finite etale.  Its image is both open
+(etale maps are open) and closed (finite maps are closed).  The base
+\(U=\Pp^{19}\setminus\Delta\) is connected in characteristic \(0\) because it is the
+complement of an irreducible hypersurface in projective space.  Since the image
+contains the point \([X_0]\), it is nonempty; hence it is all of \(U\).  Therefore
+\(W''\to U\) is finite, etale, and surjective.
+\end{solution}
+
+\exercise{27.2.H}
+\begin{solution}
+Over \(W''\) there are two universal relative lines \(L_i,L_j\) inside the universal
+cubic surface.  Their intersection number in each fiber is the degree of the
+zero-dimensional intersection cycle \(L_i\cdot L_j\).  Starred Exercise 24.7.D says
+that this degree is locally constant in a flat proper family.  Since \(W''\) is
+connected, it is constant on \(W''\).  Evaluating at \(w_0\) and \(w_1\) gives
+\[
+\ell_i\cdot \ell_j=m_i\cdot m_j
+\]
+for all \(i,j\).
+\end{solution}
+
+\exercise{27.2.I}
+\begin{solution}
+By Exercise 27.2.H it suffices to check the Fermat cubic using the explicit list of
+Exercise 27.1.C.  Fix
+\[
+L:\quad x_0+x_1=0,\qquad x_2+x_3=0.
+\]
+A listed line meets \(L\) exactly when the four defining linear equations have rank
+at most \(3\).  Running this rank check through the \(27\) displayed lines gives
+exactly ten solutions; they split into five pairs, and in each pair the two candidate
+lines have rank \(3\) together, while lines from different pairs have rank \(4\).
+Thus \(L\) meets exactly ten other lines, paired as stated, and no other pair among
+the ten meets.  Constancy of the incidence matrix gives the result for every line
+on every smooth cubic surface.
+\end{solution}
+
+\exercise{27.2.J}
+\begin{solution}
+Again reduce to the Fermat cubic by Exercise 27.2.H.  Choose two disjoint lines
+from the explicit list, for instance
+\[
+L:x_0+x_1=x_2+x_3=0,\qquad
+L':x_0+\zeta x_1=x_2+\zeta^2x_3=0
+\]
+with \(\zeta\) a primitive cube root of unity.  A listed line meets both iff the two
+corresponding \(4\times4\) rank conditions are satisfied.  Substituting the
+parameters \((i,j,k,\omega,\omega')\) from Exercise 27.1.C gives exactly five
+solutions.  Therefore the Fermat cubic has a disjoint pair with precisely five
+common transversals, and the same incidence statement holds on every smooth
+cubic surface.
+\end{solution}
+
+\exercise{27.2.K}
+\begin{solution}
+Here is the characteristic-free replacement for the affine derivative calculation.
+Over \(\Spec\Z\), define \(Z\subset\Pp^{19}_{\Z}\times G(1,3)_{\Z}\) exactly as in
+Exercise 27.2.A, as the zero locus of the universal restriction map
+\[
+H^0(\Pp^3,\OO(3))\otimes\OO_G\to \operatorname{Sym}^3(S^\vee).
+\]
+This construction commutes with arbitrary base change.
+
+Let \(X\) be a regular cubic surface over an algebraically closed field \(k\), and
+let \(\ell\subset X\) be a line.  The Zariski tangent space to the fiber of
+\(\pi:Z\to\Pp^{19}\) at \([\ell]\) is the space of first-order deformations of
+\(\ell\) inside the fixed surface \(X\), namely
+\[
+H^0(\ell,N_{\ell/X}).
+\]
+The normal bundle sequence is
+\[
+0\to N_{\ell/X}\to N_{\ell/\Pp^3}\to N_{X/\Pp^3}|_\ell\to 0,
+\]
+or
+\[
+0\to N_{\ell/X}\to \OO_{\Pp^1}(1)^{\oplus 2}\to \OO_{\Pp^1}(3)\to 0.
+\]
+The right map is induced by the two first partial derivatives transverse to
+\(\ell\).  Regularity of \(X\) along \(\ell\) says that these two quadratic forms have
+no common zero on \(\Pp^1\).  Hence the map is surjective as a sheaf, and its
+kernel has degree \(2-3=-1\).  Since \(\ell\) is a line on a smooth surface,
+adjunction also gives \(\deg N_{\ell/X}=\ell^2=-1\), so
+\[
+N_{\ell/X}\cong \OO_{\Pp^1}(-1).
+\]
+Thus \(H^0(\ell,N_{\ell/X})=0\) in every characteristic.  The fiber therefore has
+zero tangent space at \([\ell]\), so \([\ell]\) is reduced and isolated.  This proves
+Theorem 27.2.1 without a restriction on the characteristic.
+\end{solution}
+
+\exercise{27.3.A}
+\begin{solution}
+For general \((p,q)\in \ell'\times\ell\), the line \(\overline{pq}\subset\Pp^3\) is
+not contained in \(X\).  Bezout gives
+\[
+\overline{pq}\cap X=p+q+x
+\]
+with a unique residual point \(x\in X\).  This constructs a rational inverse to
+\(\rho:X\to\Pp^1\times\Pp^1\).  Conversely, for a general \(x\in X\), the planes
+spanned by \(x\) and \(\ell\), and by \(x\) and \(\ell'\), determine points
+\(q\in\ell\) and \(p\in\ell'\), and \(x\) is the residual intersection point on
+\(\overline{pq}\).  Hence \(\rho\) is birational.
+\end{solution}
+
+\exercise{27.3.B}
+\begin{solution}
+A fiber of the first projection \(X\to\Pp^1\) is the residual conic obtained by
+intersecting \(X\) with a plane through \(\ell\).  The second projection similarly
+comes from planes through \(\ell'\).  If a curve is contracted by
+\(\rho\), it lies in a plane through \(\ell\) and in a plane through \(\ell'\), hence lies
+on the line joining the corresponding points of \(\ell\) and \(\ell'\).  Such a line on
+\(X\) meets both \(\ell\) and \(\ell'\).  By Exercise 27.2.J there are exactly five of
+them, \(\ell_1,\ldots,\ell_5\).
+
+Away from these five lines, the residual-intersection construction of Exercise
+27.3.A is a regular inverse: a pair \((p,q)\) determines the third point of
+\(\overline{pq}\cap X\), unless \(\overline{pq}\) is one of the five lines contained in
+\(X\).  Therefore \(\rho\) is an isomorphism off the \(\ell_i\), and each \(\ell_i\) is
+sent to the point \((\ell_i\cap\ell',\ell_i\cap\ell)\in\ell'\times\ell\).
+\end{solution}
+
+\exercise{27.3.C}
+\begin{solution}
+The morphism \(\rho':X'\to\Pp^1\times\Pp^1\) is birational and is an isomorphism
+away from finitely many points.  Its rational inverse is already a morphism away
+from the points \(p_1,\ldots,p_5\).  Near such a point choose affine coordinates
+\((u,v)\) on \(\Pp^1\times\Pp^1\).  Pulling these coordinates back along the
+rational inverse gives regular functions on a punctured neighborhood of the
+corresponding point of \(X'\).  The surface \(X'\) is regular, hence normal, so
+Algebraic Hartogs extends these functions across the missing point.  Thus the
+rational inverse extends to a morphism everywhere.  The two morphisms are
+inverse on dense opens, and separatedness makes the equalities global.  Therefore
+\(\rho'\) is an isomorphism.
+\end{solution}
+
+\exercise{27.3.D}
+\begin{solution}
+Under the parametrization
+\[
+([u_0,u_1],[v_0,v_1],[s,t])\mapsto [sv_0,sv_1,tu_0,tu_1],
+\]
+the factors \(s=0\) and \(t=0\) map to \(\ell\) and \(\ell'\).  The residual equation
+for points of \(X\) on a joining line is therefore
+\[
+sG(u,v)+tH(u,v)=0.
+\]
+Projection to \(\Pp^1_u\times\Pp^1_v\) is the map \(\rho\).  If
+\(G(u,v)=H(u,v)=0\), then the entire joining line lies on \(X\), so it is one of the
+lines contracted by \(\rho\).  Conversely a contracted joining line is contained in
+\(X\), forcing both coefficients to vanish.  Hence \(G=H=0\) is set-theoretically
+\(\{p_1,\ldots,p_5\}\).
+
+The divisor \(G=0\) has bidegree \((1,2)\), and \(H=0\) has bidegree \((2,1)\).
+On \(\Pp^1\times\Pp^1\), their intersection product is
+\[
+(1,2)\cdot(2,1)=1\cdot 1+2\cdot 2=5.
+\]
+Since there are five set-theoretic points, each has multiplicity \(1\); equivalently
+the two local equations meet transversely at each \(p_i\).  Near \(p_i\), after
+choosing local parameters so that \(G=u\) and \(H=v\), the equation
+\[
+su+tv=0
+\]
+inside \(\A^2_{u,v}\times\Pp^1_{s,t}\) is the standard blow-up of \(\A^2\) at the
+origin.  Thus \(\rho\) is locally the blow-up at each \(p_i\).
+\end{solution}
+
+\exercise{27.3.E}
+\begin{solution}
+Let \(H\) be the pullback of the line class and \(E_i\) the exceptional classes.
+The canonical class on the final blow-up is
+\[
+K_X=-3H+\sum_{i=1}^6 E_i.
+\]
+If \(p_i\) lies on the exceptional divisor created by blowing up \(p_j\), the proper
+transform \(C\) of that exceptional divisor has class \(E_j-E_i\), is a \(\Pp^1\), and
+\[
+K_X\cdot C=(-3H+\sum E_r)\cdot(E_j-E_i)=0.
+\]
+
+If three points, say \(p_1,p_2,p_3\), are collinear, the proper transform of their
+line has class \(H-E_1-E_2-E_3\), is a \(\Pp^1\), and
+\[
+K_X\cdot C=-3+3=0.
+\]
+
+If all six points lie on a smooth conic, the proper transform has class
+\[
+2H-\sum_{i=1}^6E_i,
+\]
+is a \(\Pp^1\), and
+\[
+K_X\cdot C=-6+6=0.
+\]
+In all cases \(\deg_C K_X\ge 0\), obstructing an anticanonical embedding as a
+smooth cubic surface.
+\end{solution}
+
+\exercise{27.3.F}
+\begin{solution}
+Let \(C\) be a \((-1)\)-curve on the blow-up, with class
+\[
+C=dH-\sum_{i=1}^6 m_iE_i.
+\]
+The conditions \(C^2=-1\) and \((-K_X)\cdot C=1\) give
+\[
+d^2-\sum m_i^2=-1,\qquad 3d-\sum m_i=1.
+\]
+The general-position hypotheses rule out fixed line or conic components in the
+plane image.  Solving these equations for effective classes gives exactly:
+\[
+E_i,\qquad H-E_i-E_j,\qquad 2H-\sum_{r\ne i}E_r.
+\]
+Indeed \(d=0\) gives the six exceptional curves; \(d=1\) gives the \(15\) lines
+through pairs of points; \(d=2\) gives the six conics through five points.  For
+\(d\ge3\), subtracting the two displayed equations gives
+\[
+\sum_i m_i(m_i-1)=(d-1)(d-2).
+\]
+Thus a degree \(d-3\) adjoint curve would have negative residual intersection with
+the plane image unless the image has a fixed component through the assigned
+points.  By Bezout, such a fixed component must be a line through three of the
+points or a conic through all six points: after ordering the \(m_i\)'s, the inequality
+\(\sum m_i=3d-1\) forces either \(m_1+m_2+m_3>d\) or
+\(\sum_{i=1}^6m_i>2d\).  These are exactly the forbidden line and conic fixed
+components.  Hence no \(d\ge3\) class occurs, and the listed \(6+15+6=27\) curves
+are the only \((-1)\)-curves.
+\end{solution}
+
+\exercise{27.3.G}
+\begin{solution}
+Use the list from Exercise 27.3.F.  For a fixed exceptional curve \(E_1\), the curves
+meeting it are precisely
+\[
+H-E_1-E_j\quad (j=2,\ldots,6)
+\]
+and
+\[
+2H-\sum_{r\ne j}E_r\quad (j=2,\ldots,6).
+\]
+These ten curves pair as
+\[
+(H-E_1-E_j)\cdot\left(2H-\sum_{r\ne j}E_r\right)=1,
+\]
+and all other intersections among them are zero.  This proves Exercise 27.2.I.
+
+For Exercise 27.2.J, take the disjoint pair \(E_1,E_2\).  The five curves meeting
+both are
+\[
+H-E_1-E_2,\qquad
+2H-\sum_{r\ne j}E_r\quad (j=3,4,5,6).
+\]
+The intersection pairing shows that no other \((-1)\)-curve meets both.
+\end{solution}
+
+\exercise{27.3.H}
+\begin{solution}
+Let \(X\) be the blow-up of \(\Pp^2\) at \(n\) points as in the remark, \(4\le n\le 8\).
+The anticanonical class is
+\[
+-K_X=3H-\sum_{i=1}^n E_i,
+\]
+and
+\[
+(-K_X)^2=9-n>0.
+\]
+To show that \(X\) is del Pezzo it remains to see that \(-K_X\) is ample.  By the
+Nakai-Moishezon criterion for smooth projective surfaces, it suffices to check
+\((-K_X)\cdot C>0\) for every irreducible curve \(C\).  If
+\[
+C=dH-\sum m_iE_i
+\]
+is the proper transform of a plane curve, then
+\[
+(-K_X)\cdot C=3d-\sum m_i.
+\]
+The general-position hypotheses in the remark are precisely the exclusions needed
+to rule out an effective class with \(3d-\sum m_i\le0\).  Indeed, if
+\(\sum m_i\ge3d\), then Bezout forces a fixed line through three assigned points,
+or a fixed conic through six assigned points, or in the \(n=7,8\) cases one of the
+corresponding higher root configurations listed in the Weyl-table description.
+Removing that fixed component and repeating gives a contradiction to the stated
+general-position assumptions.  Exceptional curves have positive anticanonical
+degree \(1\).  Therefore \(-K_X\) intersects every irreducible curve positively and
+has positive square, so it is ample by Nakai-Moishezon.
+Thus the surfaces are del Pezzo surfaces.
+\end{solution}

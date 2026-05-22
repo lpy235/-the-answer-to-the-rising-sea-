@@ -1,0 +1,1324 @@
+\section{Chapter 7: Morphisms of Schemes}
+
+\subsection{Morphisms of Ringed Spaces}
+
+\exercise{7.2.A}
+\begin{solution}
+The underlying continuous maps glue uniquely: on each $U_i$ take the continuous
+map underlying $\pi_i$, and use the topological gluing result on the open cover
+$X=\bigcup_i U_i$.
+
+It remains to glue the morphism of sheaves.  Let $V\subset Y$ be open.  The maps
+$\pi_i^\sharp(V):\OO_Y(V)\to\OO_X(\pi^{-1}V\cap U_i)$ agree after restriction to
+$U_i\cap U_j$, by the hypothesis that the morphisms agree on overlaps.  Hence the
+sheaf axiom for $\OO_X$ gives a unique map
+\[
+  \OO_Y(V)\longrightarrow \OO_X(\pi^{-1}V)
+\]
+whose restriction to $\pi^{-1}V\cap U_i$ is $\pi_i^\sharp(V)$.  These maps are
+compatible with restrictions in $V$, because that compatibility can be checked on
+the cover $\{\pi^{-1}V\cap U_i\}_i$.  Thus they define a morphism of sheaves
+$\OO_Y\to\pi_*\OO_X$.  Uniqueness is also local on the cover $U_i$, so the glued
+morphism of ringed spaces is unique.
+\end{solution}
+
+\exercise{7.2.B}
+\begin{solution}
+Let $j:U\to Y$ be an open embedding and let $f,g:Z\to U$ be morphisms of
+ringed spaces with $j\circ f=j\circ g$.  On underlying spaces, $j$ is a homeomorphism
+onto an open subset of $Y$, so $f=g$ as continuous maps.  For an open
+$W\subset U$, identify $W$ with its image in $Y$.  The structure map for $j$ is the
+restriction isomorphism on $W$, so the equality of the pullback maps for
+$j\circ f$ and $j\circ g$ forces the equality of the pullback maps for $f$ and $g$.
+Hence $f=g$, and $j$ is a monomorphism.
+\end{solution}
+
+\exercise{7.2.C}
+\begin{solution}
+For an $\OO_X$-module $\F$, the sheaf $\pi_*\F$ is a sheaf of abelian groups on
+$Y$.  The morphism of ringed spaces gives $\OO_Y\to\pi_*\OO_X$, and
+$\pi_*\OO_X$ acts on $\pi_*\F$ by pushing forward the $\OO_X$-module structure.
+Thus $\pi_*\F$ is an $\OO_Y$-module.  If $\F\to\G$ is an $\OO_X$-linear map, then
+$\pi_*\F\to\pi_*\G$ is $\pi_*\OO_X$-linear and hence $\OO_Y$-linear by restriction of
+scalars.  Identities and compositions are preserved because sheaf pushforward
+preserves them, giving a functor $\pi_*:\Mod_{\OO_X}\to\Mod_{\OO_Y}$.
+\end{solution}
+
+\exercise{7.2.D}
+\begin{solution}
+\begin{enumerate}
+\item
+The inverse image sheaf $\pi^{-1}\OO_Y$ is a sheaf of rings on $X$.  The adjoint
+form of the morphism of ringed spaces is a map of sheaves of rings
+$\pi^{-1}\OO_Y\to\OO_X$, so it gives a morphism
+$(X,\OO_X)\to(X,\pi^{-1}\OO_Y)$ with underlying map $\id_X$.  The natural
+morphism $(X,\pi^{-1}\OO_Y)\to(Y,\OO_Y)$ has underlying map $\pi$ and adjoint
+structure map $\pi^{-1}\OO_Y\to\pi^{-1}\OO_Y$ equal to the identity.  Their
+composition is the original morphism.
+
+\item
+For a $\pi^{-1}\OO_Y$-module structure on $\pi^{-1}\G$, apply $\pi^{-1}$ to the
+action map $\OO_Y\times\G\to\G$.  Then
+\[
+  \pi^*\G:=\pi^{-1}\G\otimes_{\pi^{-1}\OO_Y}\OO_X
+\]
+is an $\OO_X$-module by multiplication on the second factor:
+$a\cdot(s\otimes b)=s\otimes ab$.
+
+\item
+A morphism $\G\to\Hh$ of $\OO_Y$-modules gives
+$\pi^{-1}\G\to\pi^{-1}\Hh$ and hence, after tensoring with $\OO_X$, a morphism
+$\pi^*\G\to\pi^*\Hh$.  This construction preserves identities and compositions,
+because both $\pi^{-1}$ and tensoring with $\OO_X$ do.
+
+\item
+There are natural isomorphisms
+\[
+ \rho^{-1}(\pi^{-1}\G)\cong(\pi\circ\rho)^{-1}\G,\qquad
+ \rho^{-1}\OO_X\otimes_{\rho^{-1}\pi^{-1}\OO_Y}\rho^{-1}\pi^{-1}\G
+   \cong \rho^{-1}\pi^{-1}\G\otimes_{(\pi\circ\rho)^{-1}\OO_Y}\rho^{-1}\OO_X .
+\]
+Using also the structure map $\rho^{-1}\OO_X\to\OO_W$, associativity of tensor
+product gives
+\[
+  \rho^*\pi^*\G
+  =\rho^{-1}(\pi^{-1}\G\otimes_{\pi^{-1}\OO_Y}\OO_X)
+       \otimes_{\rho^{-1}\OO_X}\OO_W
+  \cong
+  (\pi\circ\rho)^{-1}\G\otimes_{(\pi\circ\rho)^{-1}\OO_Y}\OO_W
+  =(\pi\circ\rho)^*\G .
+\]
+These isomorphisms are functorial in $\G$.
+
+\item
+For $\F\in\Mod_{\OO_X}$ and $\G\in\Mod_{\OO_Y}$, adjunction for sheaves of
+abelian groups gives
+\[
+ \Hom_{\Ab(X)}(\pi^{-1}\G,\F)\cong \Hom_{\Ab(Y)}(\G,\pi_*\F).
+\]
+An $\OO_X$-linear map $\pi^{-1}\G\otimes_{\pi^{-1}\OO_Y}\OO_X\to\F$ is the same
+as a $\pi^{-1}\OO_Y$-linear map $\pi^{-1}\G\to\F$, where $\F$ is regarded as a
+$\pi^{-1}\OO_Y$-module through $\pi^{-1}\OO_Y\to\OO_X$.  Under the above
+adjunction, these are exactly the $\OO_Y$-linear maps $\G\to\pi_*\F$.  This gives
+the desired natural bijection.
+
+\item
+Let the square be as in the exercise.  For sheaves of abelian groups there is the
+base-change morphism
+\[
+  \beta^{-1}\alpha_*\F\longrightarrow \alpha'_*(\beta')^{-1}\F
+\]
+obtained by restricting sections: over an open set $V\subset Y$, a section of $\F$
+on $\alpha^{-1}\beta(V)$ restricts to a section on
+$(\beta')^{-1}(\alpha')^{-1}(V)$.  Tensor this map over $\beta^{-1}\OO_Z$ with
+$\OO_Y$ and use the structure maps in the square.  The result is the $\OO_Y$-linear
+map
+\[
+  \beta^*\alpha_*\F
+  =\beta^{-1}\alpha_*\F\otimes_{\beta^{-1}\OO_Z}\OO_Y
+  \longrightarrow
+  \alpha'_*\bigl((\beta')^{-1}\F\otimes_{(\beta')^{-1}\OO_X}\OO_W\bigr)
+  =\alpha'_*(\beta')^*\F .
+\]
+\end{enumerate}
+\end{solution}
+
+\exercise{7.2.E}
+\begin{solution}
+The map $\OO_Y\to\pi_*\OO_X$ sends a section over a neighborhood $V$ of
+$q=\pi(p)$ to a section over $\pi^{-1}V$, hence to a germ at $p$.  Passing to the
+direct limit over all neighborhoods $V$ of $q$ gives a ring homomorphism
+$(\OO_Y)_q\to(\OO_X)_p$.
+\end{solution}
+
+\exercise{7.2.F}
+\begin{solution}
+The underlying map sends $\mathfrak p\in\Spec A$ to
+$(\pi^\sharp)^{-1}\mathfrak p\in\Spec B$; hence
+\[
+  \pi^{-1}D(g)=D(\pi^\sharp g).
+\]
+For a distinguished open $D(g)\subset\Spec B$, define the map on sections to be
+the localization map $B_g\to A_{\pi^\sharp g}$ induced by $B\to A$.
+
+This is independent of the chosen distinguished description.  If $D(g)=D(h)$, then
+$\sqrt{(g)}=\sqrt{(h)}$ in $B$, so after applying $\pi^\sharp$ we have
+$D(\pi^\sharp g)=D(\pi^\sharp h)$ in $\Spec A$.  The canonical identifications
+$B_g\cong\OO_{\Spec B}(D(g))=\OO_{\Spec B}(D(h))\cong B_h$ and similarly on
+$A$ are compatible with localization from $B$ to $A$.  Moreover, if
+$D(h)\subset D(g)$, the square
+\[
+\begin{array}{ccc}
+B_g &\longrightarrow& A_{\pi^\sharp g}\\
+\downarrow && \downarrow\\
+B_h &\longrightarrow& A_{\pi^\sharp h}
+\end{array}
+\]
+commutes by the universal property of localization.  Therefore the maps define a
+morphism of sheaves on the distinguished base, hence a morphism
+$\OO_{\Spec B}\to\pi_*\OO_{\Spec A}$.
+\end{solution}
+
+\exercise{7.2.G}
+\begin{solution}
+Let $X=\Spec k(x)$ and $Y=\Spec k[y]_{(y)}$.  The topological map sends the unique
+point of $X$ to the closed point $(y)$ of $Y$.  The nonempty open sets of \(Y\)
+are \(Y\) and \(D(y)=\{(0)\}\).  Since the preimage of \(D(y)\) is empty, the map
+on \(D(y)\) is the unique ring map \(k(y)=\OO_Y(D(y))\to 0\).  On global sections
+define
+\[
+  k[y]_{(y)}\longrightarrow k(x),\qquad y\longmapsto x,
+\]
+with $k$ fixed.  This is a well-defined ring map, because every element not in
+$(y)$ has nonzero constant term and hence maps to a nonzero rational function,
+which is invertible in $k(x)$.  The restriction map to \(D(y)\) is compatible with
+the unique map to sections on the empty preimage, so this gives a morphism of
+sheaves and hence a morphism of ringed spaces with the required pullback on
+global sections.
+
+It cannot be of the form induced by a ring map in Exercise 7.2.F.  If it were, the
+underlying map on points would send the unique prime $(0)\subset k(x)$ to the
+preimage of $(0)$ under $k[y]_{(y)}\to k(x)$.  But the map $y\mapsto x$ is injective,
+so this preimage is $(0)$, the generic point of $Y$, not the closed point $(y)$.
+\end{solution}
+
+\subsection{Morphisms of Schemes}
+
+\exercise{7.3.A}
+\begin{solution}
+Let $\varphi:(\OO_Y)_q\to(\OO_X)_p$ be the local homomorphism on stalks.  Since
+$\varphi(\mathfrak m_q)\subset\mathfrak m_p$, it induces a homomorphism
+\[
+  \kappa(q)=(\OO_Y)_q/\mathfrak m_q\longrightarrow
+  (\OO_X)_p/\mathfrak m_p=\kappa(p).
+\]
+This map is nonzero because $1$ maps to $1$, and a nonzero homomorphism of
+fields is injective.  Thus $\kappa(q)\into\kappa(p)$.  If a germ $f$ has value
+$0$ at $q$, then $f\in\mathfrak m_q$, so its pullback lies in $\mathfrak m_p$ and has
+value $0$ at $p$.  If $f(q)\ne0$, then the germ of $f$ is a unit; local homomorphisms
+send units to units, so the pullback has nonzero value at $p$.
+\end{solution}
+
+\exercise{7.3.B}
+\begin{solution}
+Use the gluing result for morphisms of ringed spaces from Exercise 7.2.A.  The
+only additional condition is locality on stalks.  If the glued morphism sends
+$p\in X$ to $q\in Y$, choose $i$ with $p\in U_i$.  The induced stalk map for the
+glued morphism is the same as the stalk map for $\pi_i:U_i\to Y$, because stalks
+are unchanged after restricting to an open neighborhood of $p$.  Since $\pi_i$ is a
+morphism of locally ringed spaces, this stalk map is local.  Hence the glued
+morphism is a morphism of locally ringed spaces.  Uniqueness is inherited from
+the ringed-space gluing statement.
+\end{solution}
+
+\exercise{7.3.C}
+\begin{solution}
+Let $\varphi:B\to A$ be the ring map, and let
+$\mathfrak p\in\Spec A$, $\mathfrak q=\varphi^{-1}\mathfrak p$.  The induced map on
+stalks is the localization
+\[
+  B_{\mathfrak q}\longrightarrow A_{\mathfrak p}.
+\]
+If $b/s\in\mathfrak qB_{\mathfrak q}$, then $b\in\mathfrak q$, so
+$\varphi(b)\in\mathfrak p$, while $\varphi(s)\notin\mathfrak p$.  Hence
+$\varphi(b)/\varphi(s)\in\mathfrak pA_{\mathfrak p}$.  Thus the map on stalks sends
+the maximal ideal to the maximal ideal, so the morphism of ringed spaces is a
+morphism of locally ringed spaces.
+\end{solution}
+
+\exercise{7.3.D}
+\begin{solution}
+Let $\pi:X\to Y$ be a morphism of schemes, let $U=\Spec A\subset X$ and
+$V=\Spec B\subset Y$ be affine opens with $\pi(U)\subset V$.  Restricting a
+morphism of locally ringed spaces to open subsets gives a morphism
+$U\to V$ of locally ringed spaces.  By Key Proposition 7.3.2, this restricted
+morphism is precisely the affine-scheme morphism induced by the ring map
+$B=\Gamma(V,\OO_Y)\to\Gamma(U,\OO_X)=A$.  Hence every such affine restriction
+locally has the affine form.
+
+Conversely, suppose a morphism of ringed spaces $X\to Y$ is known to have this
+affine form for pairs $(U_i=\Spec A_i,V_i=\Spec B_i)$ with the $U_i$ covering $X$
+and the $V_i$ covering $Y$, after refining so that $\pi(U_i)\subset V_i$.  Each
+restricted map $U_i\to V_i$ is a morphism of locally ringed spaces by Exercise
+7.3.C.  Locality of the stalk homomorphism can be checked after replacing source
+and target by open neighborhoods of the points, so the original morphism is a
+morphism of locally ringed spaces.  Thus it suffices to check the affine condition
+on such covers.
+\end{solution}
+
+\exercise{7.3.E}
+\begin{solution}
+Define a contravariant functor from rings to affine schemes by
+$A\mapsto\Spec A$ and by sending a ring map $B\to A$ to the morphism
+$\Spec A\to\Spec B$ of Exercise 7.3.C.  Equivalently this is a covariant functor
+from rings to the opposite category of affine schemes.
+
+It is essentially surjective because every affine scheme is isomorphic to
+$\Spec A$ for some ring $A$.  It is fully faithful by Key Proposition 7.3.2:
+for rings $A$ and $B$,
+\[
+  \Hom_{\mathrm{AffSch}}(\Spec A,\Spec B)
+  \cong \Hom_{\mathrm{Ring}}(B,A).
+\]
+The bijection is natural in both variables.  Hence the category of rings is
+equivalent to the opposite category of affine schemes.
+\end{solution}
+
+\exercise{7.3.F}
+\begin{solution}
+Let $X=\A^{n+1}_k\setminus\{\vec 0\}$.  Cover $X$ by the affine opens
+$U_i=D(x_i)\subset\Spec k[x_0,\dots,x_n]$.  Cover $\Pp^n_k$ by the standard
+affines $V_i=\Spec k[y_{0/i},\dots,\widehat{y_{i/i}},\dots,y_{n/i}]$, where
+$y_{j/i}=x_j/x_i$.  On $U_i$ define a morphism $U_i\to V_i$ by the ring map
+\[
+  k[y_{0/i},\dots,\widehat{y_{i/i}},\dots,y_{n/i}]
+  \longrightarrow k[x_0,\dots,x_n]_{x_i},\qquad
+  y_{j/i}\longmapsto x_j/x_i .
+\]
+On $U_i\cap U_j$ these morphisms agree, because the transition relation
+$y_{\ell/j}=y_{\ell/i}/y_{j/i}$ is sent to
+$(x_\ell/x_i)/(x_j/x_i)=x_\ell/x_j$.  Therefore the morphisms glue to a morphism
+$X\to\Pp^n_k$.  The same construction works over any base ring $B$, replacing
+$k[x_0,\dots,x_n]$ by $B[x_0,\dots,x_n]$.
+\end{solution}
+
+\exercise{7.3.G}
+\begin{solution}
+If $X=\Spec R$ is affine, Key Proposition 7.3.2 gives
+\[
+  \Hom(X,\Spec A)\cong\Hom_{\mathrm{Ring}}(A,R)
+  =\Hom_{\mathrm{Ring}}(A,\Gamma(X,\OO_X)).
+\]
+For general $X$, a morphism $f:X\to\Spec A$ gives by pullback a ring map
+$A=\Gamma(\Spec A,\OO)\to\Gamma(X,\OO_X)$.
+
+Conversely, let $\alpha:A\to\Gamma(X,\OO_X)$ be a ring map.  For each affine open
+$U\subset X$, compose $\alpha$ with restriction to obtain
+$A\to\Gamma(U,\OO_X)$, hence a morphism $U\to\Spec A$.  If $V\subset U$ are
+affine opens, the two induced maps on $V$ agree because they come from the same
+restricted ring map $A\to\Gamma(V,\OO_X)$.  Thus the affine-local morphisms glue
+to a morphism $X\to\Spec A$.  These two constructions are inverse, and naturality
+in $X$ and in $A$ follows from functoriality of pullback of global sections and of
+restriction to affine opens.
+\end{solution}
+
+\exercise{7.3.H}
+\begin{solution}
+The graded $A$-algebra structure gives a ring map
+$A\to S_0\to\Gamma(\operatorname{Proj}S_\bullet,\OO)$, the second arrow being
+the natural map from degree-zero elements to global functions.  By Exercise 7.3.G
+this ring map determines a morphism
+\[
+  \operatorname{Proj}S_\bullet\longrightarrow \Spec A .
+\]
+Equivalently, on the standard affine open $D_+(f)$ it is induced by
+$A\to(S_\bullet[f^{-1}])_0$.
+\end{solution}
+
+\exercise{7.3.I}
+\begin{solution}
+The earlier definition of an $A$-scheme was a scheme $X$ together with a ring map
+$A\to\Gamma(X,\OO_X)$.  The new definition is a morphism
+$X\to\Spec A$.  Exercise 7.3.G gives a natural bijection between these two pieces of
+data.  Under this bijection, a morphism of $A$-schemes is exactly a morphism
+$X\to Y$ whose pullback on global sections is compatible with the two maps from
+$A$, which is precisely the commutativity of the triangle over $\Spec A$.
+\end{solution}
+
+\exercise{7.3.J}
+\begin{solution}
+For any scheme $X$, Exercise 7.3.G gives
+\[
+  \Hom(X,\Spec\Z)\cong\Hom_{\mathrm{Ring}}(\Z,\Gamma(X,\OO_X)).
+\]
+There is exactly one ring map from $\Z$ to any ring, so there is exactly one
+morphism $X\to\Spec\Z$.  Thus $\Spec\Z$ is final in schemes.
+
+In the category of $A$-schemes, an object is a morphism $X\to\Spec A$.  A morphism
+from $X$ to the object $\Spec A$ over $\Spec A$ must be this structure morphism,
+and it is unique.  Hence $\Spec A$ is final in $A$-schemes.
+\end{solution}
+
+\exercise{7.3.K}
+\begin{solution}
+Let $X\amalg Y$ be the disjoint union scheme.  The inclusions
+$i_X:X\to X\amalg Y$ and $i_Y:Y\to X\amalg Y$ are open embeddings.  For any
+scheme $Z$, a morphism $X\amalg Y\to Z$ restricts to morphisms $X\to Z$ and
+$Y\to Z$.  Conversely, given morphisms $f:X\to Z$ and $g:Y\to Z$, the underlying
+continuous maps glue on the disjoint union, and the sheaf maps glue because
+opens of $X\amalg Y$ are disjoint unions of opens of $X$ and $Y$.  The resulting
+morphism is unique by restriction to the two open-and-closed pieces.  Therefore
+\[
+  \Hom(X\amalg Y,Z)\cong \Hom(X,Z)\times\Hom(Y,Z),
+\]
+which is the coproduct universal property.
+\end{solution}
+
+\exercise{7.3.L}
+\begin{solution}
+\begin{enumerate}
+\item
+If $X=\Spec A$ and $p$ corresponds to $\mathfrak p\subset A$, the localization map
+$A\to A_{\mathfrak p}=\OO_{X,p}$ gives a canonical morphism
+$\Spec\OO_{X,p}\to X$.  For general $X$, choose an affine open $U=\Spec A$
+containing $p$ and use the affine construction followed by the open embedding
+$U\into X$.  If $V\subset U$ is another affine neighborhood of $p$, then both
+constructions are induced by the same local homomorphism on the local ring
+$\OO_{X,p}$ and agree on the affine open $U\cap V$ containing the image; hence
+they are independent of the choice of $U$.
+
+\item
+The quotient map $\OO_{X,p}\to\kappa(p)$ gives
+$\Spec\kappa(p)\to\Spec\OO_{X,p}$.  Composing with the morphism in part (a)
+gives the canonical morphism $\Spec\kappa(p)\to X$.
+\end{enumerate}
+\end{solution}
+
+\exercise{7.3.M}
+\begin{solution}
+Let $\pi:\Spec A\to X$ send the closed point $\mathfrak m$ to $p$.  If
+$U\subset X$ is open and contains $p$, then $\pi^{-1}U$ is an open subset of
+$\Spec A$ containing the closed point $\mathfrak m$.  Every prime of a local ring is
+contained in $\mathfrak m$, so every nonempty open containing $\mathfrak m$ is all
+of $\Spec A$.  Hence $\pi(\Spec A)\subset U$.
+
+Given $\pi$, the induced map on stalks at $\mathfrak m$ is a local homomorphism
+$\OO_{X,p}\to A$.  This gives a map
+\[
+  \Mor(\Spec A,X)\longrightarrow
+  \{(p,\text{ local homomorphism }\OO_{X,p}\to A)\}.
+\]
+Conversely, given $(p,\varphi:\OO_{X,p}\to A)$, compose the canonical morphism
+$\Spec\OO_{X,p}\to X$ of Exercise 7.3.L with the affine morphism
+$\Spec A\to\Spec\OO_{X,p}$ induced by $\varphi$.  The previous paragraph shows
+that any morphism $\Spec A\to X$ with closed point $p$ factors through every
+affine neighborhood of $p$, where the affine case says it is uniquely determined by
+the local homomorphism $\OO_{X,p}\to A$.  Thus the two constructions are inverse.
+\end{solution}
+
+\exercise{7.3.N}
+\begin{solution}
+\begin{enumerate}
+\item
+A morphism $f:X\to Y$ sends a $Z$-valued point $z:Z\to X$ to
+$f\circ z:Z\to Y$.  This is functorial in $Z$ by associativity of composition.
+
+\item
+For example, $\Spec\C\to\Spec\C$ induced by the identity and by complex
+conjugation have the same underlying one-point map but are distinct morphisms.
+
+Now suppose $f,g:X\to Y$ induce the same maps $X(Z)\to Y(Z)$ for every scheme
+$Z$.  Taking $Z=X$ and the $X$-valued point $\id_X\in X(X)$, we get
+$f=f\circ\id_X=g\circ\id_X=g$.  Thus all scheme-valued points determine the
+morphism.
+\end{enumerate}
+\end{solution}
+
+\exercise{7.3.O}
+\begin{solution}
+\begin{enumerate}
+\item
+Let $X_i=D(f_i)\subset X$.  The hypothesis that the $f_i$ have no common zero
+means that the $X_i$ cover $X$.  On $X_i$, define a morphism to the standard
+affine chart $U_i=\Spec B[x_{0/i},\dots,\widehat{x_{i/i}},\dots,x_{n/i}]$ of
+$\Pp^n_B$ by
+\[
+  x_{j/i}\longmapsto f_j/f_i\in\Gamma(X_i,\OO_X).
+\]
+On $X_i\cap X_\ell$, these maps agree because
+$x_{j/\ell}=x_{j/i}/x_{\ell/i}$ and both sides pull back to $f_j/f_\ell$.
+Therefore the local morphisms glue to a morphism $X\to\Pp^n_B$.  The
+construction is over $B$ because the structural maps from $B$ agree on each chart.
+
+\item
+Since $g$ is nowhere vanishing, $D(gf_i)=D(f_i)$ and
+$(gf_j)/(gf_i)=f_j/f_i$ on this open.  The affine-chart descriptions of
+$[f_0,\dots,f_n]$ and $[gf_0,\dots,gf_n]$ therefore coincide on the same open
+cover, so the glued morphisms are equal.
+\end{enumerate}
+\end{solution}
+
+\exercise{7.3.P}
+\begin{solution}
+For an affine reduced finite type scheme
+$X=\Spec\C[z_1,\dots,z_n]/I$, define $X^{\mathrm{an}}$ to be the common zero
+locus of $I$ in $\C^n$, equipped with its sheaf of holomorphic functions modulo
+the radical analytic ideal generated by $I$, i.e. with its reduced analytic
+structure.  If another presentation of the same \(\C\)-algebra is chosen, the
+coordinate functions from the two presentations induce mutually inverse
+holomorphic maps, because both are induced by the same regular functions on
+\(X\).  Thus the affine analytification is independent of presentation.  If
+$D(f)\subset X$ is a distinguished open,
+then $(D(f))^{\mathrm{an}}$ is the open analytic subset of $X^{\mathrm{an}}$ where
+the holomorphic function $f$ is nonzero.  This compatibility follows from the
+analytic description of localization as restricting to the nonvanishing locus.
+
+For a general reduced finite type $\C$-scheme $X$, choose an affine open cover
+$X=\bigcup U_i$ and glue the analytic spaces $U_i^{\mathrm{an}}$ along
+$(U_i\cap U_j)^{\mathrm{an}}$.  The preceding compatibility on distinguished
+opens, together with the fact that affine intersections are covered by distinguished
+opens, shows that the gluing maps are canonical and satisfy the cocycle condition.
+Thus the resulting analytic prevariety is independent of the affine cover.
+
+The closed points of an affine $X=\Spec R$ correspond, by the weak Nullstellensatz,
+to maximal ideals of $R$, equivalently to $\C$-algebra homomorphisms
+$R\to\C$, equivalently to points of the analytic zero locus.  These bijections are
+compatible with restriction to affine opens, so they glue to a bijection between the
+closed points of $X$ and the points of $X^{\mathrm{an}}$.
+\end{solution}
+
+\exercise{7.3.Q}
+\begin{solution}
+First suppose $X=\Spec R$ and $Y=\Spec S$ are affine, and that
+$\pi:X\to Y$ is induced by a $\C$-algebra map $S\to R$.  Choose presentations of
+$R$ and $S$ as finite type reduced $\C$-algebras.  The images of generators of $S$
+in $R$ are polynomial functions on $X^{\mathrm{an}}$, so they define a holomorphic
+map $X^{\mathrm{an}}\to Y^{\mathrm{an}}$ satisfying the equations of $Y$.
+By the presentation-independence in Exercise 7.3.P, this map and its pullback on
+analytic structure sheaves depend only on \(S\to R\), not on the chosen affine
+embeddings.
+
+For general $X$ and $Y$, choose affine open covers.  The inverse image of an
+affine open in $Y$ is covered by affine opens in $X$, and the preceding construction
+on these pieces is compatible with restriction.  Therefore the affine analytic maps
+glue to a morphism $\pi^{\mathrm{an}}:X^{\mathrm{an}}\to Y^{\mathrm{an}}$.  Identity
+morphisms analytify to identity maps, and composition is preserved because on
+affine pieces both are induced by composition of the corresponding
+$\C$-algebra maps.  Hence analytification is a functor.
+\end{solution}
+
+\subsection{Morphisms and Proj}
+
+\exercise{7.4.A}
+\begin{solution}
+Let $\varphi:S_\bullet\to R_\bullet$ be graded with $S_n$ mapping to $R_{dn}$.
+For a homogeneous $f\in S_+$, the ring map sends $f$ to a homogeneous element
+$\varphi(f)\in R_+$.  It induces a degree-zero map
+\[
+  (S_\bullet[f^{-1}])_0\longrightarrow
+  (R_\bullet[\varphi(f)^{-1}])_0,
+\]
+because an element $s/f^m$ of degree $0$ maps to
+$\varphi(s)/\varphi(f)^m$, again of degree $0$ after multiplying degrees by $d$.
+Thus we get a morphism
+\[
+  D_+(\varphi(f))\longrightarrow D_+(f).
+\]
+If $D_+(g)\subset D_+(f)$, the two maps restrict compatibly by functoriality of
+localization.  Hence the maps for all homogeneous $f\in S_+$ glue.  Their domains
+cover precisely the complement of
+$V(\varphi(S_+))$, since a homogeneous prime of $R_\bullet$ is outside this closed
+set exactly when it does not contain some $\varphi(f)$ with $f\in S_+$.  We obtain
+\[
+  \operatorname{Proj}R_\bullet\setminus V(\varphi(S_+))
+  \longrightarrow \operatorname{Proj}S_\bullet .
+\]
+If $V(\varphi(S_+))=\varnothing$, this is defined on all of $\operatorname{Proj}R_\bullet$.
+When $\varphi$ is a morphism of $A$-algebras, all the displayed affine maps are
+maps of $A$-algebras, so the glued morphism is a morphism of $A$-schemes.
+\end{solution}
+
+\exercise{7.4.B}
+\begin{solution}
+Let $\mathfrak p\in\operatorname{Proj}R_\bullet$.  If
+$\sqrt{(\varphi(S_+))}=R_+$, then $R_+\subset\mathfrak p$ would follow from
+$(\varphi(S_+))\subset\mathfrak p$, because $\mathfrak p$ is prime and hence
+radical.  But homogeneous primes in $\operatorname{Proj}R_\bullet$ do not contain
+$R_+$.  Therefore no point of $\operatorname{Proj}R_\bullet$ lies in
+$V(\varphi(S_+))$, so the hypothesis of Exercise 7.4.A is satisfied.
+\end{solution}
+
+\exercise{7.4.C}
+\begin{solution}
+In $R_\bullet=k[x,y,z]/(xz,yz,z^2)$, every homogeneous prime not containing
+$R_+=(x,y,z)$ must avoid some positive-degree element.  Since $z^2=0$, every
+prime contains $z$, so the homogeneous primes of $\operatorname{Proj}R_\bullet$
+are exactly the homogeneous primes of $k[x,y]$ not containing $(x,y)$.  Thus
+$\operatorname{Proj}R_\bullet\cong\Pp^1_k$.  The same argument gives
+$\operatorname{Proj}S_\bullet\cong\Pp^1_k$.
+
+The two maps $S_\bullet\to R_\bullet$ agree after quotienting both source and
+target by the nilpotent ideals generated by $c$ and $z$, where they both become
+$k[a,b]\to k[x,y]$ with $a\mapsto x$ and $b\mapsto y$.  On the standard opens
+$D_+(a)$ and $D_+(b)$, the degree-zero coordinate maps are therefore identical:
+$b/a\mapsto y/x$ and $a/b\mapsto x/y$.  These opens cover
+$\operatorname{Proj}S_\bullet$, so the induced morphisms
+$\operatorname{Proj}R_\bullet\to\operatorname{Proj}S_\bullet$ are the same.
+\end{solution}
+
+\exercise{7.4.D}
+\begin{solution}
+The inclusion $S_\bullet^{(n)}\into S_\bullet$ induces a morphism
+$\operatorname{Proj}S_\bullet\to\operatorname{Proj}S_\bullet^{(n)}$.  If
+$f\in S_{mn}$ is homogeneous of degree divisible by $n$, then the distinguished
+open $D_+(f)$ exists in both Proj's, and
+\[
+  (S_\bullet[f^{-1}])_0=(S_\bullet^{(n)}[f^{-1}])_0.
+\]
+Indeed an element $s/f^r$ has old degree zero iff $\deg s=r\deg f$, hence
+$s\in S_{r\deg f}$ lies in the Veronese subring.  Thus the two schemes have
+canonically identical affine opens $D_+(f)$.
+
+Such opens cover $\operatorname{Proj}S_\bullet$: if $\mathfrak p$ is a homogeneous
+prime not containing $S_+$, choose homogeneous $g\in S_+\setminus\mathfrak p$;
+then $g^n\in S_\bullet^{(n)}$ and $g^n\notin\mathfrak p$.  The identifications above
+are compatible on overlaps, so they glue to an isomorphism
+$\operatorname{Proj}S_\bullet\cong\operatorname{Proj}S_\bullet^{(n)}$.
+\end{solution}
+
+\exercise{7.4.E}
+\begin{solution}
+Assume $S_\bullet$ is generated over $S_0$ by $S_1$.  An element of
+$S_{mn}$ is a sum of products of $mn$ degree-one elements.  Group each monomial
+into $m$ blocks of $n$ degree-one factors.  Each block lies in $S_n$, which is
+degree $1$ in the Veronese grading.  Hence every element of old degree $mn$ is
+generated by elements of old degree $n$, so $S_\bullet^{(n)}$ is generated in
+degree $1$.
+\end{solution}
+
+\exercise{7.4.F}
+\begin{solution}
+A precise formulation is: suppose $R_0=S_0$ and there is an integer $N$ such that
+$R_m=S_m$ for all $m\ge N$, with the same multiplications among these graded
+pieces.
+Choose $n\ge N$.  Then the Veronese subrings
+$R_\bullet^{(n)}=\bigoplus_{j\ge0}R_{nj}$ and
+$S_\bullet^{(n)}=\bigoplus_{j\ge0}S_{nj}$ are the same graded ring.  Therefore
+\[
+  \operatorname{Proj}R_\bullet
+  \cong\operatorname{Proj}R_\bullet^{(n)}
+  \cong\operatorname{Proj}S_\bullet^{(n)}
+  \cong\operatorname{Proj}S_\bullet,
+\]
+using Exercise 7.4.D for the first and last isomorphisms.
+\end{solution}
+
+\exercise{7.4.G}
+\begin{solution}
+Let $x_1,\dots,x_r$ be homogeneous generators of degrees $d_1,\dots,d_r>0$.
+Set $D=r\,d_1\cdots d_r$.  We claim that the $D$th Veronese is generated in new
+degree $1$.  It suffices to check monomials in the $x_i$.  Let
+$x_1^{a_1}\cdots x_r^{a_r}$ have old degree $mD$ with $m\ge2$.  If
+$a_i<(\prod_j d_j)/d_i$ for every $i$, then its degree is
+\[
+  \sum_i a_id_i < \sum_i \prod_j d_j = r\prod_j d_j=D,
+\]
+contradicting $mD\ge2D$.  Hence some $a_i\ge(\prod_jd_j)/d_i$, and the monomial
+is divisible by $x_i^{D/d_i}$, an element of old degree $D$.  Repeating this
+division writes the monomial as a product of old-degree-$D$ monomials.  Thus
+$S_\bullet^{(D)}$ is generated in degree $1$.
+\end{solution}
+
+\exercise{7.4.H}
+\begin{solution}
+Let $S_\bullet$ be generated as a graded \(S_0\)-algebra by homogeneous elements
+\(x_1,\dots,x_r\) of positive degrees \(d_1,\dots,d_r\).  By the argument of Exercise 7.4.G, there exists $N$ such that
+$S_\bullet^{(nN)}$ is generated in degree $1$, hence is finitely generated.  Now
+decompose the $n$th Veronese into residue classes modulo $N$:
+\[
+  S_\bullet^{(n)}=\bigoplus_{j=0}^{N-1}\bigoplus_{m\ge0} S_{n(Nm+j)} .
+\]
+For fixed $j$, the summand $\bigoplus_{m\ge0}S_{n(Nm+j)}$ is a finitely generated
+module over $S_\bullet^{(nN)}$.  Indeed, every homogeneous element is an
+\(S_0\)-linear combination of monomials in the \(x_i\).  If such a monomial has
+weighted degree \(n(Nm+j)\) with \(m\) large, the finite semigroup argument from
+Exercise 7.4.G lets us subtract a nonnegative exponent vector of weighted degree
+\(nN\); repeating leaves only one of finitely many initial weighted degrees.  Those
+initial pieces generate the whole \(j\)-summand over \(S_\bullet^{(nN)}\).
+Therefore
+$S_\bullet^{(n)}$ is a finite module over the finitely generated ring
+$S_\bullet^{(nN)}$, and is itself finitely generated.
+\end{solution}
+
+\subsection{Rational Maps}
+
+\exercise{7.5.A}
+\begin{solution}
+A rational map $X\dashrightarrow\A^1$ is represented by a morphism
+$U\to\A^1$ on a dense open $U\subset X$.  By Exercise 7.3.G, this is the same as a
+regular function in $\Gamma(U,\OO_X)$.  Passing to the equivalence relation on
+rational maps identifies two such functions if they agree on some dense open
+subset of the intersection of their domains.  This is exactly the usual equivalence
+relation defining rational functions on a reduced scheme.  Hence rational maps
+$X\dashrightarrow\A^1$ are naturally identified with rational functions on $X$.
+\end{solution}
+
+\exercise{7.5.B}
+\begin{solution}
+Let $\eta_X$ and $\eta_Y$ be the generic points.  If a representative
+$f:U\to Y$ is dominant, then $\overline{f(U)}=Y$.  Since $U$ is a nonempty open of
+the irreducible space $X$, it contains $\eta_X$, which is the generic point of
+$U$.  Hence $f(U)\subset\overline{\{f(\eta_X)\}}$.  The density of $f(U)$ forces
+$\overline{\{f(\eta_X)\}}=Y$, so $f(\eta_X)=\eta_Y$.
+
+Conversely, if $f(\eta_X)=\eta_Y$, then $\eta_Y\in f(U)$, so the image is dense in
+$Y$.  The condition is independent of the representative, since any two
+representatives agree on a dense open subset, which contains $\eta_X$.
+\end{solution}
+
+\exercise{7.5.C}
+\begin{solution}
+Let $f:X\dashrightarrow Y$ be represented by a dominant morphism $U\to Y$, with
+$X$ and $Y$ integral.  The generic point of $X$ lies in $U$ and maps to the generic
+point of $Y$ by Exercise 7.5.B.  Pullback of rational functions along
+$U\to Y$ therefore sends a germ at $\eta_Y$ to a germ at $\eta_X$, giving an
+injective homomorphism
+\[
+  K(Y)=\OO_{Y,\eta_Y}\longrightarrow \OO_{X,\eta_X}=K(X).
+\]
+Equivalent representatives agree on a dense open subset, hence induce the same
+map on generic stalks.  Composition of dominant rational maps corresponds to
+composition of these field homomorphisms in the opposite direction.
+\end{solution}
+
+\exercise{7.5.D}
+\begin{solution}
+Choose generators $x_1,\dots,x_n$ of $K$ over $k$ and define
+$\varphi:k[t_1,\dots,t_n]\to K$ by $t_i\mapsto x_i$.  Its kernel
+$\mathfrak p$ is prime because $K$ is a field.  Let
+$A=k[t_1,\dots,t_n]/\mathfrak p$.  Then $A$ is a finitely generated $k$-domain, so
+$X=\Spec A$ is an irreducible affine $k$-scheme of finite type.
+
+The induced subring $A\subset K$ is $k[x_1,\dots,x_n]$.  Since the $x_i$
+generate $K$ as a field over $k$, the fraction field of $A$ is exactly $K$.
+Thus $K(X)=K$.
+\end{solution}
+
+\exercise{7.5.E}
+\begin{solution}
+Send an integral affine $k$-variety $X$ to its function field $K(X)$.  A dominant
+rational map $X\dashrightarrow Y$ gives by Exercise 7.5.C a $k$-embedding
+$K(Y)\into K(X)$, so this is a contravariant functor to finitely generated field
+extensions of $k$.
+
+It is essentially surjective by Exercise 7.5.D.  It is full by Proposition 7.5.7:
+every $k$-embedding $K(Y)\into K(X)$ comes from a dominant rational map
+$X\dashrightarrow Y$.  It is faithful because a rational map to an integral affine
+variety $Y=\Spec B$ is determined on a dense open affine of $X$ by the pullbacks
+of the elements of $B$, hence by the induced map $K(Y)\to K(X)$.  Therefore the
+category of integral affine $k$-varieties with dominant rational maps is equivalent
+to the opposite category of finitely generated field extensions of $k$.
+\end{solution}
+
+\exercise{7.5.F}
+\begin{solution}
+From the parametrization of the rational points on $x^2+y^2=1$,
+\[
+  x=\frac{m^2-1}{m^2+1},\qquad
+  y=\frac{-2m}{m^2+1},
+\]
+write $m=-u/v$ with coprime integers $u,v$.  Then
+\[
+  x=\frac{u^2-v^2}{u^2+v^2},\qquad
+  y=\frac{2uv}{u^2+v^2}.
+\]
+Multiplying by $u^2+v^2$ gives the Pythagorean triple
+\[
+  (u^2-v^2,\;2uv,\;u^2+v^2).
+\]
+Allowing an additional common integer factor and signs gives all integer
+Pythagorean triples: if $a^2+b^2=c^2$ with $c\ne0$, then
+$(a/c,b/c)$ is a rational point of the unit circle, hence arises from the above
+parametrization; clearing denominators yields the displayed formula up to a
+common factor.
+\end{solution}
+
+\exercise{7.5.G}
+\begin{solution}
+Assume $\operatorname{char}k\ne2$.  Define
+\[
+  \Pp^1_k\longrightarrow C\subset\Pp^2_k,\qquad
+  [s:t]\longmapsto [s^2-t^2:2st:s^2+t^2].
+\]
+The equation $x^2+y^2=z^2$ is satisfied because
+$(s^2-t^2)^2+(2st)^2=(s^2+t^2)^2$.
+
+Define an inverse on the two standard opens of $C$ by
+\[
+  [x:y:z]\longmapsto [z+x:y]\quad\text{where }(z+x,y)\ne(0,0),
+\]
+and
+\[
+  [x:y:z]\longmapsto [y:z-x]\quad\text{where }(y,z-x)\ne(0,0).
+\]
+These formulas agree on the overlap because
+$(z+x)(z-x)=z^2-x^2=y^2$, so $[z+x:y]=[y:z-x]$.  They cover $C$: if both pairs
+vanished, then $y=0$, $z=-x$, and $z=x$, forcing $x=z=0$, impossible in
+projective space.  Composing with the first displayed map gives the identity on
+both sides by direct substitution, using $2$ invertible.  Hence
+$C\cong\Pp^1_k$.
+\end{solution}
+
+\exercise{7.5.H}
+\begin{solution}
+Project from the singular point $(0,0)$.  A line through the origin has equation
+$y=tx$.  Substituting in $y^2=x^3+x^2=x^2(x+1)$ gives
+$t^2x^2=x^2(x+1)$.  Away from the origin the second intersection point has
+$x=t^2-1$ and $y=t(t^2-1)$.
+
+Thus every nonzero rational point is of the form
+\[
+  (x,y)=(t^2-1,\;t(t^2-1))\qquad (t\in\Q),
+\]
+and these points all satisfy the equation.  The node itself is the point
+$(0,0)$, obtained as the exceptional point not captured by the slope on the
+punctured curve.  Equivalently, the rational map
+$(x,y)\mapsto y/x$ from the curve to $\A^1_\Q$ has rational inverse
+$t\mapsto(t^2-1,t(t^2-1))$ on dense opens.  Therefore the rational solutions are
+\[
+  (0,0)\quad\text{and}\quad (t^2-1,\;t(t^2-1))\text{ for }t\in\Q .
+\]
+\end{solution}
+
+\exercise{7.5.I}
+\begin{solution}
+Use the rational point $P=[1:0:1:0]\in Q$.  A line through $P$ is determined,
+away from a lower-dimensional exceptional set, by a point of the plane
+$x=0$; write this point as $[0:a:b:c]$.  Points on the line have the form
+\[
+  [\lambda:\mu a:\lambda+\mu b:\mu c].
+\]
+Substituting in $x^2+y^2=w^2+z^2$ and canceling the known root $\mu=0$ gives
+\[
+  2\lambda b+\mu(b^2+c^2-a^2)=0.
+\]
+Thus the second intersection point is
+\[
+  [a^2-b^2-c^2:\;2ab:\;a^2+b^2-c^2:\;2bc].
+\]
+This gives a rational map $\Pp^2_\Q\dashrightarrow Q$, and the inverse rational
+map is projection from $P$ to the plane $x=0$.  On the open where the relevant
+line is not contained in $Q$ and the projected point is defined, these maps are
+inverse, so $Q$ is birational to $\Pp^2_\Q$.
+
+Consequently all rational points in the dense open are obtained from rational
+$[a:b:c]\in\Pp^2(\Q)$ by the displayed formula.  The remaining rational points
+lie on the two lines through $P$ contained in $Q$:
+\[
+  [x:y:x:y]\quad\text{and}\quad [x:y:x:-y].
+\]
+Together with the parametrized dense open, these give all rational points of $Q$.
+\end{solution}
+
+\exercise{7.5.J}
+\begin{solution}
+On the locus $xyz\ne0$, the expression $[1/x:1/y:1/z]$ equals
+$[yz:xz:xy]$.  The latter formula defines a morphism to $\Pp^2_k$ wherever the
+three homogeneous forms $yz,xz,xy$ do not vanish simultaneously.  They vanish
+simultaneously exactly when at least two of $x,y,z$ are zero, i.e. at the three
+coordinate points
+\[
+  [1:0:0],\quad [0:1:0],\quad [0:0:1].
+\]
+Therefore the domain of definition is the complement of these three points.  The
+same formula applied twice gives
+\[
+  [yz:xz:xy]\longmapsto [x^2yz:xy^2z:xyz^2]=[x:y:z]
+\]
+on the dense open $xyz\ne0$, so the Cremona transformation is birational and is
+its own rational inverse.
+\end{solution}
+
+\exercise{7.5.K}
+\begin{solution}
+Suppose there were a dominant rational map $\Pp^1_\C\dashrightarrow C$, where
+$C$ is the Fermat curve $X^n+Y^n=Z^n$ with $n>2$.  On function fields this gives a
+nonconstant solution $f^n+g^n=h^n$ in $\C(t)$.  Clearing denominators and
+removing the common divisor gives a solution by relatively prime polynomials
+$f,g,h\in\C[t]$, not all constant, chosen with $\max(\deg f,\deg g,\deg h)$ minimal.
+
+Let $\zeta$ be a primitive $n$th root of unity.  Since
+\[
+  h^n-g^n=\prod_{i=0}^{n-1}(h-\zeta^i g)=f^n
+\]
+and $\C[t]$ is a UFD, the factors $h-\zeta^i g$ are pairwise coprime up to
+constants: any common divisor of two of them divides both $g$ and $h$, hence
+also $f$.  Thus each factor is a constant times an $n$th power; absorbing constants
+into $n$th roots over $\C$, write
+$h-g=u^n$, $h-\zeta g=v^n$, and $h-\zeta^2g=w^n$.
+There are nonzero constants $\alpha,\beta$ with
+\[
+  (h-g)+\alpha(h-\zeta g)=\beta(h-\zeta^2g),
+\]
+so $u^n+\alpha v^n=\beta w^n$.  After rescaling $v,w$ by constants, this gives a
+new polynomial solution of the same Fermat form.
+
+The degrees of $u,v,w$ are strictly smaller than the maximum degree of
+$f,g,h$, because $n>2$ and at least one of $h-\zeta^i g$ is nonconstant of degree
+at most $\max(\deg g,\deg h)$.  This contradicts minimality.  Hence no such
+nonconstant solution, and therefore no dominant rational map, exists.  For
+$n=2$ the descent does not force a smaller solution in the same way, reflecting the
+rational parametrization of conics.
+\end{solution}
+
+\exercise{7.5.L}
+\begin{solution}
+Take $X=\Pp^1_\C$ and let $Y$ be the smooth Fermat curve
+$x^n+y^n=z^n\subset\Pp^2_\C$ for some $n>2$ (smoothness follows from the
+Jacobian criterion, since the partial derivatives cannot vanish simultaneously on
+the projective curve in characteristic $0$).  If nonempty open subsets
+$U\subset X$ and $V\subset Y$ were isomorphic, then the inclusion
+$V\into Y$ composed with $U\cong V$ would define a dominant rational map
+$\Pp^1_\C\dashrightarrow Y$.  This contradicts Exercise 7.5.K.  Hence no
+nonempty open subset of $X$ is isomorphic to a nonempty open subset of $Y$.
+\end{solution}
+
+\exercise{7.5.M}
+\begin{solution}
+\begin{enumerate}
+\item
+Assume a counterexample $(P,Q)$ is chosen with
+$\max(\deg P,\deg Q)$ minimal.  After replacing two of the four square linear
+combinations by a basis of their span, we may write the four as
+$P,Q,P-Q,P-\lambda Q$ with $\lambda\ne0,1$.  Let $P=u^2$ and $Q=v^2$.
+Since $P$ and $Q$ are relatively prime, so are $u$ and $v$.  From
+$u^2-v^2=(u-v)(u+v)$ and $u^2-\lambda v^2=(u-\sqrt\lambda v)(u+\sqrt\lambda v)$,
+the two factors in each product are relatively prime up to constants; hence each
+factor is a square up to a scalar.  Thus four linear combinations of $u$ and $v$ are
+squares, no two scalar multiples.  If $P,Q$ are not both constant, then
+$0<\max(\deg u,\deg v)<\max(\deg P,\deg Q)$, contradicting minimality.
+Therefore $P,Q$ are constant.
+
+\item
+Write $x=p/q$ and $y=r/s$ in lowest terms.  Clearing denominators gives
+\[
+  r^2q^3=s^2(p-aq)(p-bq)(p-cq).
+\]
+Since $(p,q)=1$, the factors $p-aq$, $p-bq$, $p-cq$ are each relatively prime to
+$q$; since $(r,s)=1$, comparing divisibility on the two sides gives
+$s^2\mid q^3$ and $q^3\mid s^2$, hence $s^2=\delta q^3$ for some
+$\delta\in\C^*$.  Then
+\[
+  r^2=\delta(p-aq)(p-bq)(p-cq).
+\]
+The three factors on the right are pairwise relatively prime up to constants
+because their differences are nonzero scalar multiples of $q$, and each is also
+relatively prime to $q$.  Since $\C[t]$ is a UFD, each of
+$p-aq$, $p-bq$, $p-cq$ is a scalar times a square; and $q$ is a scalar times a
+square because $s^2=\delta q^3$.  Thus four distinct linear combinations of
+$p$ and $q$ are squares up to constants.  Part (a) implies $p$ and $q$ are constant,
+so $x=p/q$ is constant, and then $y^2=(x-a)(x-b)(x-c)$ makes $y$ constant as well.
+\end{enumerate}
+\end{solution}
+
+\subsection{Representable Functors and Group Schemes}
+
+\exercise{7.6.A}
+\begin{solution}
+In the category of $\C$-schemes,
+\[
+  \Hom_\C(X,\A^1_\C)=\Hom_\C(X,\Spec\C[t]).
+\]
+By Exercise 7.3.G, morphisms $X\to\Spec\C[t]$ correspond to ring maps
+$\C[t]\to\Gamma(X,\OO_X)$.  Requiring the morphism to be over $\Spec\C$ means
+that this ring map is a $\C$-algebra map.  Such maps are uniquely determined by
+the image of $t$, and that image may be any global function on $X$.  The same
+argument works over any base ring $A$.
+\end{solution}
+
+\exercise{7.6.B}
+\begin{solution}
+For an integral scheme $X$, a rational map $X\dashrightarrow\A^1_\Z$ is a
+morphism $U\to\A^1_\Z$ from a nonempty open subset $U\subset X$, modulo
+agreement on a smaller nonempty open.  By Exercise 7.3.G, such a morphism is
+the same as an element of $\Gamma(U,\OO_X)$.  Modding out by agreement on a
+smaller nonempty open is exactly the definition of a rational function on the
+integral scheme $X$, equivalently an element of $K(X)$.
+\end{solution}
+
+\exercise{7.6.C}
+\begin{solution}
+Let $\alpha:h_Y\xto{\sim}F$ and $\beta:h_Z\xto{\sim}F$ be representing
+isomorphisms.  Then $\gamma=\beta^{-1}\alpha:h_Y\to h_Z$ is a natural
+isomorphism.  The element $\gamma_Y(\id_Y)\in h_Z(Y)=\Hom(Y,Z)$ is a morphism
+$f:Y\to Z$.  Similarly $\gamma^{-1}_Z(\id_Z)$ is a morphism $g:Z\to Y$.
+Naturality gives
+\[
+  h_Z(f)(\id_Z)=f,\qquad h_Y(g)(\id_Y)=g,
+\]
+and applying the same naturality square to $\id_Y$ and $\id_Z$ shows
+$g\circ f=\id_Y$ and $f\circ g=\id_Z$.  Hence $f$ is an isomorphism.
+
+If another isomorphism $f':Y\to Z$ induced the same natural isomorphism
+$h_Y\to h_Z$, then evaluating at $Y$ on $\id_Y$ gives $f'=f$.  Thus the
+isomorphism is unique.
+\end{solution}
+
+\exercise{7.6.D}
+\begin{solution}
+The constant one-point functor is represented by the final object of schemes,
+$\Spec\Z$.  Indeed, for every scheme $X$ there is a unique morphism
+$X\to\Spec\Z$ by Exercise 7.3.J, so
+$h_{\Spec\Z}(X)=\Hom(X,\Spec\Z)$ is a one-element set, naturally in $X$.
+\end{solution}
+
+\exercise{7.6.E}
+\begin{solution}
+\begin{enumerate}
+\item
+For every scheme $X$,
+\[
+ \Hom(X,\A^n_\Z)=\Hom(X,\Spec\Z[t_1,\dots,t_n])
+ \cong \Hom_{\mathrm{Ring}}(\Z[t_1,\dots,t_n],\Gamma(X,\OO_X)).
+\]
+The last set is naturally identified with $n$-tuples
+$(f_1,\dots,f_n)$ of global functions by sending a ring map to the images of the
+$t_i$.  For $n=2$, this says that $\A^2_\Z$ represents the product functor
+$X\mapsto\Gamma(X,\OO_X)\times\Gamma(X,\OO_X)$, while
+$\A^1_\Z\times\A^1_\Z$ represents the same functor.  By uniqueness of
+representing objects, $\A^1_\Z\times_\Z\A^1_\Z\cong\A^2_\Z$.
+
+\item
+Similarly,
+\[
+  \Hom(X,\Spec\Z[t,t^{-1}])
+  \cong \Hom_{\mathrm{Ring}}(\Z[t,t^{-1}],\Gamma(X,\OO_X)).
+\]
+A ring map from $\Z[t,t^{-1}]$ is uniquely determined by the image of $t$, and
+that image must be a unit; conversely every unit defines such a map.  Thus
+$\Spec\Z[t,t^{-1}]$ represents the functor of invertible global functions.
+\end{enumerate}
+\end{solution}
+
+\exercise{7.6.F}
+\begin{solution}
+Given a morphism \(f:X\to\Spec A\), pullback of global functions gives a ring map
+\(A\to\Gamma(X,\OO_X)\).  Conversely let \(\varphi:A\to\Gamma(X,\OO_X)\) be a
+ring map.  For \(x\in X\), let \(\varphi_x:A\to\OO_{X,x}\) be the composite with
+the stalk map, and define
+\[
+  f(x)=\varphi_x^{-1}(\mathfrak m_x).
+\]
+This is a prime ideal because \(\OO_{X,x}\) is local.
+
+For \(a\in A\), the preimage of \(D(a)\subset\Spec A\) is the locus where the
+section \(\varphi(a)\) is invertible in the stalk, which is open in a locally ringed
+space.  Thus \(f\) is continuous.  On \(f^{-1}D(a)\), the section \(\varphi(a)\) is
+invertible, so \(\varphi\) localizes to
+\[
+  A_a\longrightarrow \Gamma(f^{-1}D(a),\OO_X).
+\]
+These localized maps are compatible on refinements \(D(b)\subset D(a)\), hence
+define a morphism of sheaves \(\OO_{\Spec A}\to f_*\OO_X\).  At \(x\) the induced
+map \(A_{f(x)}\to\OO_{X,x}\) is local by construction of \(f(x)\).  Therefore this
+is a morphism of locally ringed spaces.  The two constructions are inverse because
+both are determined on the distinguished base by the same localization maps.
+\end{solution}
+
+\exercise{7.6.G}
+\begin{solution}
+Use the additive group law.  By $\A^1_\Z\times\A^1_\Z\cong\Spec\Z[t_1,t_2]$,
+define
+\[
+  m:\A^1_\Z\times\A^1_\Z\to\A^1_\Z
+  \quad\text{by}\quad
+  \Z[t]\to\Z[t_1,t_2],\; t\mapsto t_1+t_2.
+\]
+Define inverse by $\Z[t]\to\Z[t]$, $t\mapsto -t$, and identity by
+$\Z[t]\to\Z$, $t\mapsto0$.  The associativity, identity, and inverse diagrams
+become the polynomial identities
+\[
+  (t_1+t_2)+t_3=t_1+(t_2+t_3),\qquad t+0=t=0+t,\qquad t+(-t)=0=(-t)+t.
+\]
+Thus $\A^1_\Z$ is a group scheme.
+\end{solution}
+
+\exercise{7.6.H}
+\begin{solution}
+For $a,b\in\Mor(X,G)$, define
+\[
+  a\cdot b:=m\circ(a,b):X\to G\times G\to G,
+\]
+where $(a,b)$ is the product morphism.  Define $a^{-1}=i\circ a$, and define the
+identity element as $e\circ u_X$, where $u_X:X\to Z$ is the unique morphism to
+the final object.  The associativity, identity, and inverse axioms for the group
+object, after precomposition by $X$, become exactly the group axioms on
+$\Mor(X,G)$.
+
+If $h:X'\to X$, then $(a\cdot b)\circ h=(a\circ h)\cdot(b\circ h)$, and similarly
+for identity and inverse, by associativity of composition and the universal
+property of products.  Hence $\Mor(\cdot,G)$ is a contravariant functor to groups.
+\end{solution}
+
+\exercise{7.6.I}
+\begin{solution}
+Under the bijection $\Mor(X,\A^1_\Z)\cong\Gamma(X,\OO_X)$, a morphism
+$f:X\to\A^1_\Z$ corresponds to $f^\sharp(t)$.  If $f$ and $g$ correspond to
+sections $a$ and $b$, then their product in the group structure of Exercise 7.6.H is
+$m\circ(f,g)$.  Pulling back $t$ gives
+\[
+  (f,g)^\sharp(m^\sharp t)=(f,g)^\sharp(t_1+t_2)=a+b.
+\]
+The identity morphism corresponds to $0$, and inverse corresponds to $-a$.
+Thus the group structure on $\Mor(X,\A^1_\Z)$ is the additive group structure on
+$\Gamma(X,\OO_X)$.
+\end{solution}
+
+\exercise{7.6.J}
+\begin{solution}
+An abelian group object is a group object $G$ such that
+$m\circ\tau=m$, where $\tau:G\times G\to G\times G$ swaps the two factors.
+An abelian group scheme is an abelian group object in schemes, or in
+$S$-schemes if a base $S$ is fixed.
+
+A ring object in a category with finite products and a final object is an object $R$
+with two abelian-group structures corresponding to addition and multiplication
+data
+\[
+  +:R\times R\to R,\quad -:R\to R,\quad 0:Z\to R,
+\]
+\[
+  \cdot:R\times R\to R,\quad 1:Z\to R,
+\]
+such that the categorical diagrams expressing associativity and commutativity of
+addition, associativity of multiplication, the multiplicative identity, and both
+distributive laws commute.  A ring scheme is a ring object in the category of
+schemes, or in the category of schemes over a chosen base.
+\end{solution}
+
+\exercise{7.6.K}
+\begin{solution}
+Let $F:\mathcal C^{\op}\to\mathrm{Groups}$ and suppose the underlying set-valued
+functor is represented by $Y$.  Thus, naturally in $X$,
+$F(X)\cong\Hom(X,Y)$.  The multiplication maps
+$F(X)\times F(X)\to F(X)$ give a natural transformation
+\[
+  h_Y\times h_Y\longrightarrow h_Y.
+\]
+If $Y\times Y$ exists, then $h_Y\times h_Y\cong h_{Y\times Y}$, and by the
+Yoneda argument this natural transformation is induced by a unique morphism
+$m:Y\times Y\to Y$.  The inverse maps $F(X)\to F(X)$ similarly give a unique
+$i:Y\to Y$.  The identity elements define a natural transformation from the
+one-point functor $h_Z$ to $h_Y$, hence a unique $e:Z\to Y$.
+
+The group axioms hold after applying $\Hom(X,-)$ for every $X$, because they are
+the group axioms in $F(X)$.  Taking $X$ to be the relevant source object in each
+diagram, the Yoneda argument implies the diagrams themselves commute.  The
+same reasoning gives uniqueness of $m,i,e$.  For $F(X)=\Gamma(X,\OO_X)$ under
+addition, the representing object is $\A^1_\Z$, and this recovers
+$t\mapsto t_1+t_2$, $t\mapsto -t$, and $t\mapsto0$.
+\end{solution}
+
+\exercise{7.6.L}
+\begin{solution}
+For the additive group scheme $\A^n_\Z$, write
+$\A^n_\Z=\Spec\Z[t_1,\dots,t_n]$.  The structural maps are
+\[
+  m^\sharp(t_i)=t_i\otimes1+1\otimes t_i,\qquad
+  i^\sharp(t_i)=-t_i,\qquad
+  e^\sharp(t_i)=0.
+\]
+For $\G_m=\Spec\Z[t,t^{-1}]$, the represented functor is units under
+multiplication, so
+\[
+  m^\sharp(t)=t\otimes t,\qquad
+  i^\sharp(t)=t^{-1},\qquad
+  e^\sharp(t)=1.
+\]
+These formulas are forced by their effect on $X$-valued points.
+\end{solution}
+
+\exercise{7.6.M}
+\begin{solution}
+Let $G$ and $H$ be group objects.  On $G\times H$, define multiplication by
+\[
+ (G\times H)\times(G\times H)\cong(G\times G)\times(H\times H)
+   \xto{m_G\times m_H} G\times H.
+\]
+Define inverse by $i_G\times i_H:G\times H\to G\times H$, and identity by the
+product of $e_G:Z\to G$ and $e_H:Z\to H$.  Each group-object axiom for
+$G\times H$ is obtained by projecting to $G$ and to $H$, where it is exactly the
+corresponding axiom for $G$ or $H$.  Since maps into a product are determined by
+their projections, the axioms hold.
+\end{solution}
+
+\exercise{7.6.N}
+\begin{solution}
+\begin{enumerate}
+\item
+A morphism of group schemes $F:G\to H$ is a morphism of schemes compatible
+with multiplication, inverse, and identity: the diagrams
+$F\circ m_G=m_H\circ(F\times F)$, $F\circ i_G=i_H\circ F$, and
+$F\circ e_G=e_H$ commute.  The inverse condition follows from multiplication
+and identity, but it is harmless to include it.
+
+\item
+Over a base ring $A$, define
+\[
+  \operatorname{GL}_{n,A}
+  =\Spec A[x_{ij},u]/(\det(x_{ij})u-1).
+\]
+For an $A$-scheme $T$, maps $T\to\operatorname{GL}_{n,A}$ are exactly
+invertible $n\times n$ matrices with entries in $\Gamma(T,\OO_T)$, with $u$
+mapping to the inverse determinant.  Matrix multiplication, inverse, and the
+identity matrix define the group scheme structure.  The determinant morphism
+$\det:\operatorname{GL}_{n,A}\to\G_{m,A}=\Spec A[t,t^{-1}]$ is induced by
+$t\mapsto\det(x_{ij})$.
+
+\item
+The morphism $(\cdot n):\G_m\to\G_m$ is induced by
+$\Z[t,t^{-1}]\to\Z[t,t^{-1}]$, $t\mapsto t^n$.  It is a homomorphism of group
+schemes because on coordinate rings
+\[
+  (t_1t_2)^n=t_1^nt_2^n,\qquad 1^n=1,
+\]
+which is exactly compatibility with multiplication and identity on $X$-valued
+points.
+\end{enumerate}
+\end{solution}
+
+\exercise{7.6.O}
+\begin{solution}
+Let the functor $K(X)=\ker(\Mor(X,G_1)\to\Mor(X,G_2))$ be represented by
+$G_0$.  The inclusion of functors $K\into h_{G_1}$ corresponds, by the Yoneda
+argument, to a morphism $i:G_0\to G_1$.  Since $K(X)$ is a subgroup of
+$\Mor(X,G_1)$ functorially in $X$, Exercise 7.6.K gives $G_0$ a group scheme
+structure and makes $i$ a morphism of group schemes.
+
+The composite $G_0\to G_1\to G_2$ is the identity element after evaluating on all
+$X$-valued points, hence is the zero morphism of group schemes.  If
+$H\to G_1$ is any morphism of group schemes whose composite with $F$ is zero,
+then for every $X$ the induced map $\Mor(X,H)\to\Mor(X,G_1)$ lands in
+$K(X)$.  By representability this factors uniquely through
+$\Mor(X,G_0)$, naturally in $X$, hence by Yoneda through a unique morphism
+$H\to G_0$.  This is the kernel universal property.
+\end{solution}
+
+\exercise{7.6.P}
+\begin{solution}
+For any scheme $X$, the kernel of $(\cdot n):\G_m(X)\to\G_m(X)$ is the set of
+units $u\in\Gamma(X,\OO_X)^\times$ with $u^n=1$.  This functor is represented by
+\[
+  \mu_n=\Spec\Z[t,t^{-1}]/(t^n-1).
+\]
+Since $t^n-1=(t^n-1)t^{-n}t^n$, this is equivalently represented by
+$\Spec\Z[t]/(t^n-1)$ with $t$ automatically invertible.
+
+Over a field $k$ of characteristic $p$ dividing $n$, write $n=pm$.  Then
+$t^n-1=(t^m)^p-1=(t^m-1)^p$ in $k[t]$.  Thus $k[t]/(t^n-1)$ has nilpotents
+whenever $n>1$ and $p\mid n$; for instance the class of $t^m-1$ is nilpotent and
+nonzero after choosing a factor.  Hence $\mu_n$ over $k$ is nonreduced.
+\end{solution}
+
+\exercise{7.6.Q}
+\begin{solution}
+Over a base ring $A$,
+\[
+  \operatorname{GL}_{n,A}
+  =\Spec A[x_{ij},u]/(\det(x_{ij})u-1)
+\]
+and the determinant morphism is induced by $t\mapsto\det(x_{ij})$.  The kernel
+functor sends an $A$-scheme $T$ to the invertible matrices over
+$\Gamma(T,\OO_T)$ with determinant $1$.  This is represented by
+\[
+  \operatorname{SL}_{n,A}
+  =\Spec A[x_{ij}]/(\det(x_{ij})-1).
+\]
+Indeed, if $\det(x_{ij})=1$, the matrix is automatically invertible with adjugate
+inverse.  The inclusion $\operatorname{SL}_{n,A}\to\operatorname{GL}_{n,A}$ is
+given on rings by $x_{ij}\mapsto x_{ij}$ and $u\mapsto1$, and it satisfies the
+kernel universal property of Exercise 7.6.O.
+\end{solution}
+
+\exercise{7.6.R}
+\begin{solution}
+The functor represented by $\A^1_k$ is
+$X\mapsto\Gamma(X,\OO_X)$ on $k$-schemes.  This is naturally a ring, and
+pullback of functions is a ring homomorphism.  By the ring-object version of
+Exercise 7.6.K, the representing scheme $\A^1_k$ is therefore a ring $k$-scheme.
+Explicitly, addition is induced by $t\mapsto t_1+t_2$, multiplication by
+$t\mapsto t_1t_2$, additive inverse by $t\mapsto -t$, zero by $t\mapsto0$, and
+one by $t\mapsto1$.
+\end{solution}
+
+\exercise{7.6.S}
+\begin{solution}
+\begin{enumerate}
+\item
+A left action of a group scheme $G$ on a scheme $X$ is a morphism
+$a:G\times X\to X$ such that the diagrams expressing
+$a\circ(m\times\id_X)=a\circ(\id_G\times a)$ and
+$a\circ(e\times\id_X)=\id_X$ commute.
+
+\item
+Let $A=\bigoplus_{d\in\Z}A_d$ be a $\Z$-graded ring.  Define a coaction
+\[
+  A\longrightarrow A[t,t^{-1}],\qquad a\in A_d\longmapsto a\,t^d.
+\]
+This ring map gives an action $\G_m\times\Spec A\to\Spec A$; the coassociativity
+identity is exactly \((t_1t_2)^d=t_1^dt_2^d\), and the counit identity is
+\(t^d|_{t=1}=1\).  Multiplicativity uses \(A_dA_e\subset A_{d+e}\).
+
+Conversely, an action of $\G_m$ on $\Spec A$ is a coaction
+$\Delta:A\to A[t,t^{-1}]$ satisfying the same identities.  Write
+$\Delta(a)=\sum a_d t^d$ with finitely many nonzero terms.  The coaction
+identities imply $\Delta(a_d)=a_d t^d$.  Define
+\[
+  A_d=\{a\in A:\Delta(a)=a t^d\}.
+\]
+Multiplication compatibility implies \(A_dA_e\subset A_{d+e}\).  The counit gives
+$a=\sum a_d$, and uniqueness of Laurent coefficients makes the sum direct, so
+$A=\bigoplus_d A_d$ as a graded ring.  Replacing $d$ by $-d$ gives the alternate
+sign convention often used in the literature.
+\end{enumerate}
+\end{solution}
+
+\exercise{7.6.T}
+\begin{solution}
+For the additive group scheme $\A^1_\Z$, multiplication
+$m:\A^1_\Z\times\A^1_\Z\to\A^1_\Z$ is induced by
+\[
+  \Delta=m^\sharp:\Z[t]\longrightarrow \Z[t_1,t_2]\cong\Z[t]\otimes_\Z\Z[t],
+  \qquad t\longmapsto t\otimes1+1\otimes t.
+\]
+This is the comultiplication.  The counit is $t\mapsto0$, and the antipode is
+$t\mapsto -t$.
+\end{solution}
+
+\subsection{The Grassmannian}
+
+\exercise{7.7.A}
+\begin{solution}
+Let $v=(v_1,\dots,v_n)$ and $w=(w_1,\dots,w_n)$ be bases of $A^{\oplus n}$.
+Since $v$ is a basis, each $w_j$ has a unique expression
+$w_j=\sum_i m_{ij}v_i$, giving a matrix $M=(m_{ij})$.  The $A$-linear map sending
+$v_j$ to $w_j$ is represented by $M$ in the basis $v$.  Since it sends one basis to
+another, it is an automorphism of $A^{\oplus n}$.  Therefore $M$ is invertible over
+$A$, and its determinant is a unit.  Conversely, an invertible matrix has inverse
+over $A$, so it sends a basis to a basis.
+\end{solution}
+
+\exercise{7.7.B}
+\begin{solution}
+Write the universal $k$-plane over $U_v$ as the row span of the $k\times n$ matrix
+$A_v=(a_{ji})$, with $a_{ji}=\delta_{ji}$ for $i\le k$.  Let $M=(m_{ij})$ be the
+invertible change-of-basis matrix from $w$-coordinates to $v$-coordinates.  In the
+$w$-basis, the same rows are represented by $A_vM$.  The point lies in the
+$w$-chart exactly when the first $k$ columns of $A_vM$ form an invertible
+$k\times k$ matrix; let $\Delta_{vw}$ be its determinant.  Thus the overlap in
+$U_v$ is $D(\Delta_{vw})$.
+
+On this open, multiply $A_vM$ on the left by the inverse of its first $k$ columns.
+The resulting matrix has first $k$ columns equal to the identity, and its remaining
+entries are regular functions on $D(\Delta_{vw})$.  These functions define the
+coordinates $a'_{ji}$ on $U_w$.  The same construction with $v$ and $w$ reversed
+gives an inverse map on $D(\Delta_{wv})\subset U_w$.  Hence the two affine charts
+are glued along these distinguished opens by these mutually inverse morphisms.
+\end{solution}
+
+\exercise{7.7.C}
+\begin{solution}
+For bases $u,v,w$, the transition map from $U_v$ to $U_w$ is obtained by taking
+the matrix of the universal rank-$k$ row span in the $v$-basis, changing basis to
+the $w$-basis, and row-reducing by inverting the determinant of the first $k$
+columns.  On a triple overlap where all relevant determinants are invertible, doing
+the transition $u\to v$ and then $v\to w$ gives the same normalized matrix as
+changing basis directly from $u$ to $w$: both procedures start with the same
+rank-$k$ submodule of $A^{\oplus n}$ and produce the unique matrix whose first
+$k$ columns are the identity in the $w$-basis.
+
+Thus the transition isomorphisms satisfy the cocycle condition on triple
+intersections.  By the scheme gluing theorem, the affine schemes $U_v\cong
+\A_A^{k(n-k)}$, as $v$ ranges over all bases of $A^{\oplus n}$, glue to a scheme.
+This glued scheme is the Grassmannian $G(k,n)$ over $A$.
+\end{solution}

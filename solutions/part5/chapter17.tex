@@ -1,0 +1,534 @@
+\section*{Chapter 17}
+\addcontentsline{toc}{section}{Chapter 17}
+
+\exercise{17.1.A}
+\begin{solution}
+Let $X=\operatorname{Spec} A$ and let $\mathcal R=\widetilde R$. For an
+$X$-scheme $\mu:W\to X$, morphisms $W\to\operatorname{Spec} R$ over
+$\operatorname{Spec} A$ are, by the affine universal property, the same as
+$A$-algebra homomorphisms $R\to\Gamma(W,\mathcal O_W)$. These are the same
+as morphisms of sheaves of $\mathcal O_X$-algebras
+$\widetilde R\to\mu_*\mathcal O_W$, because maps from a quasicoherent sheaf
+on an affine scheme are determined by maps on global sections. This is the
+desired universal property.
+\end{solution}
+
+\exercise{17.1.B}
+\begin{solution}
+Choose an affine open cover $\{U_i=\operatorname{Spec} A_i\}$ of $X$. Over
+$U_i$ set $Z_i=\operatorname{Spec}\Gamma(U_i,\mathcal R)$. If
+$V\subset U_i\cap U_j$ is affine, Exercise 17.1.A and Proposition 17.1.3
+identify both restrictions $Z_i|_V$ and $Z_j|_V$ with the object satisfying
+the universal property for $(V,\mathcal R|_V)$; by uniqueness they are
+canonically isomorphic. These isomorphisms satisfy the cocycle condition,
+again by uniqueness. Gluing the $Z_i$ along them gives a scheme
+$\operatorname{Spec}\mathcal R\to X$. Since the universal property is local
+on $X$, the glued scheme satisfies it.
+\end{solution}
+
+\exercise{17.1.C}
+\begin{solution}
+The isomorphism $\varphi:\mathcal R\to\beta_*\mathcal O_{\operatorname{Spec}
+\mathcal R}$ is the algebra map corresponding to the identity morphism of
+$\operatorname{Spec}\mathcal R$ under the universal property. If
+$\gamma:W\to\operatorname{Spec}\mathcal R$ is an $X$-morphism, functoriality
+of the representing bijection sends the identity to its pullback along
+$\gamma$. This pullback is precisely the composite
+\[
+\mathcal R\xrightarrow{\varphi}\beta_*\mathcal O_{\operatorname{Spec}
+\mathcal R}\to\beta_*\gamma_*\mathcal O_W=\mu_*\mathcal O_W.
+\]
+\end{solution}
+
+\exercise{17.1.D}
+\begin{solution}
+The assertion is affine-local on $X$. If $U=\operatorname{Spec} A$ and
+$\mu^{-1}(U)=\operatorname{Spec} B$, then
+$(\mu_*\mathcal O_Z)|_U\simeq\widetilde B$, and
+$\operatorname{Spec}(\mu_*\mathcal O_Z)|_U\simeq\operatorname{Spec} B$.
+These local identifications agree on overlaps by their construction from
+restriction maps of rings, so they glue to a natural isomorphism
+$Z\simeq\operatorname{Spec}\mu_*\mathcal O_Z$ over $X$.
+\end{solution}
+
+\exercise{17.1.E}
+\begin{solution}
+Work affine-locally on $X$. For $X=\operatorname{Spec} A$ and
+$\operatorname{Spec}\mathcal R=\operatorname{Spec} R$, quasicoherent sheaves
+on $\operatorname{Spec} R$ are $R$-modules. Quasicoherent
+$\mathcal R$-modules on $X$ are also $R$-modules, via the equivalence
+$\widetilde{(\cdot)}:\operatorname{Mod}_A\to\operatorname{QCoh}(X)$.
+These local equivalences are compatible with localization and therefore
+glue. Finite type sheaves correspond to finitely generated modules locally,
+so the same argument gives the finite type equivalence.
+\end{solution}
+
+\exercise{17.1.F}
+\begin{solution}
+Let $T\to Z$ be a $Z$-scheme. A $Z$-morphism
+$T\to Z\times_X\operatorname{Spec}\mathcal R$ is the same as an $X$-morphism
+$T\to\operatorname{Spec}\mathcal R$, hence the same as an
+$\mathcal O_X$-algebra map $\mathcal R\to(\mu\circ\nu)_*\mathcal O_T$.
+By adjunction this is the same as an $\mathcal O_Z$-algebra map
+$\mu^*\mathcal R\to\nu_*\mathcal O_T$. Therefore the fiber product
+represents the defining functor of $\operatorname{Spec}\mu^*\mathcal R$,
+giving the natural isomorphism.
+\end{solution}
+
+\exercise{17.1.G}
+\begin{solution}
+On an open set $U$ where $\mathcal F|_U\simeq\mathcal O_U^{\oplus n}$, we
+have
+$\operatorname{Sym}^\bullet(\mathcal F^\vee)|_U\simeq
+\mathcal O_U[x_1,\ldots,x_n]$, so the total space restricts to
+$\mathbb A_U^n$. On overlaps the gluing maps are induced by the transition
+matrices of $\mathcal F$, hence are linear changes of coordinates.
+
+A section of $\operatorname{Spec}\operatorname{Sym}^\bullet\mathcal F^\vee$
+over $U$ is, by the universal property of relative Spec, an
+$\mathcal O_U$-algebra map
+$\operatorname{Sym}^\bullet\mathcal F^\vee|_U\to\mathcal O_U$, equivalently
+an $\mathcal O_U$-linear map $\mathcal F^\vee|_U\to\mathcal O_U$. Since
+$\mathcal F$ is finite locally free, this is the same as a section of
+$\mathcal F|_U$. These identifications glue.
+\end{solution}
+
+\exercise{17.1.H}
+\begin{solution}
+On the standard open $U_i=\{x_i\ne0\}\subset\mathbb P_k^n$, a point of $X$
+over $U_i$ is uniquely $\lambda(x_0,\ldots,x_n)$, so the fiber coordinate
+$\lambda x_i$ trivializes the line bundle. On $U_i\cap U_j$, the two
+trivializations are related by
+\[
+\lambda x_j=(x_j/x_i)(\lambda x_i).
+\]
+Thus the transition functions are $x_j/x_i$, which are the transition
+functions of $\mathcal O_{\mathbb P^n}(-1)$ under the usual convention
+dual to $\mathcal O(1)$ with transitions $x_i/x_j$. Hence $\pi:X\to
+\mathbb P_k^n$ is the line bundle associated to $\mathcal O(-1)$.
+\end{solution}
+
+\exercise{17.1.I}
+\begin{solution}
+By Definition 17.1.7, $\pi^!\mathcal G$ is the quasicoherent sheaf on $X$
+corresponding, under Exercise 17.1.E, to the
+$\pi_*\mathcal O_X$-module $\mathcal Hom_Y(\pi_*\mathcal O_X,\mathcal G)$.
+Applying $\pi_*$ to that corresponding sheaf recovers the underlying
+$\pi_*\mathcal O_X$-module on $Y$. Thus there is a natural isomorphism
+\[
+\pi_*\pi^!\mathcal G\simeq
+\mathcal Hom_Y(\pi_*\mathcal O_X,\mathcal G),
+\]
+functorial in $\mathcal G$.
+\end{solution}
+
+\exercise{17.1.J}
+\begin{solution}
+\begin{enumerate}
+\item The target has its usual $B$-module structure. For
+$b\in B$ and $\Phi\in\operatorname{Hom}_A(M,\operatorname{Hom}_B(A,N))$,
+the image of $b\Phi$ sends $m$ to $(b\Phi(m))(1)=b\Phi(m)(1)$, so the map
+is $B$-linear.
+
+\item The inverse sends a $B$-linear map $u:M_B\to N$ to
+\[
+\widetilde u(m)(a)=u(am),\qquad a\in A.
+\]
+For fixed $m$, this is $B$-linear in $a$, and the assignment
+$m\mapsto\widetilde u(m)$ is $A$-linear because
+$\widetilde u(a'm)(a)=u(aa'm)=\widetilde u(m)(aa')$. Evaluation at $1$ and
+this construction are inverse to each other.
+\end{enumerate}
+\end{solution}
+
+\exercise{17.1.K}
+\begin{solution}
+\begin{enumerate}
+\item On affine opens $Y=\operatorname{Spec} B$ and
+$X=\operatorname{Spec} A$, a quasicoherent sheaf $\mathcal G$ corresponds to
+a $B$-module $N$, and
+$\mathcal Hom_Y(\pi_*\mathcal O_X,\mathcal G)$ corresponds to
+$\operatorname{Hom}_B(A,N)$ with its natural $A$-module structure.
+
+\item Cover $Y$ by affine opens. On each one, Exercise 17.1.J gives
+\[
+\operatorname{Hom}_A(M,\operatorname{Hom}_B(A,N))
+\simeq \operatorname{Hom}_B(M_B,N).
+\]
+These isomorphisms commute with localization, hence glue to a functorial
+adjunction
+$\operatorname{Hom}_X(\mathcal F,\pi^!\mathcal G)\simeq
+\operatorname{Hom}_Y(\pi_*\mathcal F,\mathcal G)$.
+
+\item Since $\pi$ is finite and the schemes are locally Noetherian,
+$\pi_*$ sends coherent sheaves to coherent sheaves, and Definition 17.1.7
+sends coherent sheaves to coherent sheaves. Therefore the adjunction
+restricts to coherent sheaves.
+
+\item The sheaf isomorphism is obtained by sheafifying the local bijection
+from Exercise 17.1.J:
+\[
+\pi_*\mathcal Hom_X(\mathcal F,\pi^!\mathcal G)
+\simeq
+\mathcal Hom_Y(\pi_*\mathcal F,\mathcal G).
+\]
+On $V=\operatorname{Spec} B\subset Y$ with
+$\pi^{-1}V=\operatorname{Spec} A$, it is exactly
+$\operatorname{Hom}_A(M,\operatorname{Hom}_B(A,N))
+\simeq\operatorname{Hom}_B(M_B,N)$.
+\end{enumerate}
+\end{solution}
+
+\exercise{17.2.A}
+\begin{solution}
+\begin{enumerate}
+\item The homogeneous prime ideals of $S_\bullet\otimes_A B$ not containing
+the irrelevant ideal correspond to points of $\operatorname{Proj}S_\bullet$
+lying over $\operatorname{Spec} B$. On standard opens,
+\[
+D_+(f)\times_{\operatorname{Spec} A}\operatorname{Spec}B
+\simeq
+\operatorname{Spec}((S_\bullet)_{(f)}\otimes_A B)
+\simeq D_+(f\otimes1),
+\]
+and these isomorphisms glue.
+
+\item If $X\simeq\operatorname{Proj}S_\bullet$, then by (a)
+$X\times_{\operatorname{Spec} A}\operatorname{Spec}B\simeq
+\operatorname{Proj}(S_\bullet\otimes_A B)$, which is projective over $B$.
+
+\item On $D_+(f\otimes1)$, the trivializations of
+$\mathcal O(1)$ are the base changes of the trivializations on $D_+(f)$.
+Their transition functions are the images under $A\to B$ of the original
+transition functions, so they glue to the displayed isomorphism.
+\end{enumerate}
+\end{solution}
+
+\exercise{17.2.B}
+\begin{solution}
+As a set, take the disjoint union of the $Z_U$ over affine opens $U$ modulo
+the equivalence generated by the open embeddings $\rho_V^U$ on common
+affine refinements. Give the quotient the topology for which a subset is
+open precisely when its pullback to every $Z_U$ is open. The hypotheses
+ensure that each $Z_U$ maps homeomorphically onto an open subset of the
+quotient and that these opens cover.
+
+Transport the scheme structures from the $Z_U$ to these open subsets. On
+overlaps the transition maps are the prescribed open embeddings, and the
+cocycle condition makes the sheaves glue. The maps $\pi_U:Z_U\to U$ glue to
+$\pi:Z\to X$, and the required identifications $i_U:\pi^{-1}(U)\to Z_U$
+are built into the construction.
+\end{solution}
+
+\exercise{17.2.C}
+\begin{solution}
+For each affine $U=\operatorname{Spec} A\subset X$, put
+$Z_U=\operatorname{Proj}_A\Gamma(U,S_\bullet)$. If
+$V=\operatorname{Spec} B\subset U$ is affine, then quasicoherence gives
+$\Gamma(V,S_\bullet)\simeq\Gamma(U,S_\bullet)\otimes_A B$ when
+$V\to U$ is the corresponding affine open morphism, after covering by
+distinguished opens if necessary. Exercise 17.2.A gives a canonical
+identification $Z_V\simeq Z_U\times_U V$, hence an open embedding
+$Z_V\hookrightarrow Z_U$. These identifications are compatible for nested
+affine opens, again by the functoriality of affine base change. Exercise
+17.2.B therefore glues the $Z_U$ to a scheme
+$\operatorname{Proj}_X S_\bullet$ over $X$.
+\end{solution}
+
+\exercise{17.2.D}
+\begin{solution}
+On each affine open $U=\operatorname{Spec}A$, define the line bundle to be
+$\mathcal O_{\operatorname{Proj}\Gamma(U,S_\bullet)}(1)$. If
+$V\subset U$ is affine, Exercise 17.2.A(c) identifies the restriction of
+this line bundle to the base-changed Proj over $V$ with
+$\mathcal O_{\operatorname{Proj}\Gamma(V,S_\bullet)}(1)$. The cocycle
+compatibility of these identifications lets the affine-local
+$\mathcal O(1)$'s glue to an invertible sheaf on
+$\operatorname{Proj}_X S_\bullet$.
+\end{solution}
+
+\exercise{17.2.E}
+\begin{solution}
+The construction is local on $Z$ and $X$. Over affine opens
+$V=\operatorname{Spec}B\subset Z$ mapping to
+$U=\operatorname{Spec}A\subset X$, the assertion is exactly Exercise
+17.2.A applied to the graded $A$-algebra $\Gamma(U,S_\bullet)$ and
+$A\to B$. The affine-local isomorphisms and the isomorphisms of
+$\mathcal O(1)$ are compatible with further localization, so they glue to
+the required global isomorphism of schemes with line bundles.
+\end{solution}
+
+\exercise{17.2.F}
+\begin{solution}
+For each $n$, the degree $n$ part $S_n$ determines on affine opens the usual
+map from a graded ring to global sections of $\mathcal O(n)$ on Proj. These
+maps are compatible with localization, so they glue to
+\[
+\phi_n:S_n\to\beta_*\mathcal O_{\operatorname{Proj}_X S_\bullet}(n).
+\]
+The multiplicativity of the affine construction gives
+$\phi_m(a)\phi_n(b)=\phi_{m+n}(ab)$, hence the direct sum of the $\phi_n$ is
+a morphism of graded quasicoherent sheaves of algebras
+$S_\bullet\to\bigoplus_{n\ge0}\beta_*\mathcal O(n)$.
+\end{solution}
+
+\exercise{17.2.G}
+\begin{solution}
+The multiplication on $S'_\bullet$ is
+\[
+(S_m\otimes\mathcal L^{\otimes m})\otimes
+(S_n\otimes\mathcal L^{\otimes n})
+\to S_{m+n}\otimes\mathcal L^{\otimes(m+n)}
+\]
+using multiplication in $S_\bullet$ and the canonical tensor product
+identification for powers of $\mathcal L$.
+
+After trivializing $\mathcal L$ on an affine open $U$, $S'_\bullet|_U$ is
+identified with $S_\bullet|_U$ as a graded algebra, so the Proj schemes are
+locally identical. On overlaps, changing the trivialization by a unit $u$
+multiplies degree $n$ by $u^n$, which leaves homogeneous degree-zero
+localizations unchanged. Hence the local identifications glue to
+$\operatorname{Proj}S'_\bullet\simeq\operatorname{Proj}S_\bullet$. Under
+the same transition calculation, the local $\mathcal O(1)$ is twisted by
+$\beta^*\mathcal L$, giving
+$\mathcal O_{\operatorname{Proj}S'_\bullet}(1)\simeq
+\mathcal O_{\operatorname{Proj}S_\bullet}(1)\otimes\beta^*\mathcal L$.
+\end{solution}
+
+\exercise{17.2.H}
+\begin{solution}
+The surjection $\operatorname{Sym}^\bullet S_1\twoheadrightarrow
+S_\bullet$ gives, affine-locally on $X$, the usual closed embedding of
+Proj of a quotient graded algebra:
+\[
+\operatorname{Proj}S_\bullet\hookrightarrow
+\operatorname{Proj}\operatorname{Sym}^\bullet S_1.
+\]
+These embeddings agree on overlaps by functoriality of relative Proj, so
+they glue to a closed embedding over $X$. The standard affine-local
+identification of $\mathcal O(1)$ for a quotient Proj glues as well, giving
+$\mathcal O_{\operatorname{Proj}S_\bullet}(1)\simeq
+i^*\mathcal O_{\operatorname{Proj}\operatorname{Sym}^\bullet S_1}(1)$.
+If $S_1$ is locally free, then by the convention of the text
+$\operatorname{Proj}\operatorname{Sym}^\bullet S_1=P(S_1^\vee)$.
+\end{solution}
+
+\exercise{17.2.I}
+\begin{solution}
+With the convention of Definition 17.2.4,
+\[
+P\mathcal F=\Proj_X\Sym^\bullet(\mathcal F^\vee).
+\]
+A section \(s:X\to P\mathcal F\) pulls back the tautological invertible sheaf
+\(\mathcal O(1)\) to a line bundle \(\mathcal L=s^*\mathcal O(1)\).  The
+universal degree-one map on \(P\mathcal F\)
+\[
+\beta^*\mathcal F^\vee\longrightarrow \OO_{P\mathcal F}(1)
+\]
+pulls back to a surjection
+\[
+\mathcal F^\vee\twoheadrightarrow \mathcal L .
+\]
+Conversely, a quotient \(\mathcal F^\vee\twoheadrightarrow\mathcal L\) induces a
+surjection of graded algebras
+\[
+\Sym^\bullet\mathcal F^\vee\twoheadrightarrow \Sym^\bullet\mathcal L.
+\]
+Since \(\mathcal L\) is invertible, \(\Proj_X\Sym^\bullet\mathcal L\simeq X\).
+The induced closed embedding of this relative Proj into \(P\mathcal F\) is a
+section. The two constructions are inverse and compatible with restriction.
+
+Thus, for the convention actually fixed in the text, sections of \(P\mathcal F\)
+are the same as invertible quotients of \(\mathcal F^\vee\), equivalently line
+subbundles \(\mathcal L^\vee\hookrightarrow\mathcal F\).  If one uses the
+opposite convention \(P(\mathcal F^\vee)=\Proj_X\Sym^\bullet\mathcal F\), the
+same argument gives the commonly stated quotient form
+\(\mathcal F\twoheadrightarrow\mathcal L\).  The literal quotient
+\(\mathcal F\twoheadrightarrow\mathcal L\) therefore belongs to this opposite
+projectivization convention.
+\end{solution}
+
+\exercise{17.3.A}
+\begin{solution}
+\begin{enumerate}
+\item If $\pi$ is projective, write
+$X\simeq\operatorname{Proj}_Y S_\bullet$ with $S_\bullet$ satisfying the
+finite generation hypotheses. Exercise 17.2.H gives a closed embedding
+$X\hookrightarrow\operatorname{Proj}_Y\operatorname{Sym}^\bullet S_1$ with
+$S_1$ finite type. The converse follows because a closed subscheme of such
+a relative Proj is the Proj of a finitely generated homogeneous quotient
+of $\operatorname{Sym}^\bullet S_1$.
+
+\item The same argument proves the assertion with the additional datum of
+the pulled-back $\mathcal O(1)$: use the isomorphism supplied by Exercise
+17.2.H in one direction, and in the other direction take the quotient
+graded algebra cutting out the closed subscheme, whose $\mathcal O(1)$
+pulls back to $\mathcal L$.
+
+\item If $X\hookrightarrow\mathbb P_Y^n$, then $X$ is projective by (a).
+Conversely, by (a) embed
+$X\hookrightarrow\operatorname{Proj}_Y\operatorname{Sym}^\bullet S_1$ with
+$S_1$ finite type. Let $\mathcal M$ be ample on $Y$. For $N\gg0$,
+$S_1\otimes\mathcal M^{\otimes N}$ is finitely globally generated, so there
+is a surjection
+$\mathcal O_Y^{\oplus(n+1)}\twoheadrightarrow
+S_1\otimes\mathcal M^{\otimes N}$. This gives a closed embedding of the
+relative Proj into $\mathbb P_Y^n$ after using Exercise 17.2.G to identify
+the Proj after twisting. Composing gives the desired closed embedding of
+$X$.
+\end{enumerate}
+\end{solution}
+
+\exercise{17.3.B}
+\begin{solution}
+Let $\mathcal B$ be the finite type quasicoherent $\mathcal O_X$-algebra
+with $Z\simeq\operatorname{Spec}\mathcal B$. Define a graded algebra
+$S_\bullet$ by $S_0=\mathcal O_X$ and $S_n=\mathcal B$ for $n>0$, with
+multiplication $S_m\otimes S_n\to S_{m+n}$ given by the algebra structure
+of $\mathcal B$ whenever $m,n>0$, and by the module structure when one
+degree is $0$. It is generated in degree $1$.
+
+On an affine $U=\operatorname{Spec}A$ with $\mathcal B|_U=\widetilde B$,
+the graded ring is $A\oplus B\oplus B\oplus\cdots$. For any
+$b\in B=S_1$, the standard open $D_+(b)$ has coordinate ring
+$(S_b)_0\simeq B_b$. The opens $D_+(b)$ cover $\operatorname{Proj}S$ as
+$b$ ranges over $B$, and they identify with the usual affine opens of
+$\operatorname{Spec}B$. Hence $\operatorname{Proj}S_\bullet\simeq
+\operatorname{Spec}\mathcal B=Z$.
+\end{solution}
+
+\exercise{17.3.C}
+\begin{solution}
+\begin{enumerate}
+\item If $Y\simeq\operatorname{Proj}_Z S_\bullet$, a closed subscheme
+$X\hookrightarrow Y$ is cut out by a quasicoherent homogeneous ideal, so
+$X\simeq\operatorname{Proj}_Z(S_\bullet/I_\bullet)$ locally on $Z$.
+Equivalently, use Exercise 17.3.A(a): compose the closed embedding of $Y$
+into a relative projective bundle over $Z$ with $X\hookrightarrow Y$.
+
+\item The diagonal of any morphism is a closed embedding if and only if the
+morphism is separated. Closed embeddings are finite, hence projective by
+Exercise 17.3.B. Thus the diagonal is projective if and only if it is a
+closed embedding.
+
+\item Consider the graph morphism
+$\Gamma_\pi:X\to X\times_Z Y$. It is the base change of the diagonal
+$Y\to Y\times_ZY$ along $(\rho\circ\pi,\operatorname{id}_Y)$, hence is
+projective by (b) and base change. The projection
+$X\times_ZY\to Y$ is the base change of $\rho\circ\pi:X\to Z$ and is
+projective. Since $\pi$ is the composite of $\Gamma_\pi$ with this
+projection and the first map is a closed embedding into a projective
+$Y$-scheme by the graph description, (a) gives that $\pi$ is projective.
+\end{enumerate}
+\end{solution}
+
+\exercise{17.3.D}
+\begin{solution}
+Let $f:X\to Y$ be the morphism, with $X$ projective over $k$ and $Y$
+separated over $k$. The structure morphism $Y\to\operatorname{Spec}k$ is
+separated, and the composite
+$X\to\operatorname{Spec}k$ is projective. By Exercise 17.3.C(c),
+$f:X\to Y$ is projective.
+\end{solution}
+
+\exercise{17.3.E}
+\begin{solution}
+The product morphism factors as
+\[
+X\times_SX'\to Y\times_SX'\to Y\times_SY',
+\]
+where the first map is the base change of $\pi$ by $X'\to S$ and the second
+is the base change of $\pi'$ by $Y\to S$. Projective morphisms are preserved
+by base change. By Exercise 10.6.D, the composition of these two projective
+morphisms in this fiber-product situation is projective, equivalently one
+may embed each factor into a relative Proj and use the Segre embedding.
+\end{solution}
+
+\exercise{17.3.F}
+\begin{solution}
+Relative base-point-freeness gives a surjection
+$\pi^*\pi_*\mathcal L\twoheadrightarrow\mathcal L$. By the functorial
+description of relative projective space, or locally by the construction of
+maps from base-point-free sections, this quotient of $\pi^*\pi_*\mathcal L$
+by an invertible sheaf defines a morphism
+\[
+\psi:X\to\operatorname{Proj}_Y
+\operatorname{Sym}^\bullet(\pi_*\mathcal L).
+\]
+The finite type hypothesis ensures that the target satisfies the usual
+finite generation hypotheses.
+\end{solution}
+
+\exercise{17.3.G}
+\begin{solution}
+Cover the quasicompact scheme $Y$ by finitely many affine opens
+$U_i=\operatorname{Spec}A_i$. On each $X_i=\pi^{-1}(U_i)$, Theorem 16.2.2
+applies to the proper $A_i$-scheme $X_i$ and the restriction of
+$\mathcal L$. The three conditions in Theorem 17.3.7 restrict to the
+corresponding conditions (a), (a'), and (b) of Theorem 16.2.2, while
+condition (c) is exactly the definition of relative ampleness. The bounds
+for the finitely many $U_i$ may be replaced by their maximum, so the local
+equivalences glue to the global equivalence.
+\end{solution}
+
+\exercise{17.3.H}
+\begin{solution}
+If $\mathcal L$ is $\pi$-very ample, write
+$X\simeq\operatorname{Proj}_Y S_\bullet$ with
+$\mathcal L\simeq\mathcal O(1)$. The degree-one sections give relative
+base-point-freeness, and the canonical map to
+$\operatorname{Proj}_Y\operatorname{Sym}^\bullet(\pi_*\mathcal L)$ agrees,
+locally on $Y$, with the closed embedding supplied by the quotient from the
+symmetric algebra onto the image algebra.
+
+Conversely, if $\mathcal L$ is relatively base-point-free and the canonical
+map $\psi$ is a closed embedding, then $\psi^*\mathcal O(1)\simeq\mathcal L$
+by construction. Thus $\mathcal L$ is relatively very ample by the
+definition. Since relative base-point-freeness, finite type of $\pi_*
+\mathcal L$, and being a closed embedding can be checked on affine opens of
+$Y$ under the stated hypotheses, relative very ampleness is affine-local on
+$Y$.
+\end{solution}
+
+\exercise{17.3.I}
+\begin{solution}
+First assume $Z$ is affine. Choose $\pi$-very ample $\mathcal L$ on $X$ and
+$\rho$-very ample $\mathcal M$ on $Y$. By Exercise 17.3.A(b), embed
+$X\hookrightarrow P_Y\mathcal E$ and $Y\hookrightarrow P_Z\mathcal F$ for
+finite type quasicoherent sheaves $\mathcal E,\mathcal F$. Since
+$\mathcal M$ is ample over affine $Z$, Theorem 16.2.2 gives, for $m\gg0$, a
+surjection
+$\mathcal O_Y^{\oplus n}\twoheadrightarrow
+\mathcal E\otimes\mathcal M^{\otimes m}$. Hence
+$P_Y\mathcal E\simeq P_Y(\mathcal E\otimes\mathcal M^{\otimes m})$
+embeds into $\mathbb P_Y^{n-1}=\mathbb P_Z^{n-1}\times_ZY$. Combining this
+with $Y\hookrightarrow P_Z\mathcal F$ and the Segre embedding gives a
+closed embedding of $X$ into a projective bundle over $Z$. Therefore
+$\rho\circ\pi$ is projective. This also shows that for $m\gg0$,
+$\mathcal L\otimes\pi^*\mathcal M^{\otimes m}$ is
+$(\rho\circ\pi)$-very ample.
+
+If $Z$ is Noetherian, cover it by finitely many affine opens. The preceding
+paragraph shows projectivity over each member of the cover, with compatible
+very ample line bundles after taking one sufficiently large $m$. By
+Exercise 17.3.H, relative very ampleness is affine-local on $Z$ in this
+Noetherian proper setting, so $\rho\circ\pi$ is projective.
+\end{solution}
+
+\exercise{17.3.J}
+\begin{solution}
+If the canonical map $X\to\operatorname{Spec}\Gamma(X,\mathcal O_X)$ is a
+quasicompact open embedding, then $X$ is quasiaffine by definition.
+
+Conversely, suppose $j:X\hookrightarrow\operatorname{Spec}R$ is a
+quasicompact open embedding and set $A=\Gamma(X,\mathcal O_X)$. The map
+$j$ corresponds to a ring map $R\to A$, so $j$ factors as
+$X\to\operatorname{Spec}A\to\operatorname{Spec}R$. For any $p\in X$, choose
+$r\in R$ with $p\in D(r)\subset X$. Let $X_r$ be the nonvanishing locus of
+the restricted function $r$. Since $X$ is quasicompact and quasiseparated,
+Exercise 15.4.N gives $\Gamma(X_r,\mathcal O_X)=A_r$. Therefore
+$X_r\to\operatorname{Spec}A_r$ is an isomorphism. These neighborhoods cover
+$X$, so $X\to\operatorname{Spec}A$ is an open embedding. It is
+quasicompact because $X$ is covered by finitely many such $X_r$ arising
+from the quasicompact open immersion into $\operatorname{Spec}R$.
+\end{solution}

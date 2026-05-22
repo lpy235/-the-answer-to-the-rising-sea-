@@ -1,0 +1,742 @@
+\section*{Chapter 19}
+\addcontentsline{toc}{section}{Chapter 19}
+
+\exercise{19.1.A}
+\begin{solution}
+On topological spaces the map is the identity: for every field extension point
+$a$, Frobenius sends $a$ to $a^p$, which is the same point over $\F_p$, and on
+closed points the residue fields are unchanged.  On coordinate rings the map is
+$\F_p[t]\to \F_p[t]$, $t\mapsto t^p$.  A closed embedding of affine schemes
+corresponds to a surjection of rings, but this homomorphism is not surjective
+because $t$ is not in the subring $\F_p[t^p]$.  Thus the morphism is not a
+closed embedding.
+\end{solution}
+
+\exercise{19.1.B}
+\begin{solution}
+For the cusp normalization $t\mapsto (t^2,t^3)$, the tangent map at the point
+over the cusp is zero, since both coordinate functions have vanishing linear
+term.  Hence a one-dimensional tangent space maps non-injectively.
+
+For Frobenius, the induced map on completed local rings at a closed point
+$a$ sends a uniformizer $u=t-a$ to $u^p$.  Modulo $u^2$ this is zero, so the
+cotangent map $\mathfrak m/\mathfrak m^2\to \mathfrak m/\mathfrak m^2$ is zero,
+and the tangent map is zero.  It is therefore not injective at any closed point.
+\end{solution}
+
+\exercise{19.1.C}
+\begin{solution}
+If two points of $X$ mapped to the same point $y\in Y$, then the fiber over
+$y$ would have at least two points and hence degree at least $2$, contradiction.
+For $p\in X$, the fiber over $y=\pi(p)$ is
+$X_y=\Spec(\kappa(y))\times_Y X$.  Since it has degree $1$ and contains $p$,
+it is $\Spec \kappa(p)$ and has coordinate ring a one-dimensional
+$\kappa(y)$-vector space.  Thus $\kappa(y)\to\kappa(p)$ is an isomorphism.
+
+After localizing at $p$, the maximal ideal of $\OO_{Y,y}$ maps into the maximal
+ideal of $\OO_{X,p}$ and the residue fields are identified.  Since the fiber has
+length one, $\mathfrak m_y\OO_{X,p}=\mathfrak m_p$.  Hence the cotangent map
+$\mathfrak m_y/\mathfrak m_y^2\to \mathfrak m_p/\mathfrak m_p^2$ is surjective,
+and the dual tangent map is injective.
+\end{solution}
+
+\exercise{19.1.D}
+\begin{solution}
+Let $y\in Y$ be closed.  Since $k=\bar k$, the fiber $X_y$ is a finite
+$k$-scheme.  Injectivity on closed points says that it is empty or supported at
+one $k$-point $x$.  If it is nonempty and has degree $>1$, then its local Artin
+ring $A$ has nonzero maximal ideal.  Thus $\mathfrak m_A/\mathfrak m_A^2\ne0$,
+so the tangent space of the fiber at $x$ is nonzero.  This is the kernel of
+$T_xX\to T_yY$, contradicting tangent injectivity.  Hence every closed fiber has
+degree at most $1$.
+\end{solution}
+
+\exercise{19.1.E}
+\begin{solution}
+Both maps are projective.  For the Veronese, two closed points of $\Pp^n$ are
+separated because degree $d$ monomials include $x_i^{d-1}x_j$, and tangent
+vectors are separated on the affine chart $x_i\ne0$ by the functions
+$x_j/x_i$, realized as ratios of degree $d$ sections
+$x_i^{d-1}x_j/x_i^d$.  Thus the map is injective on closed points and on
+tangent spaces, so Theorem 19.1.1 gives a closed embedding.
+
+For the Segre map, closed points are separated by products $x_i y_j$.  On
+standard affine charts $x_i\ne0$, $y_j\ne0$, the ratios
+$(x_a y_j)/(x_i y_j)=x_a/x_i$ and $(x_i y_b)/(x_i y_j)=y_b/y_j$ give the
+ordinary affine coordinates on the two factors, so tangent vectors are separated.
+Theorem 19.1.1 again applies.
+\end{solution}
+
+\exercise{19.1.F}
+\begin{solution}
+The Veronese morphism over $\Spec\Z$ is projective.  It is enough to check
+closed-embedding after base change to every residue field, because the affine
+coordinate-ring maps on the standard charts are then surjective fiberwise and
+Nakayama gives surjectivity locally on the target.  Over each residue field the
+map is the usual Veronese over a field, hence a closed embedding by the preceding
+exercise (or by the same tangent criterion after algebraic closure).  Therefore
+the integral Veronese is a closed embedding.
+\end{solution}
+
+\exercise{19.2.A}
+\begin{solution}
+Riemann-Roch gives
+\[
+h^0(L)-h^0(\omega_C\otimes L^{-1})=\deg L-g+1=g-1.
+\]
+The line bundle $\omega_C\otimes L^{-1}$ has degree $0$, so it has either no
+section or one section, and the latter happens precisely when it is trivial.
+Thus $h^0(L)$ is $g-1$ or $g$, and $h^0(L)=g$ exactly when
+$L\cong\omega_C$.
+\end{solution}
+
+\exercise{19.2.B}
+\begin{solution}
+Since $\deg\omega_C=2g-2$ and $h^0(C,\omega_C)=g>0$, choose a nonzero section.
+Its zero scheme is an effective divisor of total degree $2g-2$.  Any point in
+its support is a closed point of degree at most the total degree.
+\end{solution}
+
+\exercise{19.2.C}
+\begin{solution}
+For $j\gg0$, $\deg \OO_C(jp)\ge 2g$, so it is base-point-free, and
+$h^0(\OO_C(jp))=j-g+1\ge2$.  It has the canonical section whose divisor is
+$jp$.  Choose another independent section.  These two sections define
+$f:C\to\Pp^1$, with the first section giving the unique fiber over $\infty$ set
+theoretically equal to $\{p\}$.  The map is nonconstant, hence finite because
+$C$ is proper and both source and target are curves.  Therefore
+$C\setminus\{p\}=f^{-1}(\A^1)$ is affine.
+\end{solution}
+
+\exercise{19.2.D}
+\begin{solution}
+If $L$ is ample, some $L^{\otimes n}$ has a nonzero section whose zero divisor
+has positive degree on the integral projective curve; hence $n\deg L>0$ and
+$\deg L>0$.  Conversely, if $\deg L>0$, then for $n\gg0$ we have
+$\deg L^{\otimes n}\ge 2g+1$, so $L^{\otimes n}$ is very ample over $\bar k$ by
+the numerical criterion, and hence very ample after descent to $k$ on the
+corresponding morphism.  Thus $L$ is ample.
+\end{solution}
+
+\exercise{19.2.E}
+\begin{solution}
+Let $\bar C=C_{\bar k}$ and $\bar L=L_{\bar k}$.  Degree, $h^0$, base-point
+freeness, and closed-embedding of the associated morphism are preserved by base
+field extension.  Over $\bar k$, the numerical criteria of 19.2.11 apply to
+$\bar L$.  If $\bar L$ is generated by global sections, then the evaluation
+$H^0(C,L)\otimes_k\OO_C\to L$ becomes surjective after tensoring with $\bar k$,
+hence was already surjective.  If the morphism defined after base change is a
+closed embedding, then the original morphism is a closed embedding by fpqc
+descent, equivalently by Exercise 10.2.K on affine charts.  Thus the same
+criteria hold over $k$.
+\end{solution}
+
+\exercise{19.2.F}
+\begin{solution}
+Ampleness is unchanged after extension of the base field, and degree is also
+unchanged.  After extending to $\bar k$, the curve satisfies the algebraically
+closed version: a line bundle on a regular projective integral curve is ample
+if and only if its degree is positive.  Descending ampleness from $\bar k$ to
+$k$ by Exercise 10.2.K gives the result.
+\end{solution}
+
+\exercise{19.2.G}
+\begin{solution}
+The line bundle $\OO_C(p)$ has positive degree, namely $[\kappa(p):k]$, and is
+therefore ample by Exercise 19.2.F.  For $n\gg0$ it is generated by sections and
+some power gives a finite morphism to projective space with a section cutting
+out a divisor supported on $p$.  Equivalently, the complement of the support of
+an effective ample Cartier divisor is affine.  Hence $C\setminus\{p\}$ is affine.
+\end{solution}
+
+\exercise{19.2.H}
+\begin{solution}
+Choose a regular closed point on each irreducible component and let $D$ be their
+sum.  Since the points are regular on the reduced curve, $\OO_C(D)$ is invertible.
+Let $\nu:\widetilde C\to C$ be the normalization.  On every component of
+$\widetilde C$, the pullback divisor has positive degree, so
+$\nu^*\OO_C(D)$ is ample by the curve criterion.  By Exercise 18.8.C,
+$\OO_C(D)$ is ample.  Therefore $C$ is projective.
+\end{solution}
+
+\exercise{19.2.I}
+\begin{solution}
+Let $C_{\mathrm{red}}$ be the reduced curve.  By Exercise 19.2.H it has an
+ample line bundle $M$.  Since the closed immersion
+$C_{\mathrm{red}}\hookrightarrow C$ is nilpotent, Exercise 18.8.A lifts $M$ to
+an invertible sheaf $L$ on $C$ after replacing $M$ by a positive power, and
+ampleness of $L|_{C_{\mathrm{red}}}$ implies ampleness of $L$ on $C$.  Hence
+$C$ is projective.
+\end{solution}
+
+\exercise{19.2.J}
+\begin{solution}
+If $L$ is ample, its restriction to each irreducible component is ample, hence
+has positive degree by the integral curve criterion.  Conversely, if $L$ has
+positive degree on each component, then after normalization its pullback has
+positive degree on every component and is ample.  Ampleness descends through
+the finite normalization by Exercise 18.8.C (or the reduced case plus the
+nilpotent-thickening criterion), so $L$ is ample on the projective curve.
+\end{solution}
+
+\exercise{19.3.A}
+\begin{solution}
+The closed subschemes $i(C)$ and $V(f)$ of $\Pp^2$ have the same support
+dimension and degrees $2$: the first because $i^*\OO_{\Pp^2}(1)$ has degree $2$,
+and the second because it is a plane conic.  Since $i(C)\subset V(f)$, their
+Hilbert polynomials agree: both have degree $2$ and arithmetic genus $0$.
+Exercise 18.6.E then implies equality scheme-theoretically.
+\end{solution}
+
+\exercise{19.3.B}
+\begin{solution}
+By the preceding construction, $C$ embeds as a plane conic.  Intersect it with
+any line over $k$ not containing it.  The scheme-theoretic intersection is a
+degree $2$ zero-dimensional $k$-scheme, so at least one point in its support has
+residue degree at most $2$.
+\end{solution}
+
+\exercise{19.4.A}
+\begin{solution}
+The line bundle $\OO_C(p)$ has its tautological section with divisor $p$.  If
+$\OO_C(p)\cong\OO_C(q)$ and $p\ne q$, then $\OO_C(p)$ has two independent
+sections: one vanishing at $p$ and, through the isomorphism with $\OO_C(q)$, one
+vanishing at $q$.  This contradicts Proposition 19.4.1.  The converse is clear.
+\end{solution}
+
+\exercise{19.4.B}
+\begin{solution}
+If $C$ has genus $0$, then over algebraically closed $k$ it is $\Pp^1$, and
+Picard degree gives $\operatorname{Pic}^0(\Pp^1)=0$.  Conversely, if every
+degree $0$ line bundle is trivial and $C$ had genus $g>0$, then for two distinct
+points $p,q$ the bundle $\OO_C(p-q)$ would be trivial.  Thus
+$\OO_C(p)\cong\OO_C(q)$, contradicting Corollary 19.4.2 when $C\not\cong\Pp^1$.
+Therefore $C\cong\Pp^1$ and $g=0$.
+\end{solution}
+
+\exercise{19.4.C}
+\begin{solution}
+Restrict the two degree $d$ plane curves to $C$.  Both divisors are linearly
+equivalent to $\OO_C(d)$, so
+$\OO_C(E+p_1)\cong \OO_C(E+p_2)$.  Cancelling $\OO_C(E)$ gives
+$\OO_C(p_1)\cong\OO_C(p_2)$.  Since a regular plane curve of degree $e>2$ is not
+$\Pp^1$, Corollary 19.4.2 gives $p_1=p_2$.
+\end{solution}
+
+\exercise{19.4.D}
+\begin{solution}
+Conics form $\Pp^5$.  Passing through each of the five points imposes one
+independent linear condition: if one condition were dependent on the others,
+there would be a conic through four chosen points and arbitrary at the fifth,
+contradicting the elementary interpolation obtained from products of the two
+lines through pairings of the four points.  Hence there is a unique conic.
+It is regular: a singular conic is a union of two lines or a double line, and with
+five points and no three collinear one component would have to contain at least
+three points.
+
+For the tangent at $\alpha$, apply Pascal to the degenerate hexagon with
+$\gamma'=\alpha$.  The two known Pascal intersection points determine the Pascal
+line; its intersection with the appropriate opposite side determines the tangent
+line at $\alpha$.  The limiting case is justified by taking the repeated point as
+the tangent intersection.
+\end{solution}
+
+\exercise{19.4.E}
+\begin{solution}
+If $K$ is tangent to $L$ at $a$, then $K\cap L$ is the length $2$ subscheme
+defined by the first infinitesimal neighborhood of $a$ along $L$.  If the
+constructed morphism $\pi:C=K\cup L\to\Pp^1$ contracted $K$ to a reduced point,
+then the scheme-theoretic image of $K\cap L$ in $L$ would be a reduced point.
+But the restriction of $\pi$ to $L\cong\Pp^1$ is an isomorphism, so it preserves
+the length $2$ nonreduced structure at $a$, a contradiction.  Thus the assumed
+$p\ne q$ is impossible, and Pascal follows.
+\end{solution}
+
+\exercise{19.5.A}
+\begin{solution}
+Let $K=k(x)$ and $L=K[y]/(y^2-f(x))$.  If $x$ had a square root in $L$, write it
+as $a+by$ with $a,b\in K$.  Then
+\[
+x=a^2+b^2f+2aby.
+\]
+Since $\operatorname{char}k\ne2$, either $ab=0$.  If $b=0$, then $x=a^2$ in
+$k(x)$, impossible by the valuation at $x=0$.  If $a=0$, then $x=b^2f$, so
+$x/f$ is a square in $k(x)$.  But $f$ has nonzero simple roots, so $x/f$ has
+odd valuation at each root of $f$, impossible for a square.  In the odd $r$ case
+the gluing would require $z^2=y^2/x^r$, hence a square root of $x$ in $L$; this
+cannot exist.
+\end{solution}
+
+\exercise{19.5.B}
+\begin{solution}
+A degree $2$ map $f:C\to\Pp^1$ gives $L=f^*\OO_{\Pp^1}(1)$, with
+$\deg L=2$ and at least the two pulled-back sections of $\OO(1)$.  Conversely,
+if $\deg L=2$ and $h^0(L)\ge2$, then $h^0(L)=2$: three sections would define a
+map to $\Pp^2$ whose image has degree at most $2$, forcing genus $0$ by the
+plane-curve genus formula or a rational image argument, contrary to $g\ge1$.
+The two-dimensional linear series has no base point, for a base point $p$ would
+give a degree $1$ line bundle $L(-p)$ with two sections, again forcing a
+degree $1$ map to $\Pp^1$ and $C\cong\Pp^1$.  Thus $L$ defines a morphism to
+$\Pp^1$ of degree $\deg L=2$.
+\end{solution}
+
+\exercise{19.5.C}
+\begin{solution}
+If $\iota$ is the hyperelliptic involution and $g\in\Aut(C)$, then
+$g\iota g^{-1}$ is the involution associated to the double cover
+$C\xrightarrow{g^{-1}}C\to\Pp^1$.  This is again a hyperelliptic double cover.
+By uniqueness of the hyperelliptic cover for genus at least $2$, its involution
+is $\iota$.  Hence $g\iota g^{-1}=\iota$.
+\end{solution}
+
+\exercise{19.6.A}
+\begin{solution}
+Genus $2$ curves in characteristic not $2$ are double covers of $\Pp^1$ branched
+at six distinct points, modulo $\operatorname{PGL}_2$.  Fix three branch points at
+$0,1,\infty$ and let the remaining three include a parameter $\lambda$ varying in
+$\Pp^1\setminus\{0,1,\infty\}$ while avoiding the other two fixed values.  A
+single isomorphism class has only finitely many such normalized branch sets,
+because only finitely many permutations of the six branch points are possible.
+Since the parameter set is infinite, infinitely many pairwise nonisomorphic genus
+$2$ curves occur.
+\end{solution}
+
+\exercise{19.6.B}
+\begin{solution}
+After base change to an algebraic closure, a genus $2$ curve is hyperelliptic,
+and every automorphism commutes with the hyperelliptic involution, hence
+descends to an automorphism of $\Pp^1$ preserving the branch divisor of six
+geometric points.  The subgroup of $\operatorname{PGL}_2$ preserving a finite set
+of at least three points is finite, and the kernel has order at most $2$ (the
+identity and the hyperelliptic involution).  Thus the automorphism group is
+finite; the same holds over the original field as a subgroup.
+\end{solution}
+
+\exercise{19.7.A}
+\begin{solution}
+For closed points $p,q$ (possibly equal), Riemann-Roch gives
+\[
+h^0(\omega_C)-h^0(\omega_C(-p-q))
+=2-h^0(\OO_C(p+q)).
+\]
+If the difference is not $2$, then $h^0(\OO_C(p+q))\ge2$.  The degree $2$
+line bundle $\OO_C(p+q)$ then gives a degree $2$ map to $\Pp^1$ by
+Exercise 19.5.B, so $C$ is hyperelliptic.  Since $C$ is assumed nonhyperelliptic,
+the difference is $2$ for every $p,q$.  The closed-embedding criterion of
+19.2.10 applies to $\omega_C$.
+\end{solution}
+
+\exercise{19.7.B}
+\begin{solution}
+Plane quartics are parametrized by $\Pp(H^0(\Pp^2,\OO(4)))\cong\Pp^{14}$.
+Smoothness is an open condition, so it does not change the dimension.  Quotienting
+heuristically by $\operatorname{PGL}_3$, of dimension $8$, leaves dimension
+$14-8=6$.
+\end{solution}
+
+\exercise{19.7.C}
+\begin{solution}
+Let $C\subset\Pp^2$ be the smooth quartic model and choose $p\in C$.  In
+coordinates with $p=[0,0,1]$, projection from $p$ is
+$[x:y:z]\mapsto [x:y]$.  A general line through $p$ meets the quartic in a
+degree $4$ divisor containing $p$ once, so the residual intersection has degree
+$3$.  After resolving the evident base point by subtracting $p$ from the linear
+series, this gives a morphism $C\to\Pp^1$ of degree $3$.
+\end{solution}
+
+\exercise{19.7.D}
+\begin{solution}
+Every automorphism of $\Pp^2$ preserving $C'$ restricts to an automorphism of
+$C'$.  Conversely, $C'$ has genus $3$ and is nonhyperelliptic, so its canonical
+linear series embeds it in $\Pp^2$.  Any automorphism of $C'$ acts linearly on
+$H^0(C',\omega_{C'})$ and therefore induces an automorphism of
+$\Pp(H^0(C',\omega_{C'})^\vee)\cong\Pp^2$ carrying the canonical image $C'$ to
+itself.  The two constructions are inverse.
+\end{solution}
+
+\exercise{19.7.E}
+\begin{solution}
+Let $U,V\subset C$ be nonempty open subsets and let $\phi:U\to V$ be an
+isomorphism.  Since $C$ is smooth projective, $\phi$ is a birational self-map of
+$C$.  Proper regular curves have no indeterminacies for birational maps, so
+$\phi$ extends uniquely to an automorphism of $C$.  By hypothesis this
+automorphism is the identity, hence $\phi$ is the identity on $U$ and $U=V$.
+\end{solution}
+
+\exercise{19.8.A}
+\begin{solution}
+If $C$ lay in a hyperplane of $\Pp^3$, then, since $C$ is a complete intersection
+of a quadric and cubic and has degree $6$, the hyperplane would contain the
+scheme-theoretic complete intersection, impossible because a quadric surface not
+contained in the hyperplane meets it in degree $2$.  Equivalently, a hyperplane
+section has degree $6$ and cannot contain all of $C$.  Hence the restrictions of
+the four coordinate sections of $\OO_{\Pp^3}(1)$ are linearly independent, so
+$h^0(C,\OO_C(1))\ge4$.
+\end{solution}
+
+\exercise{19.8.B}
+\begin{solution}
+A quadric in $\Pp^3$ is parametrized by $\Pp^9$, and a cubic by $\Pp^{19}$.
+For a fixed quadric, replacing the cubic by the cubic plus the quadric times an
+arbitrary linear form does not change the complete intersection, giving a
+$4$-dimensional redundancy.  Thus pairs have heuristic dimension
+$9+19-4=24$.  Quotienting by $\operatorname{PGL}_4$, of dimension $15$, gives
+$24-15=9$.
+\end{solution}
+
+\exercise{19.8.C}
+\begin{solution}
+For a nonhyperelliptic genus $5$ curve, the canonical embedding lies in
+$\Pp^{4}$ and has degree $2g-2=8$.  Riemann-Roch gives
+$h^0(C,\omega_C^{\otimes2})=16-5+1=12$, while
+$h^0(\Pp^4,\OO(2))=\binom{6}{2}=15$, so the kernel of quadrics containing $C$
+has dimension at least $3$.
+
+If $C$ is a regular complete intersection of three quadrics in $\Pp^4$, then
+Bezout gives $\deg C=8$, and the complete-intersection genus computation gives
+$g=5$.  Since $C$ is not contained in a hyperplane, $\OO_C(1)$ has at least five
+sections.  Its degree is $8=2g-2$, so Exercise 19.2.A gives
+$\OO_C(1)\cong\omega_C$; the embedding is canonical.
+\end{solution}
+
+\exercise{19.8.D}
+\begin{solution}
+Three quadrics in $\Pp^4$ are a $3$-dimensional subspace of the
+$15$-dimensional vector space of quadrics, hence are parametrized by
+$\operatorname{Gr}(3,15)$ of dimension $3(15-3)=36$.  Quotienting by
+$\operatorname{PGL}_5$, of dimension $24$, gives the heuristic dimension
+$36-24=12$.
+\end{solution}
+
+\exercise{19.8.E}
+\begin{solution}
+A canonical curve in $\Pp^{g-1}$ has degree $2g-2$.  If it were a complete
+intersection of hypersurfaces of degrees $d_1,\ldots,d_{g-2}$, then its degree
+would be $\prod d_i$.  Since the canonical curve is nondegenerate, none of the
+$d_i$ is $1$, so the product is at least $2^{g-2}$.  For $g\ge6$,
+$2^{g-2}>2g-2$, contradiction.
+\end{solution}
+
+\exercise{19.9.A}
+\begin{solution}
+For a ramification point $q$ of the double cover associated to $\OO_E(2p)$, the
+fiber over the corresponding point of $\Pp^1$ is $2q$, so
+$\OO_E(2q)\cong\OO_E(2p)$.  Hence $2(q-p)=0$ in $\operatorname{Pic}^0E$, so
+$q$ is a $2$-torsion point under the group law.  Conversely, if
+$2(q-p)=0$, then $\OO_E(2q)\cong\OO_E(2p)$, so one section in the pencil has
+divisor $2q$; the fiber is nonreduced at $q$, hence $q$ is ramified.  The
+identity point $p$ is the fourth ramification point, so the other three are the
+non-identity $2$-torsion points.
+\end{solution}
+
+\exercise{19.9.B}
+\begin{solution}
+Given an ordered quadruple $(a,b,c,d)$, there is a unique automorphism of
+$\Pp^1$ sending $a,b,c$ to $\infty,0,1$.  The image of $d$ is the cross-ratio
+$\lambda\in\Pp^1\setminus\{0,1,\infty\}$.  Two ordered quadruples are projectively
+equivalent exactly when these normalized fourth points agree, because the
+normalizing automorphisms are unique.
+\end{solution}
+
+\exercise{19.9.C}
+\begin{solution}
+Using coordinates with $(a,b,c)=(\infty,0,1)$ and $d=\lambda$, the permutation
+$(ab)(cd)$ sends the normalized coordinate to one in which the fourth point is
+again $\lambda$; equivalently the usual formula
+$[a,b;c,d]=[b,a;d,c]$ follows by direct substitution in
+\[
+[a,b;c,d]=\frac{(c-a)(d-b)}{(c-b)(d-a)}
+\]
+on an affine chart.  The same computation for the three nontrivial elements
+$(ab)(cd)$, $(ac)(bd)$, and $(ad)(bc)$ shows that all act trivially.  Thus the
+Klein four subgroup is in the kernel of the $S_4$-action on cross-ratios.
+\end{solution}
+
+\exercise{19.9.D}
+\begin{solution}
+A line meeting the cubic at $p_1,p_2,p_3$ gives
+$p_1+p_2+p_3=0$ in the group law.  If $q$ is a flex, the tangent line meets
+$E$ as $3q$, hence $3q=0$.  Conversely, if $3q=0$, then the tangent line at $q$
+meets $E$ with divisor $2q+r$ for some $r$, and the group-law relation gives
+$2q+r=0$, so $r=q$.  Thus the tangent has intersection divisor $3q$, i.e. $q$
+is a flex.
+\end{solution}
+
+\exercise{19.9.E}
+\begin{solution}
+The line bundle $\OO_E(4p)$ has degree $4$, hence $h^0=4$, and gives a closed
+embedding into $\Pp^3$ by the degree $\ge 2g+1$ criterion.  Quadrics in
+$\Pp^3$ form a $10$-dimensional vector space, while
+$h^0(E,\OO_E(8p))=8$, so at least two independent quadrics contain the image.
+No such quadric is reducible with a plane component containing $E$, since the
+embedding is nondegenerate.  Two independent quadrics share no surface
+component; their complete intersection has degree $4$ and arithmetic genus $1$.
+It contains $E$, which has the same Hilbert polynomial, so Exercise 18.6.E gives
+equality scheme-theoretically.
+\end{solution}
+
+\exercise{19.10.A}
+\begin{solution}
+In the notation of the proof of Proposition 19.10.3, replace the secant slope by
+the tangent slope at $P$: on an affine chart where $C_x$ or $C_y$ is nonzero, the
+tangent line is
+\[
+C_x(P)(x-P_1)+C_y(P)(y-P_2)=0.
+\]
+Substituting its equation into the cubic gives a cubic polynomial with $P_1$ as
+a double root because the line is tangent.  Vieta's formula expresses the third
+root as a regular function of $P$ on the chosen open set.  These local formulas
+agree with the secant formula on the overlap where $P\ne Q$, so they fill in the
+diagonal.
+\end{solution}
+
+\exercise{19.10.B}
+\begin{solution}
+The linear forms over $k$ form the $k$-points of the dual projective plane.
+The forms vanishing at any fixed geometric point form a line in this dual plane.
+For the finite set $\{P,Q,R\}$ we must avoid at most three such lines.  If
+$|k|>2$, the dual projective plane is not the union of three lines, so there is a
+$k$-linear form vanishing at none of $P,Q,R$.
+\end{solution}
+
+\exercise{19.10.C}
+\begin{solution}
+On the diagonal the construction is by the tangent line.  If $\ell$ is tangent to
+$C$ at a regular point $p$, then the scheme-theoretic intersection
+$C\cap\ell$ has length $3$ and contains $p$ with length at least $2$.  The
+residual length-one subscheme is the point produced by the diagonal formula in
+Exercise 19.10.A.  This description is intrinsic, hence is preserved by every
+field extension.
+\end{solution}
+
+\exercise{19.10.D}
+\begin{solution}
+After base change to $\F_4$ the morphism $t$ exists by the preceding argument.
+For a line $L$ over $\F_4$, let $L^\sigma$ be its Frobenius conjugate.  The
+complement of $L\cup L^\sigma$ is affine and defined over $\F_2$.  On such an
+affine, the $\F_4$-formula for $t$ is invariant under $\sigma$, because the
+third intersection point of a line with the cubic is uniquely characterized
+scheme-theoretically.  Therefore the coordinate functions lie in the
+$\sigma$-fixed subring, i.e. are defined over $\F_2$.  These descended local
+maps agree on overlaps by uniqueness, and glue to the desired morphism over
+$\F_2$.
+\end{solution}
+
+\exercise{19.10.E}
+\begin{solution}
+Choose $p$ as origin.  The genus $1$ curve becomes an elliptic curve, hence a
+group variety.  Translation by the element $q-p$ is an automorphism of the
+underlying curve and sends $p$ to $q$.
+\end{solution}
+
+\exercise{19.10.F}
+\begin{solution}
+The degree $2$ map associated to $\OO_E(2p)$ realizes $E$ as a double cover of
+$\Pp^1$ branched at $\infty$ and three finite points.  An automorphism fixing
+$p$ descends to an automorphism of $\Pp^1$ fixing $\infty$ and preserving the
+three finite branch points. Conversely, an affine automorphism preserving these
+three branch points pulls back the double cover to an isomorphic double cover; the
+lift fixing \(p\) is unique after choosing the scalar on the square-root coordinate,
+and the other lift is obtained by composing with \([-1]\). Thus there is an exact
+sequence
+\[
+1\to\{\pm1\}\to\operatorname{Aut}(E,p)\to H\to1,
+\]
+where \(H\) is the subgroup of affine transformations preserving the three finite
+branch points.
+
+After an affine change of coordinate the three-point set is \(\{0,1,\lambda\}\).
+The group \(H\) has order \(1\), \(2\), or \(3\): order \(2\) occurs for the harmonic
+values of \(\lambda\), and order \(3\) for the equianharmonic values. The lift of a
+nontrivial element of order \(m=2\) or \(3\) fixes \(p\) and has order \(2m\), because
+its square, respectively cube, is the deck involution \([-1]\) in the standard
+Weierstrass forms \(y^2=x^3-x\) and \(y^2=x^3-1\). Therefore the groups are cyclic
+of orders \(2\), \(4\), and \(6\). These are the only possibilities in characteristic
+not \(2,3\).
+\end{solution}
+
+\exercise{19.10.G}
+\begin{solution}
+Over an algebraically closed field a genus $1$ curve has a point, so choosing
+one makes it an elliptic curve.  The double-cover description from
+$\OO(2p)$ produces four branch points with one marked point, and the unordered
+remaining three points are classified exactly by the $j$-invariant.  Changing
+the chosen point translates the elliptic curve, hence does not change the
+underlying curve up to isomorphism.  Thus genus $1$ curves are classified by
+$j$.
+\end{solution}
+
+\exercise{19.10.H}
+\begin{solution}
+For any $a\in\Q^\times$ not a square, the curves
+\[
+E:y^2=x^3-x,\qquad E^{(a)}:y^2=a(x^3-x)
+\]
+become isomorphic over $\Q(\sqrt a)$ by $y\mapsto \sqrt a\,y$, so they have the
+same $j$-invariant.  If they were isomorphic over $\Q$, the double covers of
+$\Pp^1$ with the same branch divisor would differ by multiplying $y$ by an
+element of $\Q^\times$, forcing $a$ to be a square in $\Q^\times$.  Taking
+$a=2$ gives two nonisomorphic elliptic curves over $\Q$ with the same
+$j$-invariant.
+\end{solution}
+
+\exercise{19.10.I}
+\begin{solution}
+On the affine chart $z=1$ the nodal cubic is $y^2=x^2(x+1)$ and the nonsingular
+locus is obtained by deleting $(0,0)$.  The function
+$t=(y-x)/(y+x)$ is regular and invertible there.  Solving gives
+\[
+x=\frac{4t}{(1-t)^2},\qquad y=\frac{4t(1+t)}{(1-t)^3}
+\]
+on the complementary chart, with the point at infinity corresponding to
+$t=1$; these formulas glue to an isomorphism
+$C_{\mathrm{reg}}\cong\G_m$.  Under the chord-tangent law, a line through two
+points with parameters $t_1,t_2$ has residual point with parameter
+$(t_1t_2)^{-1}$, so the group law $q+r=t(p,t(q,r))$ is multiplication
+$t_1t_2$, and inverse is $t\mapsto t^{-1}$.
+\end{solution}
+
+\exercise{19.10.J}
+\begin{solution}
+On $z=1$, the cuspidal cubic is $y^2=x^3$ with cusp $(0,0)$ removed.  The
+coordinate $t=x/y$ is regular on the smooth locus; its inverse is
+$x=t^{-2}$, $y=t^{-3}$ on the affine part, with the point at infinity giving
+$t=0$ after the standard projective reparametrization.  These formulas identify
+$C_{\mathrm{reg}}$ with $\A^1$.  A direct substitution in the equation of the
+line through two smooth points shows that the residual point has parameter
+$-(t_1+t_2)$, and hence the group law $q+r=t(p,t(q,r))$ is addition on
+$\A^1$; inverse is $t\mapsto -t$.
+\end{solution}
+
+\exercise{19.10.K}
+\begin{solution}
+Choose any point as origin.  The map $x\mapsto t(q,x)$ is, in group notation,
+$x\mapsto -q-x$, and applying $t(r,\cdot)$ gives $F(x)=x+q-r$ up to the fixed
+sign convention; in any case $F$ is a translation by a fixed element $a$.  Thus
+$F^n$ is translation by $na$.  If $F^n(p)=p$ for one point, then $na=0$, so
+$F^n$ is the identity on all points.
+\end{solution}
+
+\exercise{19.10.L}
+\begin{solution}
+After an affine change of coordinates, write the ellipse as
+$x^2/a^2+y^2/b^2=1$.  Parametrize it by slope from a fixed point, identifying
+it with $\Pp^1(\R)$.  The maps $G$ and $H$ become two involutions of this
+projective line.  Their composition is a projective linear transformation.  A
+projective linear transformation whose seventeenth iterate has a fixed point and
+arises as a rotation of the circle model has finite rotation angle; if one orbit
+closes after $17$ steps, the rotation angle is a multiple of $2\pi/17$.  Hence
+the same iterate is the identity on the whole conic.
+\end{solution}
+
+\exercise{19.10.M}
+\begin{solution}
+(a) A smooth complete intersection of two quadrics in $\Pp^3$ has degree $4$ and
+genus $1$ by the complete-intersection genus formula.
+
+(b) A line $\ell$ on $Q$ is not contained in the cone $K$ because then it would be
+a component of the smooth intersection.  Hence $K|_\ell$ is a degree $2$
+divisor, so $\ell$ meets $E$ in two points counted with multiplicity.
+
+(c) One ruling gives a morphism $Q\to\Pp^1$.  For $p\in E$, the fiber line meets
+$E$ in a degree $2$ divisor containing $p$, so there is a residual point.  The
+residual construction in a finite flat degree $2$ divisor is algebraic, giving
+$G:E\to E$.
+
+(d) The same gives $H$.  Each of $G,H$ is an involution of the genus $1$ curve,
+so $F=G\circ H$ is a translation in the elliptic curve group law after choosing
+an origin.  If $F^n$ fixes one point, the corresponding translation element is
+$n$-torsion, so $F^n$ fixes every point.
+\end{solution}
+
+\exercise{19.11.A}
+\begin{solution}
+Assume $\operatorname{Pic}E$ over $\bar\Q$ were generated by finitely many
+points $q_1,\ldots,q_n$ and the degree class.  The $q_i$ are all defined over
+some finite extension $K/\Q$.  The group law is defined over $K$, so every
+integral combination of the $q_i$ is again a $K$-point.  But \(E(\bar\Q)\) has
+points not defined over \(K\): after embedding \(E\) in projective space, closed
+points of arbitrarily large residue degree are obtained by intersecting with
+linear spaces defined over finite extensions of arbitrarily large degree. Such a
+point cannot be an integral combination of the \(K\)-rational generators. This
+contradicts generation.  The same
+argument works over $\overline{\F_p}$ by taking a point over a finite extension
+strictly larger than the one containing the proposed generators.
+\end{solution}
+
+\exercise{19.11.B}
+\begin{solution}
+A morphism induced by a graded map after regrading would pull back
+$\OO_E(n)$ to itself for some $n>0$.  For the plane cubic embedding,
+$\OO_E(1)\cong\OO_E(3o)$ for an origin $o$, so this requires
+$t^*\OO_E(3no)\cong\OO_E(3no)$.  If $t$ is translation by $a$, then
+$t^*\OO_E(o)\cong\OO_E(o-a)$, so the condition is $3n a=0$ in
+$\operatorname{Pic}^0E$.  A non-torsion translation cannot satisfy this.
+\end{solution}
+
+\exercise{19.11.C}
+\begin{solution}
+Let $L$ be a line bundle on the glued surface.  Its restrictions are
+$\OO_{\Pp^2}(d_1)$ and $\OO_{\Pp^2}(d_2)$.  Restricted to the cubic, these have
+degrees $3d_1$ and $3d_2$, so $d_1=d_2=d$.  The gluing identifies
+$\OO_E(3do)$ with its translate by the non-torsion point $p$, which differs by
+$3d\,p$ in $\operatorname{Pic}^0E$.  Thus $3d\,p=0$, hence $d=0$.  Both
+restrictions are trivial.  A gluing of two trivial bundles differs by a unit on
+the cubic, hence by a scalar; rescaling one trivialization removes it, so the
+line bundle on $X$ is trivial.
+\end{solution}
+
+\exercise{19.11.D}
+\begin{solution}
+If $X$ were projective, it would have an ample line bundle.  Exercise 19.11.C
+shows every line bundle on $X$ is trivial, but the trivial bundle is not ample on
+a positive-dimensional proper scheme.  Contradiction.
+\end{solution}
+
+\exercise{19.11.E}
+\begin{solution}
+Let $\pi:L\to X$ be the total space.  On a trivializing open $U_i$,
+$\pi^{-1}U_i\cong \Spec \OO_X(U_i)[t]$, and sections are polynomials
+$\sum a_n t^n$.  On overlaps the fiber coordinate transforms by the transition
+functions of $L^\vee$, so the coefficients $a_n$ glue exactly as sections of
+$(L^\vee)^{\otimes n}$.  Since $X$ is quasicompact, polynomial degree is locally
+bounded on a finite trivializing cover and hence globally bounded.  Therefore
+\[
+H^0(L,\OO_L)=\bigoplus_{n\ge0}H^0(X,(L^\vee)^{\otimes n}).
+\]
+\end{solution}
+
+\exercise{19.11.F}
+\begin{solution}
+If $R$ were generated by finitely many homogeneous elements, their bidegrees
+would have first coordinates bounded by some finite set.  Let the generators
+with positive second coordinate have bidegrees $(m_i,n_i)$, $n_i>0$.  Any product
+of them of bidegree $(m,n)$ with $n>0$ has $m$ lying in the semigroup generated
+by the $m_i$ with total weighted $n$.  Choose $m$ larger than all slopes
+$m_i/n_i$ times $n$; then the nonzero space
+$H^0(E,N^m\otimes P^n)$ cannot be generated.  More simply, for $n=1$ the
+nonzero summands $H^0(E,N^m\otimes P)$ occur for infinitely many $m$, while
+only finitely many can appear among generators of second degree $1$, and higher
+second-degree generators cannot contribute.  Thus $R$ is not finitely generated.
+\end{solution}
+
+\exercise{19.11.G}
+\begin{solution}
+For the total space of $(N\oplus P)^\vee$, apply Exercise 19.11.E first to the
+line bundle over the total space of $P^\vee$, or equivalently use the symmetric
+algebra formula:
+\[
+H^0(X,\OO_X)=\bigoplus_{m,n\ge0}H^0(E,N^m\otimes P^n)=R.
+\]
+By Exercise 19.11.F this ring is not finitely generated.
+\end{solution}
+
+\exercise{19.11.H}
+\begin{solution}
+The scheme $X$ is the total space of a rank two vector bundle over the elliptic
+curve $E$, hence is covered by finitely many affine opens of the form
+$U\times\A^2$.  It is therefore finite type over $k$, separated, reduced, and
+irreducible; in particular it is a Noetherian variety.  Its ring of global
+sections is the non-finitely generated ring $R$ from Exercise 19.11.G, and a
+non-finitely generated graded $k$-algebra of this form is not Noetherian.
+\end{solution}

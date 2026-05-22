@@ -1,0 +1,31 @@
+.DS_Store
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+__pycache__/
+*.pyc
+
+# Upstream/source material is not part of this solutions repository.
+Ravi Vakil - The Rising Sea_ Foundations Of Algebraic Geometry Notes.pdf
+rising_sea.txt
+
+# Keep the complete answer book PDF, but avoid committing generated side PDFs.
+solutions/*.pdf
+solutions/part*/part*-solutions.pdf
+solutions/rising-sea-solutions-complete.pdf
+!solutions/complete/complete-solutions.pdf
+
+# Local drafts and workflow helpers not needed to build the complete book.
+solutions/dedekind-theorem-3-23-solution.tex
+solutions/docs/
+solutions/scripts/
+solutions/part1/part1-solutions.tex
+solutions/part2/part2-solutions.tex
+solutions/part3/part3-solutions.tex
+solutions/part4/part4-solutions.tex
+solutions/part5/part5-solutions.tex
+solutions/part6/part6-solutions.tex

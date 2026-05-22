@@ -1,0 +1,597 @@
+\section*{Chapter 22}
+\addcontentsline{toc}{section}{Chapter 22}
+
+\exercise{22.2.A}
+\begin{solution}
+Let \(\beta:\operatorname{Bl}_X Y\to Y\) be the blow-up and set
+\(V=\beta^{-1}(U)\).  The pullback of the exceptional divisor to \(V\) is an
+effective Cartier divisor over \(U\cap X\).  If \(W\to U\) is any morphism whose
+pullback of \(U\cap X\) is an effective Cartier divisor, then composing with
+\(U\hookrightarrow Y\) gives a test object for the universal property of
+\(\operatorname{Bl}_X Y\).  The unique factorization lands in \(V\) because the
+underlying map to \(Y\) lands in \(U\).  Thus \(V\) satisfies the universal property
+of \(\operatorname{Bl}_{U\cap X}U\).
+\end{solution}
+
+\exercise{22.2.B}
+\begin{solution}
+On overlaps \(Y_\alpha\cap Y_\beta\), Exercise 22.2.A identifies the two local
+blow-ups with the blow-up of the overlap along \(X\cap Y_\alpha\cap Y_\beta\).
+The uniqueness in the universal property gives canonical cocycle-compatible
+isomorphisms.  Hence the local blow-ups glue to a scheme \(B\to Y\), and the
+local exceptional divisors glue to an effective Cartier divisor \(E\subset B\).
+The universal property is local on \(Y\): any \(W\to Y\) with Cartier pullback of
+X factors uniquely over each \(Y_\alpha\), and the local factorizations agree on
+overlaps by uniqueness.  Thus \(B\cong\operatorname{Bl}_X Y\).
+\end{solution}
+
+\exercise{22.2.C}
+\begin{solution}
+If \(Y\) is irreducible and \(X\) does not contain its generic point, then
+\(Y\setminus X\) is a nonempty dense open subset.  The blow-up is an isomorphism
+over \(Y\setminus X\), and this open subset is dense in the blow-up because every
+affine Rees chart meets it.  Hence the blow-up has a dense irreducible open subset
+and is irreducible.
+
+For reducedness, work affine-locally: \(Y=\Spec A\), \(X=V(I)\), and
+\(\operatorname{Bl}_X Y=\operatorname{Proj} A[It]\subset \operatorname{Proj} A[t]\).
+If \(A\) is reduced, then \(A[t]\) is reduced, and the Rees algebra \(A[It]\) is a
+subring of \(A[t]\), hence reduced.  The Proj of a reduced graded ring is reduced.
+\end{solution}
+
+\exercise{22.2.D}
+\begin{solution}
+Let \(\bar a\in A/I\) and suppose \(\varphi(t)\bar a=0\).  Then \(ta\in I\), so
+\(t^n(ta)=0\) for some \(n>0\).  Thus \(t^{n+1}a=0\), hence \(a\in I\), and
+\(\bar a=0\).  Therefore \(\varphi(t)\) is not a zerodivisor in \(A/I\).
+\end{solution}
+
+\exercise{22.2.E}
+\begin{solution}
+By Exercise 22.2.D, \(V(\varphi(t))\subset \Spec A/I\) is an effective Cartier
+divisor, and it is the scheme-theoretic pullback of \(V(t)\subset\Spec A\).
+Let \(W=\Spec R\to\Spec A\) be a test object such that the pullback of \(V(t)\) is
+an effective Cartier divisor, say cut out by the non-zerodivisor \(r\), the image of
+\(t\) in \(R\).  If \(a\in I\), then \(t^n a=0\) in \(A\), so \(r^n f(a)=0\) in \(R\).
+Since \(r\) is a non-zerodivisor, \(f(a)=0\).  Thus \(A\to R\) factors uniquely
+through \(A/I\).  This proves the universal property.
+\end{solution}
+
+\exercise{22.2.F}
+\begin{solution}
+The scheme-theoretic closure of \(D(t)\subset\Spec A\) is cut out by the ideal of
+functions vanishing on \(D(t)\), namely
+\[
+\ker(A\to A_t)=\{a\in A:t^n a=0\text{ for some }n\}=I.
+\]
+Hence the closure is \(\Spec A/I\).
+\end{solution}
+
+\exercise{22.2.G}
+\begin{solution}
+The square (22.2.5.2) is obtained by base changing the Cartesian square
+\[
+W\to Z,\qquad X\to Y
+\]
+along \(\operatorname{Bl}_X Y\to Y\), and then along \(E_XY\to\operatorname{Bl}_XY\);
+fiber products are associative, so it is Cartesian.  More explicitly,
+\[
+W\times_YE_XY\cong (Z\times_YX)\times_YE_XY
+\cong Z\times_YE_XY,
+\]
+because \(E_XY\to Y\) factors through \(X\).  Similarly,
+\[
+W\times_Y\operatorname{Bl}_X Y\cong
+(Z\times_YX)\times_Y\operatorname{Bl}_XY
+\cong Z\times_YE_XY,
+\]
+because the pullback of \(X\) to the blow-up is \(E_XY\).
+\end{solution}
+
+\exercise{22.2.H}
+\begin{solution}
+Let \(\bar Z\subset Z\times_Y\operatorname{Bl}_XY\) be the proper transform
+defined in the text, and let \(E_{\bar Z}\) be the pullback of \(E_XY\).  This is an
+effective Cartier divisor on \(\bar Z\).  Hence the universal property of
+\(\operatorname{Bl}_WZ\) gives a unique map
+\(\bar Z\to\operatorname{Bl}_WZ\).
+
+Conversely, the composite \(\operatorname{Bl}_WZ\to Z\to Y\) has pullback of
+\(X\) equal to the exceptional divisor \(E_WZ\), hence Cartier.  The universal
+property of \(\operatorname{Bl}_XY\) gives a map
+\(\operatorname{Bl}_WZ\to\operatorname{Bl}_XY\), and therefore a map to
+\(Z\times_Y\operatorname{Bl}_XY\).  Its image is the scheme-theoretic closure of
+the complement of \(W\times_Y\operatorname{Bl}_XY\), because away from \(W\)
+all maps are the identity over \(Z\); hence it factors through \(\bar Z\).
+The two composites are the identity by uniqueness in the two universal
+properties, and the exceptional divisors correspond by construction.
+\end{solution}
+
+\exercise{22.3.A}
+\begin{solution}
+Let \(S=\bigoplus_{d\ge0}S_d\) be the homogeneous coordinate ring of
+\(X\subset\Pp^n\), so the affine cone is \(C=\Spec S\) and the vertex is cut out by
+the irrelevant ideal \(S_+=\bigoplus_{d>0}S_d\).  The exceptional divisor of the
+blow-up of \(C\) at the vertex is
+\[
+\operatorname{Proj}\bigoplus_{m\ge0} S_+^m/S_+^{m+1}.
+\]
+Since \(S\) is generated in degree \(1\), \(S_+^m/S_+^{m+1}\cong S_m\), so this
+Proj is \(\operatorname{Proj}S=X\).
+
+The exceptional divisor corresponds to \(\OO(1)\) for the Rees algebra, and its
+normal bundle is the dual convention \(\OO_E(E)\).  Under the above
+identification, \(\OO_E(-E)\cong\OO_X(1)\), so
+\[
+N_{E/\operatorname{Bl}_0 C}\cong\OO_E(E)\cong\OO_X(-1).
+\]
+\end{solution}
+
+\exercise{22.3.B}
+\begin{solution}
+At the origin the maximal ideal is \(m=(x,y)\) in
+\[
+A=k[x,y]/(y^2-x^2-x^3).
+\]
+The tangent cone is
+\(\Spec\bigoplus_{n\ge0}m^n/m^{n+1}\).  The initial homogeneous part of the
+defining equation is \(y^2-x^2\), since \(x^3\in m^3\).  Therefore the associated
+graded ring is
+\[
+k[x,y]/(y^2-x^2),
+\]
+with \(x,y\) in degree \(1\).  Hence the tangent cone is
+\(\Spec k[x,y]/(y^2-x^2)\).
+\end{solution}
+
+\exercise{22.3.C}
+\begin{solution}
+Let \(S=\bigoplus_{d\ge0}S_d\) and let \(m=S_+=\bigoplus_{d>0}S_d\), the ideal
+of the origin.  If \(S\) is generated in degree \(1\), then \(m^n=\bigoplus_{d\ge n}S_d\),
+so \(m^n/m^{n+1}\cong S_n\).  Hence
+\[
+\bigoplus_{n\ge0}m^n/m^{n+1}\cong S,
+\]
+and the tangent cone \(\Spec\operatorname{gr}_mS\) is \(\Spec S\).  The exceptional
+divisor is \(\operatorname{Proj}\operatorname{gr}_mS\cong\operatorname{Proj}S\), as
+in Exercise 22.3.A.
+\end{solution}
+
+\exercise{22.3.D}
+\begin{solution}
+\begin{enumerate}
+\item By Corollary 22.3.9,
+\[
+\bigoplus_{n\ge0}\mathcal I^n/\mathcal I^{n+1}\cong
+\operatorname{Sym}_{\OO_X}(\mathcal I/\mathcal I^2).
+\]
+The normal sheaf is \(N_{X/Y}=\mathcal Hom(\mathcal I/\mathcal I^2,\OO_X)\),
+and the total space of \(N_{X/Y}\) is
+\(\operatorname{Spec}_X\operatorname{Sym}(\mathcal I/\mathcal I^2)\) with the
+book's convention.  Thus it is the normal cone.  Taking Proj gives
+\[
+E_XY\cong \Pp_X(N_{X/Y}),
+\]
+a projective bundle.
+\item The exceptional divisor is cut out by the invertible ideal \(\OO(1)\) on the
+blow-up; equivalently \(\OO(-E)|_E\) is the tautological quotient \(\OO_E(1)\) on
+the projective bundle.  Therefore
+\[
+N_{E/\operatorname{Bl}_XY}\cong\OO_E(E)\cong\OO_E(-1).
+\]
+\item If \(X=p\) is a reduced closed point and \(X\to Y\) is a regular embedding,
+then the maximal ideal of \(\OO_{Y,p}\) is generated by a regular sequence of length
+\(\dim\OO_{Y,p}\); hence \(p\) is a regular point of \(Y\).  The normal cone is
+\[
+\Spec_{\kappa(p)}\bigoplus_{n\ge0}\mathfrak m^n/\mathfrak m^{n+1}
+\cong \Spec_{\kappa(p)}\operatorname{Sym}(\mathfrak m/\mathfrak m^2),
+\]
+which is the affine space underlying the Zariski tangent space.
+\end{enumerate}
+\end{solution}
+
+\exercise{22.3.E}
+\begin{solution}
+The symmetric algebra \(\operatorname{Sym}_{A/I}(I/I^2)\) is the quotient of
+\((A/I)[X_1,\ldots,X_d]\) sending \(X_i\) to the class of \(a_i\).  Under this
+identification, the degree \(n\) part of the map \(\alpha\) is exactly
+\[
+\operatorname{Sym}^n_{A/I}(I/I^2)\longrightarrow I^n/I^{n+1}.
+\]
+Thus if \(\alpha\) is an isomorphism of graded rings, every degree \(n\) piece is an
+isomorphism, which is Theorem 22.3.8.
+\end{solution}
+
+\exercise{22.4.A}
+\begin{solution}
+Move \(p\) to \([1:0:0]\).  Projection from \(p\) gives a rational map
+\(\Pp^2\dashrightarrow\Pp^1\), \([X:Y:Z]\mapsto[Y:Z]\), resolved by
+\(\operatorname{Bl}_p\Pp^2\).  Its fiber over \([Y:Z]\) is the proper transform of
+the line through \(p\) with that direction, so the blow-up is a \(\Pp^1\)-bundle over
+\(\Pp^1\) with a distinguished section \(E\), the exceptional divisor, satisfying
+\(E^2=-1\).  A \(\Pp^1\)-bundle over \(\Pp^1\) with such a section is
+\[
+\Pp_{\Pp^1}(\OO_{\Pp^1}\oplus\OO_{\Pp^1}(1))=F_1.
+\]
+Equivalently, this follows by checking the two affine charts of the blow-up and
+gluing them by the transition matrix for \(\OO\oplus\OO(1)\).
+\end{solution}
+
+\exercise{22.4.B}
+\begin{solution}
+Use the blow-up charts \(x=sy\) and \(y=tx\).  On the \(s\)-chart the equation
+\(y=x^2-x\) becomes
+\[
+y=s^2y^2-sy,\qquad\text{or}\qquad y(1+s-s^2y)=0.
+\]
+Thus the total transform is the union of the exceptional divisor \(y=0\) and the
+proper transform \(1+s-s^2y=0\).  On the \(t\)-chart it becomes
+\[
+tx=x^2-x=x(x-1),
+\]
+so the total transform is \(x(t-x+1)=0\), and the proper transform is
+\(t=x-1\).  The proper transform is isomorphic to the original affine line via the
+blow-down map, since the original curve is already regular and the map is an
+isomorphism away from the origin with one limiting tangent direction.  It meets
+the exceptional divisor on the \(t\)-chart at \(x=0,t=-1\), the slope \(dy/dx\) at the
+origin.
+\end{solution}
+
+\exercise{22.4.C}
+\begin{solution}
+On the chart \(y=tx\), the equation \(y^2=x^3\) becomes
+\[
+x^2(t^2-x)=0.
+\]
+The proper transform is \(x=t^2\), which is regular and meets the exceptional
+divisor \(x=0\) at \(t=0\).  On the chart \(x=sy\), the equation becomes
+\[
+y^2(1-s^3y)=0,
+\]
+and the proper transform does not meet the exceptional divisor there.  In the
+\((t,x)\)-chart, the exceptional divisor is \(x=0\), while the proper transform has
+equation \(x=t^2\); its tangent at \(t=0\) is \(x=0\), so it is tangent to the
+exceptional divisor.
+\end{solution}
+
+\exercise{22.4.D}
+\begin{solution}
+Blow up the origin.  On the chart \(y=tx\), the proper transform of
+\(y^2=x^{n+1}\) is
+\[
+t^2=x^{n-1}.
+\]
+On the other chart \(x=sy\), the proper transform is empty near the exceptional
+point unless needed for the second branch; the singularity is again of type
+\(A_{n-2}\) when \(n\ge2\).  Thus each blow-up lowers \(n\) by \(2\).  Repeating,
+one reaches \(A_1\), the node \(t^2=x^2\), when \(n\) is odd, or \(A_0\), the smooth
+curve \(t^2=x\), when \(n\) is even.  Hence \(\lceil n/2\rceil\) successive blow-ups
+resolve the singularity, with the final odd case separating the two branches of the
+node.
+\end{solution}
+
+\exercise{22.4.E}
+\begin{solution}
+Blow up the origin in \(\A^3\).  On the chart \(x\ne0\), write \(y=xu\),
+\(z=xv\).  The total transform is
+\[
+x^2(v^2-1-u^2)=0,
+\]
+so the proper transform is \(v^2=1+u^2\), smooth.  The \(y\ne0\) and \(z\ne0\)
+charts are analogous; on the \(z\)-chart \(x=az,y=bz\), the proper transform is
+\[
+1=a^2+b^2,
+\]
+again smooth.  The exceptional divisor is the projectivized tangent cone
+\[
+E=V(Z^2-X^2-Y^2)\subset\Pp^2.
+\]
+Over an algebraically closed field of characteristic not \(2\), this smooth conic is
+isomorphic to \(\Pp^1\).  There is no contradiction with Exercise 22.3.D(b), because
+the cone point is not a regular point of the surface, so the center is not a regular
+embedding in a smooth surface.
+\end{solution}
+
+\exercise{22.4.F}
+\begin{solution}
+Blow up the origin.  On the chart \(y=tx\), \(z=sx\), the proper transform of
+\[
+z^2=y^2+x^{n+1}
+\]
+is
+\[
+s^2=t^2+x^{n-1},
+\]
+an \(A_{n-2}\) surface singularity at the point \(x=t=s=0\). On the \(x=uy\) chart
+the proper transform is
+\[
+z^2=y^2(1+u^{n+1}y^{n-1}),
+\]
+so near the exceptional divisor it is cut out by
+\((z/y)^2=1+u^{n+1}y^{n-1}\), which is smooth after splitting into the two
+charts where \(z/y=\pm1\). The \(x=vz\) chart is the same calculation with \(y\)
+and \(z\) interchanged. Thus the only remaining singularity is the displayed
+\(A_{n-2}\) point. Therefore each blow-up at the remaining singular point lowers
+the index by \(2\). Iterating resolves after
+\(\lceil n/2\rceil\) blow-ups: the process ends with \(A_0\), which is smooth, for
+even \(n\), and with \(A_1\), the quadric cone \(s^2=t^2+x^2\), whose next blow-up
+is smooth by Exercise 22.4.E, for odd \(n\).
+\end{solution}
+
+\exercise{22.4.G}
+\begin{solution}
+The Rees algebra of \(I=(y,x^2)\subset k[x,y]\) is generated by symbols \(Y,X\)
+corresponding to \(y,x^2\), with relation
+\[
+x^2Y-yX=0.
+\]
+Thus the blow-up is the closed subscheme of \(\A^2\times\Pp^1\) cut out by this
+equation.  On the chart \(X\ne0\), put \(u=Y/X\); then \(y=x^2u\), giving a smooth
+chart.  On the chart \(Y\ne0\), put \(v=X/Y\); then \(x^2=yv\).  This chart is
+\[
+\Spec k[x,y,v]/(x^2-yv),
+\]
+which is a quadric cone, an \(A_1\) surface singularity.  Hence the blow-up is
+singular.
+\end{solution}
+
+\exercise{22.4.H}
+\begin{solution}
+Embed the tacnode \(C: y^2=x^4\) in \(\A^2\) and blow up the subscheme
+\((y,x^2)\).  By the blow-up closure lemma, the proper transform of \(C\) is the
+blow-up of \(C\) along this ideal.  In the chart \(y=x^2u\), the equation becomes
+\[
+x^4(u^2-1)=0,
+\]
+so the proper transform is \(u^2=1\), two disjoint smooth components.  In the
+other chart \(x^2=yv\), the proper transform is \(1=v^2\).  Thus one blow-up
+separates the two tangent branches and desingularizes the tacnode.
+\end{solution}
+
+\exercise{22.4.I}
+\begin{solution}
+In the coordinate ring
+\[
+A=k[x,y,z]/(x^2+y^2-z^2),
+\]
+the line is cut out by \(I=(x,y-z)\).  The blow-up is covered by two charts.  On the
+chart \(x=u(y-z)\), substitute into the equation:
+\[
+u^2(y-z)^2+y^2-z^2=(y-z)\bigl(u^2(y-z)+y+z\bigr)=0.
+\]
+The proper chart is \(u^2(y-z)+y+z=0\), smooth because the derivative with
+respect to \(z\) is \(-u^2+1\) and the remaining possible cases are checked directly.
+On the chart \(y-z=vx\), the equation becomes
+\[
+x^2+(z+vx)^2-z^2=x\bigl(x+2vz+v^2x\bigr)=0,
+\]
+and the proper chart \(x+2vz+v^2x=0\) is smooth.  These charts cover the
+blow-up, so \(\operatorname{Bl}_X Y\) is regular.
+\end{solution}
+
+\exercise{22.4.J}
+\begin{solution}
+Let \(Z\subset\A^n\) be cut out near the origin by an ideal \(I\subset
+k[x_1,\ldots,x_n]\), and define
+\[
+m=\min\{\operatorname{ord}_0(f):f\in I\}.
+\]
+On the blow-up chart \(x_i\ne0\), write \(x_j=x_i u_j\).  If \(f\in I\) has order
+\(r\), then
+\[
+f(x_i,x_iu_2,\ldots,x_iu_n)=x_i^r f_r(1,u)+x_i^{r+1}(\cdots),
+\]
+where \(f_r\) is the initial homogeneous part.  Thus every pulled-back defining
+equation is divisible by \(x_i^m\), and at least one is not divisible by
+\(x_i^{m+1}\).  Since \(x_i=0\) is the exceptional divisor on this chart, its
+multiplicity in the total transform is \(m\).  The chart-independent statement is
+that the exceptional coefficient is the largest \(m\) with \(I\subset\mathfrak m_0^m\).
+\end{solution}
+
+\exercise{22.4.K}
+\begin{solution}
+Choose coordinates so \(p=[1:0:0]\), \(q=[0:1:0]\).  The rational map
+\[
+\Pp^2\dashrightarrow\Pp^1\times\Pp^1,\qquad
+[X:Y:Z]\mapsto ([Y:Z],[X:Z])
+\]
+is undefined exactly at \(p\) and \(q\), and Exercise 22.4.L resolves it after
+blowing up \(\{p,q\}\).  Its inverse sends a pair of lines through \(p\) and \(q\) to
+their intersection; it is undefined only for the pair consisting of the common line
+\(\overline{pq}\), giving one point \(r\in\Pp^1\times\Pp^1\).  Blowing up \(r\)
+resolves the inverse rational map.  The two resolved maps are inverse on the dense
+open complements, hence everywhere by separatedness and properness.  Therefore
+\[
+\operatorname{Bl}_{\{p,q\}}\Pp^2\cong \operatorname{Bl}_r(\Pp^1\times\Pp^1).
+\]
+\end{solution}
+
+\exercise{22.4.L}
+\begin{solution}
+Work locally where \(L\cong\OO_Y\), so the sections are functions
+\(s_0,\ldots,s_n\) generating the base ideal \(I\).  On \(B=\operatorname{Bl}_XY\),
+the pullback ideal \(I\OO_B\) is \(\OO_B(-E)\), an invertible ideal.  Therefore each
+\(\beta^*s_i\) is divisible by the canonical local equation of \(E\), producing
+sections \(\tilde s_i\) of \((\beta^*L)(-E)\).  These sections have no common zero:
+locally one generator of \(I\OO_B\) generates the invertible ideal.  Hence they
+define a morphism \(B\to\Pp^n\).  Away from \(E\) this is the original rational
+map.  Uniqueness follows because two morphisms to separated \(\Pp^n\) agreeing
+on the dense open \(B\setminus E\) agree everywhere, equivalently by the universal
+property of the blow-up.
+\end{solution}
+
+\exercise{22.4.M}
+\begin{solution}
+Let \(U\subset X\) be the domain where the sections do not vanish simultaneously.
+The graph closure \(\Gamma\subset X\times\Pp^n\) is locally, after trivializing \(L\),
+cut out by the equations
+\[
+s_iT_j-s_jT_i=0.
+\]
+The blow-up of the ideal \((s_0,\ldots,s_n)\) has the same local Proj description:
+\[
+\operatorname{Proj}\OO_X[s_0t,\ldots,s_nt]\subset X\times\Pp^n
+\]
+with the same bihomogeneous equations.  Hence \(\Gamma\cong
+\operatorname{Bl}_{V(s_0,\ldots,s_n)}X\).  This construction is independent of the
+chosen trivialization of \(L\), so the local identifications glue.
+\end{solution}
+
+\exercise{22.4.N}
+\begin{solution}
+Resolve the rational map \([w,x]\) by blowing up the ideal \((w,x)\).  The blow-up
+is covered by two charts.  On \(w\ne0\), write \(x=uw\).  The equation
+\(wz=xy\) becomes \(w(z-uy)=0\), so the proper chart is \(z=uy\), with coordinates
+\((w,u,y)\), smooth.  On \(x\ne0\), write \(w=vx\).  Then \(vxz=xy\), so the
+proper chart is \(vz=y\), again affine \(3\)-space with coordinates \((x,v,z)\).
+Thus the resulting variety \(X\) is smooth and carries the morphism to \(\Pp^1\).
+
+The passage to \(z=uy\) and \(vz=y\) is saturation by the exceptional equation:
+on the \(w\)-chart the total transform has ideal \((w(z-uy))\), and the component
+\(w=0\) is the exceptional component coming from the ambient blow-up; the proper
+transform is obtained by removing that component, i.e. by dividing by \(w\). The
+\(x\)-chart is identical with \(x\) in place of \(w\).
+
+Away from the cone point, the ideal \((w,x)\) is locally principal on the quadric
+cone, so the blow-up is an isomorphism there.  Over the cone point, both charts
+give \(w=y=0\) with coordinate \(u\), and \(x=z=0\) with coordinate \(v\), glued by
+\(u=1/v\).  Hence the exceptional fiber is \(\Pp^1\).
+\end{solution}
+
+\exercise{22.4.O}
+\begin{solution}
+Since \(X\) is a regular surface and \(p\) has codimension \(2\), removing \(p\) does
+not change Cartier divisors: every line bundle on \(X\setminus p\) extends uniquely
+across \(p\).  Thus \(\operatorname{Pic}X\cong\operatorname{Pic}(X\setminus p)\).
+The map \(\beta^*:\operatorname{Pic}X\to\operatorname{Pic}\operatorname{Bl}_pX\)
+is a section of restriction to the complement of \(E\).  The exceptional divisor is
+\(\Pp^1\) with normal bundle \(\OO_{\Pp^1}(-1)\), so
+\(\OO(E)|_E\cong\OO_{\Pp^1}(-1)\).  If \(n[E]\) were linearly equivalent to zero,
+restricting to \(E\) would give \(\OO_{\Pp^1}(-n)\cong\OO_{\Pp^1}\), hence
+\(n=0\).  Therefore
+\[
+\operatorname{Pic}\operatorname{Bl}_pX\cong \beta^*\operatorname{Pic}X\oplus
+\Z[E].
+\]
+In \(N^1_\Q\), the intersection form is obtained by adjoining an orthogonal class
+\(E\) with \(E^2=-1\): \((\beta^*D)\cdot E=0\) and
+\((\beta^*D_1)\cdot(\beta^*D_2)=D_1\cdot D_2\).
+\end{solution}
+
+\exercise{22.4.P}
+\begin{solution}
+Let \(f\) be a local equation for \(D\) at \(p\), and let \(m=\operatorname{mult}_pD\).
+On a blow-up chart with exceptional equation \(e=0\), Exercise 22.4.J gives
+\[
+\beta^*f=e^m f',
+\]
+where \(f'\) is not divisible by \(e\).  The equation \(f'=0\) cuts out the proper
+transform \(D^{\mathrm{pr}}\).  Hence, as effective Cartier divisors,
+\[
+\beta^*D=D^{\mathrm{pr}}+mE.
+\]
+Equivalently,
+\[
+\beta^*\OO_X(D)\cong
+\OO_{\operatorname{Bl}_pX}(D^{\mathrm{pr}})\otimes
+\OO_{\operatorname{Bl}_pX}(E)^{\otimes m}.
+\]
+\end{solution}
+
+\exercise{22.4.Q}
+\begin{solution}
+The pullback of a local generator of \(K_Y\) is a rational section of \(K_X\) that
+is regular and nonvanishing away from \(E\).  The calculation in the text shows
+that, near \(E\), it vanishes to order exactly \(1\).  Thus the image of
+\(\beta^*K_Y\to K_X\) is \(K_X(-E)\).  Equivalently,
+\[
+K_X(-E)\cong\beta^*K_Y,
+\]
+and hence
+\[
+K_X\cong(\beta^*K_Y)(E).
+\]
+\end{solution}
+
+\exercise{22.4.R}
+\begin{solution}
+Blow up the origin in \(\A^n\), and on the chart where
+\[
+x_i=x_1u_i\qquad (i=2,\ldots,n)
+\]
+the exceptional divisor is \(x_1=0\).  Then
+\[
+dx_1\wedge dx_2\wedge\cdots\wedge dx_n
+=
+dx_1\wedge d(x_1u_2)\wedge\cdots\wedge d(x_1u_n)
+=x_1^{n-1}\,dx_1\wedge du_2\wedge\cdots\wedge du_n.
+\]
+Thus the pulled-back volume form vanishes to order \(n-1\) along \(E\), so
+\[
+K_{\operatorname{Bl}_0\A^n}\cong \beta^*K_{\A^n}\otimes\OO((n-1)E).
+\]
+\end{solution}
+
+\exercise{22.4.S}
+\begin{solution}
+\begin{enumerate}
+\item Since \(p\) is regular and \(k\)-valued over a perfect field, choose regular
+parameters \(x,y\) in \(\OO_{Y,p}\).  Then \(dx,dy\) generate \(\Omega_{Y/k}\) at
+\(p\), so \(dx\wedge dy\) generates \(K_Y\).  The local calculation for the blow-up
+of \(\A^2\) applies formally, giving \(K_X\cong(\beta^*K_Y)(E)\).
+\item In dimension \(n\), choose regular parameters \(x_1,\ldots,x_n\).  The same
+calculation as Exercise 22.4.R gives
+\[
+K_X\cong(\beta^*K_Y)((n-1)E).
+\]
+\item Smooth-locally along \(Z\), choose coordinates
+\((z_1,\ldots,z_m,x_1,\ldots,x_{n-m})\) such that \(Z\) is cut out by the \(x_i\).
+The blow-up is the product of \(Z\) with the blow-up of \(\A^{n-m}\) at the
+origin in these normal directions.  The Jacobian calculation therefore contributes
+\((n-m-1)E\), and the \(dz_i\) directions contribute no exceptional factor.  Hence
+\[
+K_X\cong(\beta^*K_Y)((n-m-1)E).
+\]
+\end{enumerate}
+\end{solution}
+
+\exercise{22.4.T}
+\begin{solution}
+Embed \(X\) as an open subscheme of a projective \(k\)-scheme \(Y\) of dimension
+\(d\), and blow up a closed subscheme structure on \(Y\setminus X\).  As explained
+in the text, the resulting projective \(Y'\) contains \(X\) as the complement of an
+effective Cartier divisor and is coverable by \(d+1\) affine open subsets whose
+intersections with \(X\) are affine.  Thus \(X\) has an affine open cover of size
+\(d+1\).  Cech cohomology for quasicoherent sheaves with respect to this affine
+cover computes sheaf cohomology, and the Cech complex has no terms in degrees
+\(>d\).  Therefore \(H^i(X,\mathcal F)=0\) for all quasicoherent \(\mathcal F\) and
+all \(i>d\).
+\end{solution}
+
+\exercise{22.4.U}
+\begin{solution}
+Let \(\mathcal I\subset\OO_Y\) be the ideal of \(X\), and let \(t\) be the coordinate
+on \(\A^1\).  The center \(X\times0\subset Y\times\A^1\) is cut out by
+\(\mathcal I+(t)\).  The exceptional divisor is
+\[
+\operatorname{Proj}_X\bigoplus_{n\ge0}(\mathcal I+(t))^n/
+(\mathcal I+(t))^{n+1}.
+\]
+Since \(t\) contributes one extra degree-one generator, this graded algebra is the
+projective completion of the normal cone:
+\[
+\operatorname{Proj}_X\left(\bigoplus_{n\ge0}\mathcal I^n/\mathcal I^{n+1}\right)[T].
+\]
+This proves (a).
+
+For (b), the fiber over \(0\) is the total transform of \(Y\times0\).  One component
+is the proper transform of \(Y\times0\), which is \(\operatorname{Bl}_XY\) by the
+Blow-up Closure Lemma.  The other component is the exceptional divisor just
+identified, the projective completion of the normal cone.  Their intersection is the
+exceptional divisor of \(\operatorname{Bl}_XY\), namely
+\[
+\operatorname{Proj}_X\bigoplus_{n\ge0}\mathcal I^n/\mathcal I^{n+1},
+\]
+which is also the divisor at infinity in the projective completion of the normal
+cone.
+\end{solution}

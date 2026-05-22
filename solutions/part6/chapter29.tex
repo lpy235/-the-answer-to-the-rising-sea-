@@ -1,0 +1,531 @@
+\section*{Chapter 29}
+\addcontentsline{toc}{section}{Chapter 29}
+
+\exercise{29.1.A}
+\begin{solution}
+Let
+\[
+  \Phi_\F:\Hom(\F,\omega_X)\xrightarrow{\sim} H^n(X,\F)^\vee
+\]
+be the functorial isomorphism.  Define the trace
+$t:H^n(X,\omega_X)\to k$ to be $\Phi_{\omega_X}(\id_{\omega_X})$.  For any
+$\sigma:\F\to\omega_X$, functoriality applied to $\sigma$ gives a commutative
+square
+\[
+\begin{array}{ccc}
+\Hom(\omega_X,\omega_X) & \xrightarrow{\Phi_{\omega_X}} & H^n(X,\omega_X)^\vee\\
+\uparrow && \uparrow\\
+\Hom(\F,\omega_X) & \xrightarrow{\Phi_\F} & H^n(X,\F)^\vee ,
+\end{array}
+\]
+where the left vertical map sends $\id_{\omega_X}$ to $\sigma$ and the right
+vertical map is precomposition with $H^n(X,\sigma)$.  Hence
+\[
+  \Phi_\F(\sigma)(\alpha)=t\bigl(H^n(X,\sigma)(\alpha)\bigr).
+\]
+This is exactly the pairing obtained from
+$\Hom(\F,\omega_X)\times H^n(X,\F)\to H^n(X,\omega_X)$ followed by $t$.
+Since each $\Phi_\F$ is an isomorphism, the pairing is perfect.
+\end{solution}
+
+\exercise{29.1.B}
+\begin{solution}
+Let $\omega_{\Pp^n}=\OO_{\Pp^n}(-n-1)$.  For $\F=\OO(m)$,
+\[
+  \Hom(\OO(m),\omega_{\Pp^n})\cong H^0(\Pp^n,\OO(-m-n-1)).
+\]
+The pairing with $H^n(\Pp^n,\OO(m))$ is the classical top Cech pairing.  With the
+standard affine cover, a monomial $x^I$ of degree $-m-n-1$ pairs with the Cech
+class represented by the reciprocal monomial
+$x_0^{-i_0-1}\cdots x_n^{-i_n-1}$, and the trace extracts the coefficient of
+$x_0^{-1}\cdots x_n^{-1}$ after multiplication.  This identifies
+$H^n(\Pp^n,\OO(m))^\vee$ with $H^0(\Pp^n,\OO(-m-n-1))$.  If $-m-n-1<0$, both
+sides vanish; otherwise the displayed monomial bases are dual.  Therefore the
+pairing is perfect for every line bundle $\OO(m)$.  Finite direct sums follow
+because $\Hom(\oplus_i\F_i,\omega)=\oplus_i\Hom(\F_i,\omega)$ and cohomology
+commutes with finite direct sums, so the pairing is the direct sum of perfect
+pairings.
+\end{solution}
+
+\exercise{29.1.C}
+\begin{solution}
+Let $X=P_1\cup P_2\subset \Pp^4$, where $P_1$ and $P_2$ are planes meeting only
+at $p$, and let $H$ avoid $p$.  Then
+$Z=X\cap dH$ is the disjoint union of the degree $d$ plane curves
+$Z_i=P_i\cap dH$ on the two planes, because the intersection point $p$ is not in
+$H$.  Each $Z_i$ is nonempty for $d\ge1$, so
+\[
+  H^0(Z,\OO_Z)\cong H^0(Z_1,\OO_{Z_1})\oplus H^0(Z_2,\OO_{Z_2})
+\]
+has dimension at least $2$.  If \(d=0\) is interpreted literally as the equation
+\(x_0^0=1=0\), then \(Z=\varnothing\) and the displayed inequality is false; the
+exercise should be read with \(d>0\), which is the range needed for the
+Serre-vanishing contradiction.
+
+The sequence
+\[
+  0\to\OO_X(-d)\to\OO_X\to\OO_Z\to0
+\]
+gives
+\[
+  H^0(X,\OO_X)\to H^0(Z,\OO_Z)\to H^1(X,\OO_X(-d)).
+\]
+Since $X$ is connected and projective reduced, $H^0(X,\OO_X)=k$.  The image of
+this one-dimensional space cannot equal $H^0(Z,\OO_Z)$, whose dimension is
+greater than $1$.  Hence $H^1(X,\OO_X(-d))\ne0$.
+\end{solution}
+
+\exercise{29.2.A}
+\begin{solution}
+For an injective $\OO_X$-module $\mathcal I$, the functor
+$\Hom_{\OO_X}(-,\mathcal I)$ is exact by definition of injectivity.  The sheaf
+$\mathcal Hom_{\OO_X}(\F,\mathcal I)$ is determined on an open set $U$ by
+\[
+  \mathcal Hom_{\OO_X}(\F,\mathcal I)(U)
+  =\Hom_{\OO_U}(\F|_U,\mathcal I|_U).
+\]
+Restriction of an injective sheaf to $U$ is injective, so applying
+$\Hom_{\OO_U}(-,\mathcal I|_U)$ to a short exact sequence remains exact for every
+$U$.  Thus $\mathcal Hom_{\OO_X}(-,\mathcal I)$ is an exact contravariant functor.
+\end{solution}
+
+\exercise{29.2.B}
+\begin{solution}
+Take an injective resolution $0\to\G\to\mathcal I^\bullet$ on $X$.  Restriction to
+$U$ is exact and sends injectives to injectives, so
+$0\to\G|_U\to\mathcal I^\bullet|_U$ is an injective resolution on $U$.  Therefore
+\[
+  \mathcal Ext_X^i(\F,\G)|_U
+  = h^i\bigl(\mathcal Hom_X(\F,\mathcal I^\bullet)\bigr)|_U
+  \cong h^i\bigl(\mathcal Hom_U(\F|_U,\mathcal I^\bullet|_U)\bigr)
+  =\mathcal Ext_U^i(\F|_U,\G|_U).
+\]
+The middle isomorphism is the natural restriction isomorphism for sheaf Hom, and
+exactness of restriction lets cohomology commute with restriction.
+\end{solution}
+
+\exercise{29.2.C}
+\begin{solution}
+(a) Since $\mathcal Hom(\OO_X,\G)\cong \G$, and for an injective resolution
+$0\to\G\to\mathcal I^\bullet$ the complex
+$\mathcal Hom(\OO_X,\mathcal I^\bullet)$ is just $\mathcal I^\bullet$, its
+cohomology as a complex of sheaves is $\G$ in degree $0$ and $0$ otherwise.
+
+(b) For global Ext, the same injective resolution gives
+\[
+  \Ext_X^i(\OO_X,\G)=h^i\Hom_X(\OO_X,\mathcal I^\bullet)
+  =h^i\Gamma(X,\mathcal I^\bullet)=H^i(X,\G),
+\]
+canonically, because $\Hom_X(\OO_X,-)=\Gamma(X,-)$.
+\end{solution}
+
+\exercise{29.2.D}
+\begin{solution}
+The claim is local on $X$ by Exercise 29.2.B.  On an open set where $\mathcal E$
+is free of rank $r$,
+\[
+  \mathcal Ext^i(\mathcal E,\G)\cong
+  \mathcal Ext^i(\OO_X^{\oplus r},\G)
+  \cong \mathcal Ext^i(\OO_X,\G)^{\oplus r}.
+\]
+Exercise 29.2.C(a) makes this zero for $i>0$.  These local vanishings glue.
+\end{solution}
+
+\exercise{29.2.E}
+\begin{solution}
+Choose an injective resolution $\G\to \mathcal I^\bullet$ and form the double
+complex
+\[
+  C^{p,q}=\mathcal Hom(\mathcal E_p,\mathcal I^q),
+\]
+where $\mathcal E_\bullet\to\F$ is the locally free resolution.  Filtering by $q$
+first, the rows compute $\mathcal Hom(\mathcal E_p,\G)$ because
+$\mathcal E_p$ is locally free and hence $\mathcal Hom(\mathcal E_p,-)$ is exact.
+The resulting total cohomology is
+$H^i(\mathcal Hom(\mathcal E_\bullet,\G))$.
+
+Filtering by $p$ first, the augmented complex
+$\mathcal E_\bullet\to\F\to0$ is exact, and Exercise 29.2.A says
+$\mathcal Hom(-,\mathcal I^q)$ is exact for each injective $\mathcal I^q$.  Thus the
+horizontal cohomology is $\mathcal Hom(\F,\mathcal I^q)$ in degree $0$ and zero
+elsewhere.  The total cohomology is therefore the cohomology of
+$\mathcal Hom(\F,\mathcal I^\bullet)$, namely $\mathcal Ext^i(\F,\G)$.  Comparing
+the two filtrations gives the desired canonical isomorphism.
+\end{solution}
+
+\exercise{29.2.F}
+\begin{solution}
+(a) The assertion is local by Exercise 29.2.B, so let $X=\Spec A$, with
+$A$ Noetherian, $\F=\widetilde M$ for a finitely generated $A$-module $M$, and
+$\G=\widetilde N$.  Choose a free resolution $P_\bullet\to M$.  Sheafifying gives a
+locally free resolution $\widetilde P_\bullet\to\F$, and Exercise 29.2.E identifies
+$\mathcal Ext_X^i(\F,\G)$ with the cohomology of
+$\mathcal Hom(\widetilde P_\bullet,\widetilde N)$.  This complex is the
+quasicoherent sheaf associated to $\Hom_A(P_\bullet,N)$, so its cohomology sheaves
+are the quasicoherent sheaves associated to $\Ext_A^i(M,N)$.
+
+(b) If $N$ is finitely generated, then $\Ext_A^i(M,N)$ is finitely generated over the
+Noetherian ring $A$ by the usual finite free resolution/truncation argument
+(or Exercise 23.2.F).  Hence the associated sheaf is coherent.  Coherence is local,
+so the result follows.
+\end{solution}
+
+\exercise{29.2.G}
+\begin{solution}
+Take an injective resolution $0\to\G\to\mathcal I^\bullet$.  For each $q$,
+injectivity gives an exact sequence
+\[
+  0\to\Hom(\F'',\mathcal I^q)\to\Hom(\F,\mathcal I^q)\to
+  \Hom(\F',\mathcal I^q)\to0.
+\]
+Thus we have a short exact sequence of complexes, and the associated long exact
+sequence in cohomology is
+\[
+0\to\Hom(\F'',\G)\to\Hom(\F,\G)\to\Hom(\F',\G)\to
+\Ext_X^1(\F'',\G)\to\Ext_X^1(\F,\G)\to\Ext_X^1(\F',\G)\to\cdots .
+\]
+The sheaf version is identical, using Exercise 29.2.A to obtain short exact
+sequences
+\[
+0\to\mathcal Hom(\F'',\mathcal I^q)\to\mathcal Hom(\F,\mathcal I^q)\to
+\mathcal Hom(\F',\mathcal I^q)\to0
+\]
+and taking cohomology sheaves.  This gives the long exact sequence for
+$\mathcal Ext^i(-,\G)$.
+\end{solution}
+
+\exercise{29.2.H}
+\begin{solution}
+By Exercise 29.2.G, the functors $\Ext^i_{\Pp^n}(-,\omega_{\Pp^n})$ form a
+contravariant $\delta$-functor.  To prove universality it suffices to show
+effaceability in positive degrees.  For any coherent $\F$ choose $m\ll0$ and a
+surjection $\OO(m)^{\oplus N}\twoheadrightarrow \F$.  Contravariantly this is a
+monomorphism $\F\hookleftarrow \OO(m)^{\oplus N}$ in the sense required for
+effacing.  For $i>0$,
+\[
+  \Ext^i(\OO(m),\omega_{\Pp^n})
+  \cong H^i(\Pp^n,\omega_{\Pp^n}\otimes\OO(-m))
+\]
+because \(\OO(m)\) is locally free and tensoring by \(\OO(-m)\) is exact.  For
+\(m\ll0\), Serre vanishing kills this cohomology for \(i>0\).  Finite direct sums
+preserve the vanishing.  Hence the positive Ext functors are effaceable, and the
+\(\delta\)-functor is universal.
+\end{solution}
+
+\exercise{29.2.I}
+\begin{solution}
+The connecting maps are the duals of the usual cohomology connecting maps.
+Given a short exact sequence
+$0\to\F'\to\F\to\F''\to0$, the long exact sequence in cohomology contains
+\[
+\cdots\to H^{n-i}(\F')\to H^{n-i+1}(\F'')\to\cdots .
+\]
+Dualizing over the field $k$ reverses arrows and gives the required contravariant
+$\delta$-functor structure on $H^{n-i}(\Pp^n,-)^\vee$.
+
+For universality, use the same effacement idea.  Choose a surjection
+$\OO(m)^{\oplus N}\twoheadrightarrow \F$ with $m\ll0$.  For $i>0$ we need
+$H^{n-i}(\Pp^n,\OO(m))^\vee=0$.  Since $n-i<n$, Serre's computation of
+cohomology of line bundles on projective space gives
+$H^{n-i}(\Pp^n,\OO(m))=0$ for $m\ll0$ (indeed intermediate cohomology of line
+bundles on projective space vanishes).  Thus the positive terms are effaceable and
+the $\delta$-functor is universal.
+\end{solution}
+
+\exercise{29.2.J}
+\begin{solution}
+For locally free $\mathcal E$ there are natural tensor-Hom adjunctions
+\[
+\mathcal Hom(\F\otimes\mathcal E^\vee,\mathcal I)
+\cong \mathcal Hom(\F,\mathcal I\otimes\mathcal E)
+\cong \mathcal Hom(\F,\mathcal I)\otimes\mathcal E
+\]
+for every injective $\mathcal I$.  If $\mathcal I$ is injective, then
+\(\mathcal I\otimes\mathcal E\) is injective because
+\[
+\Hom_{\OO_X}(-,\mathcal I\otimes\mathcal E)
+\cong \Hom_{\OO_X}(-\otimes\mathcal E^\vee,\mathcal I),
+\]
+and \(-\otimes\mathcal E^\vee\) is exact while \(\mathcal I\) is injective.
+Applying these identifications to an injective resolution of $\G$ gives
+\[
+  \mathcal Ext^i(\F\otimes\mathcal E^\vee,\G)
+  \cong \mathcal Ext^i(\F,\G\otimes\mathcal E)
+  \cong \mathcal Ext^i(\F,\G)\otimes\mathcal E .
+\]
+Taking global sections of the corresponding Hom complexes gives the global
+isomorphism
+\[
+  \Ext^i(\F\otimes\mathcal E^\vee,\G)
+  \cong \Ext^i(\F,\G\otimes\mathcal E).
+\]
+\end{solution}
+
+\exercise{29.2.K}
+\begin{solution}
+Using Exercise 29.2.J with $\F=\OO_X$ and $\mathcal E=\F^\vee$ gives
+\[
+  \Ext^i(\F,\G)\cong \Ext^i(\OO_X,\F^\vee\otimes\G).
+\]
+Exercise 29.2.C(b) identifies the right side with
+$H^i(X,\F^\vee\otimes\G)$, functorially in $\F$.
+
+Taking $\G=\omega_X$, functorial Serre duality for Ext gives
+\[
+  H^i(X,\F^\vee\otimes\omega_X)
+  \cong \Ext^i(\F,\omega_X)
+  \cong H^{n-i}(X,\F)^\vee .
+\]
+Dualizing yields the usual vector-bundle form
+$H^{n-i}(X,\F)\cong H^i(X,\F^\vee\otimes\omega_X)^\vee$, equivalently after
+renaming $i$, $H^i(X,\F)\cong H^{n-i}(X,\F^\vee\otimes\omega_X)^\vee$.
+\end{solution}
+
+\exercise{29.2.L}
+\begin{solution}
+Let $j:U\into V$ be an inclusion of open subsets.  We must show that
+\[
+  \mathcal Hom(\F,\mathcal I)(V)\to \mathcal Hom(\F,\mathcal I)(U)
+\]
+is surjective.  Since $\mathcal I|_V$ is injective, the functor
+$\Hom_V(-,\mathcal I|_V)$ is exact.  The extension-by-zero sheaf
+$j_!(\F|_U)$ injects into $\F|_V$.  Applying $\Hom_V(-,\mathcal I|_V)$ gives a
+surjection
+\[
+  \Hom_V(\F|_V,\mathcal I|_V)\twoheadrightarrow
+  \Hom_V(j_!(\F|_U),\mathcal I|_V).
+\]
+By adjunction for $j_!$, the target is
+$\Hom_U(\F|_U,\mathcal I|_U)$.  This is exactly the desired restriction map, so
+$\mathcal Hom(\F,\mathcal I)$ is flasque and therefore $\Gamma$-acyclic.
+\end{solution}
+
+\exercise{29.2.M}
+\begin{solution}
+Write
+\[
+  \Hom_X(\F,-)=\Gamma\bigl(X,\mathcal Hom_X(\F,-)\bigr).
+\]
+The functor $\mathcal Hom_X(\F,-)$ is left exact, and its right derived functors
+are $\mathcal Ext_X^j(\F,-)$.  The functor $\Gamma$ is left exact.  If
+$\mathcal I$ is injective, Exercise 29.2.L shows that
+$\mathcal Hom_X(\F,\mathcal I)$ is flasque and hence $\Gamma$-acyclic.  Thus the
+Grothendieck spectral sequence for the composition applies and gives
+\[
+  E_2^{i,j}=H^i\bigl(X,\mathcal Ext_X^j(\F,\G)\bigr)
+  \Longrightarrow \Ext_X^{i+j}(\F,\G).
+\]
+\end{solution}
+
+\exercise{29.3.A}
+\begin{solution}
+Embed $X$ in $\Pp^N$.  By Exercise 12.3.D(c), for all sufficiently large $d$ one
+can choose $n+1$ degree-$d$ hypersurfaces whose common intersection misses
+$X$.  These hypersurfaces define a linear subspace $L$ of the projective space of
+the $d$th Veronese embedding
+\[
+  v_d:\Pp^N\into \Pp^M
+\]
+of codimension $n+1$, disjoint from $v_d(X)$.  Projection from $L$ gives a
+morphism
+$v_d(X)\to\Pp^n$.  As in the infinite-field proof, the projection is affine on the
+complement of $L$, and its restriction to $X$ is also projective.  A projective
+affine morphism of locally Noetherian schemes is finite, so $X\to\Pp^n$ is finite.
+\end{solution}
+
+\exercise{29.4.A}
+\begin{solution}
+Let $\mathcal I\subset\OO_Y$ be the ideal sheaf of the closed embedding.  On an
+open set $U\subset Y$, an element of
+\[
+  \mathcal Hom_Y(\pi_*\OO_X,\G)(U)
+  =\Hom_{\OO_U}((\OO_Y/\mathcal I)|_U,\G|_U)
+\]
+is annihilated by \(\mathcal I|_U\), because every local function vanishing on
+\(X\) acts as zero on \(\pi_*\OO_X=\OO_Y/\mathcal I\).  Thus the
+\(\OO_U\)-module structure factors through
+\((\OO_Y/\mathcal I)|_U=(\pi_*\OO_X)|_U\).  These local structures are compatible
+with restriction, so \(\mathcal Hom_Y(\pi_*\OO_X,\G)\) is naturally a
+\(\pi_*\OO_X\)-module, equivalently an \(\OO_X\)-module supported on \(X\) after
+applying \(\pi^{-1}\).
+\end{solution}
+
+\exercise{29.4.B}
+\begin{solution}
+(a) For an $\OO_X$-module $\F$ and an $\OO_Y$-module $\G$,
+\[
+  \Hom_Y(\pi_*\F,\G)
+  \cong \Hom_Y(\pi_*\F,\mathcal Hom_Y(\pi_*\OO_X,\G))
+  \cong \Hom_X(\F,\pi^{-1}\mathcal Hom_Y(\pi_*\OO_X,\G)).
+\]
+The first identification uses that maps from $\pi_*\F$ are automatically
+$\pi_*\OO_X$-linear when the target is given the $\pi_*\OO_X$-module structure of
+Exercise 29.4.A; the second is the usual equivalence between sheaves on $X$ and
+sheaves on $Y$ supported on the closed subset with $\pi_*\OO_X$-module structure.
+Thus $(\pi_*,\pi^{!?})$ is an adjoint pair.
+
+(b) The functor $\pi_*$ is exact for a closed embedding, since it is extension by
+zero on the underlying closed subset.  If $\mathcal I$ is injective on $Y$, then
+\[
+  \Hom_X(-,\pi^{!?}\mathcal I)\cong \Hom_Y(\pi_*(-),\mathcal I)
+\]
+is exact as a composition of exact functors.  Therefore $\pi^{!?}\mathcal I$ is
+injective.
+\end{solution}
+
+\exercise{29.4.C}
+\begin{solution}
+Since $Y$ is locally Noetherian and $\pi_*\OO_X$ is coherent, Exercise 29.2.F(b)
+shows that $\mathcal Ext_Y^i(\pi_*\OO_X,\G)$ is a coherent $\OO_Y$-module.  Its
+$\OO_X$-module structure is obtained by quotienting the action through
+$\OO_Y\to\pi_*\OO_X$ as in Exercise 29.4.A.  Pulling back to $X$, or equivalently
+viewing the coherent sheaf supported on the closed subscheme as an $\OO_X$-sheaf,
+preserves coherence.  Hence
+$\pi^{-1}\mathcal Ext_Y^i(\pi_*\OO_X,\G)$ is coherent on $X$.
+\end{solution}
+
+\exercise{29.4.D}
+\begin{solution}
+By definition,
+\[
+  \pi^{!?}\mathcal I^j
+  =\pi^{-1}\mathcal Hom_Y(\pi_*\OO_X,\mathcal I^j).
+\]
+Thus the complex $(29.4.5.2)$ is the pullback to $X$ of
+$\mathcal Hom_Y(\pi_*\OO_X,\mathcal I^\bullet)$.  Its $i$th cohomology is
+\[
+  \pi^{-1}h^i\mathcal Hom_Y(\pi_*\OO_X,\mathcal I^\bullet)
+  =\pi^{-1}\mathcal Ext_Y^i(\pi_*\OO_X,\omega_Y),
+\]
+because inverse image along the homeomorphism onto the closed subset is exact on
+these supported sheaves.  This is the asserted cohomology sheaf.
+\end{solution}
+
+\exercise{29.4.E}
+\begin{solution}
+Write the complex as
+$0\to A^0\to A^1\to\cdots$ with $A^i=\pi^{!?}I^i$.  It is exact through
+$A^{r-1}$.  For $r=1$, the injection $A^0\to A^1$ splits because $A^0$ is
+injective; hence $A^1\cong A^0\oplus J^1$, and $J^1$ is injective as a direct
+summand of the injective $A^1$.  Iterating, suppose the exact initial segment has
+been split up to $A^{s-1}$ so that its cokernel is an injective direct summand
+$J^s\subset A^s$.  The map $J^s\to A^{s+1}$ is injective by exactness, and it splits
+because $J^s$ is injective.  Thus $A^{s+1}\cong J^s\oplus J^{s+1}$ with
+$J^{s+1}$ injective.  Continuing to $s=r-1$ yields a decomposition
+$A^r=J\oplus K$ such that
+\[
+  0\to A^0\to A^1\to\cdots\to A^{r-1}\to J\to0
+\]
+is exact.
+\end{solution}
+
+\exercise{29.4.F}
+\begin{solution}
+With the decomposition $\pi^{!?}I^r=J\oplus K$ from Exercise 29.4.E, the summand
+$J$ is exactly the image of $\pi^{!?}I^{r-1}\to\pi^{!?}I^r$.  Therefore the cohomology
+at degree $r$ of the complex $(29.4.5.2)$ is
+\[
+  \ker(\pi^{!?}I^r\to \pi^{!?}I^{r+1})/J
+  \cong \ker(K\to \pi^{!?}I^{r+1}).
+\]
+Exercise 29.4.D identifies this cohomology sheaf with
+$\pi^{-1}\mathcal Ext_Y^r(\pi_*\OO_X,\omega_Y)$.
+\end{solution}
+
+\exercise{29.4.G}
+\begin{solution}
+Apply $\Hom_X(\F,-)$ to the complex $(29.4.5.2)$.  By adjunction
+(Exercise 29.4.B), the resulting complex is naturally
+\[
+  \Hom_Y(\pi_*\F,I^0)\to \Hom_Y(\pi_*\F,I^1)\to\cdots,
+\]
+whose $r$th cohomology is $\Ext_Y^r(\pi_*\F,\omega_Y)$.  The exact summand
+constructed in Exercise 29.4.E contributes an acyclic direct summand to this
+Hom complex.  After removing it, the degree $r$ cohomology is
+\[
+  \Hom_X\bigl(\F,\ker(K\to\pi^{!?}I^{r+1})\bigr).
+\]
+By Exercise 29.4.F this kernel is
+$\pi^{-1}\mathcal Ext_Y^r(\pi_*\OO_X,\omega_Y)$.  Hence there is a functorial
+isomorphism
+\[
+  \Hom_X(\F,\pi^{-1}\mathcal Ext_Y^r(\pi_*\OO_X,\omega_Y))
+  \cong \Ext_Y^r(\pi_*\F,\omega_Y),
+\]
+which is Lemma 29.4.5.
+\end{solution}
+
+\exercise{29.4.H}
+\begin{solution}
+Build the complete intersection by successive effective Cartier divisors of degrees
+$d_1,\ldots,d_r$.  Starting with
+$\omega_{\Pp^n}\cong\OO_{\Pp^n}(-n-1)$ and applying the adjunction formula
+$\omega_D\cong \omega_Y(D)|_D$ at each step gives
+\[
+  \omega_X\cong \OO_X(-n-1+d_1+\cdots+d_r).
+\]
+If $X$ is smooth, the usual adjunction formula for the canonical bundle gives
+\[
+  \det\Omega_X\cong
+  \left(\det\Omega_{\Pp^n}\otimes \OO_{\Pp^n}(d_1+\cdots+d_r)\right)|_X
+  \cong \OO_X(-n-1+\sum d_i).
+\]
+The two displayed identifications agree canonically through the successive
+adjunction isomorphisms, so $\omega_X\cong\det\Omega_X$.
+\end{solution}
+
+\exercise{29.4.I}
+\begin{solution}
+The question is local on $Y$, and twisting by the invertible sheaf $\mathcal L$
+commutes with Ext in the second variable, so first take $\mathcal L=\OO_Y$.  For a
+regular embedding of codimension $r$, locally $X$ is cut out by a regular sequence
+$f_1,\ldots,f_r$.  The Koszul complex $K(f_\bullet)$ is a locally free resolution of
+$\pi_*\OO_X$.  Applying $\mathcal Hom_Y(-,\OO_Y)$ gives the dual Koszul complex.
+Its cohomology is zero except in degree $r$, where it is
+\[
+  \bigwedge^r (\mathcal I/\mathcal I^2)^\vee
+  =\det N_{X/Y}.
+\]
+Therefore $\mathcal Ext_Y^i(\pi_*\OO_X,\OO_Y)=0$ for $i\ne r$ and
+$\pi^{-1}\mathcal Ext_Y^r(\pi_*\OO_X,\OO_Y)\cong\det N_{X/Y}$.
+For general invertible $\mathcal L$, tensor the dual Koszul complex with
+$\mathcal L$ and restrict the degree-$r$ cohomology to $X$, giving
+\[
+  \pi^{-1}\mathcal Ext_Y^r(\pi_*\OO_X,\mathcal L)
+  \cong (\det N_{X/Y})\otimes_{\OO_X}\mathcal L|_X .
+\]
+\end{solution}
+
+\exercise{29.4.J}
+\begin{solution}
+Apply Theorem 29.4.3 to the closed embedding
+$\pi:X\into\Pp^n$.  Since $X$ is a regular embedding of codimension $r$,
+Exercise 29.4.I with $\mathcal L=\omega_{\Pp^n}$ gives
+\[
+  \omega_X
+  =\pi^{-1}\mathcal Ext_{\Pp^n}^r(\pi_*\OO_X,\omega_{\Pp^n})
+  \cong (\det N_{X/\Pp^n})\otimes \omega_{\Pp^n}|_X .
+\]
+The normal sheaf is locally free, and $\omega_{\Pp^n}$ is invertible, so
+$\omega_X$ is invertible.
+\end{solution}
+
+\exercise{29.4.K}
+\begin{solution}
+Since $X$ is smooth of pure codimension $r$ in $\Pp^n$, the embedding is regular.
+Exercise 29.4.J gives
+\[
+  \omega_X\cong (\det N_{X/\Pp^n})\otimes \omega_{\Pp^n}|_X .
+\]
+The conormal exact sequence
+\[
+  0\to N_{X/\Pp^n}^\vee\to \Omega_{\Pp^n}|_X\to \Omega_X\to0
+\]
+is exact with locally free terms.  Taking determinants gives
+\[
+  \det\Omega_X
+  \cong \det(\Omega_{\Pp^n}|_X)\otimes \det(N_{X/\Pp^n}^\vee)^{-1}
+  \cong \omega_{\Pp^n}|_X\otimes \det N_{X/\Pp^n}.
+\]
+Thus $\omega_X\cong K_X=\det\Omega_X$.
+\end{solution}

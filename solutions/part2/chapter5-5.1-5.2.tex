@@ -1,0 +1,256 @@
+\subsection{Topological Properties}
+
+\exercise{5.1.A}
+\begin{solution}
+The standard affine open $U_0\cong\mathbb A^n_k$ is irreducible.  It is dense in
+$\mathbb P^n_k$, since every standard open $U_i$ meets it in the nonempty open
+set $U_i\cap U_0=D_+(x_ix_0)$.  The closure of an irreducible subset is irreducible,
+so $\mathbb P^n_k=\overline{U_0}$ is irreducible.
+\end{solution}
+
+\exercise{5.1.B}
+\begin{solution}
+For any point $p$ of a scheme, $\overline{\{p\}}$ is irreducible because the
+closure of an irreducible set is irreducible.  Conversely, let $Z\subset X$ be an
+irreducible closed subset.  Choose a nonempty affine open $U=\Spec A$ meeting
+$Z$.  Then $Z\cap U$ is irreducible and closed in $U$, so by the affine result it has
+a unique generic point $p\in U$.  Since $Z\cap U$ is open and dense in $Z$, the
+point $p$ is dense in $Z$ as well.  If two points had closure $Z$, then on any affine
+open meeting $Z$ they would give the same generic point by the affine uniqueness.
+Thus $p\mapsto\overline{\{p\}}$ is a bijection.
+\end{solution}
+
+\exercise{5.1.C}
+\begin{solution}
+A finite union of Noetherian subspaces is Noetherian: a descending chain of
+closed subsets restricts to a stabilizing chain on each member of the finite union,
+hence stabilizes globally.  If $X=\bigcup_i\Spec A_i$ with each $A_i$ Noetherian,
+then each $\Spec A_i$ is Noetherian by Exercise 3.6.T.  Therefore $X$ is
+Noetherian as a topological space.
+\end{solution}
+
+\exercise{5.1.D}
+\begin{solution}
+If $X$ is a finite union of affine opens, it is quasicompact because affine schemes
+are quasicompact and finite unions of quasicompact spaces are quasicompact.
+Conversely, every scheme has an affine open cover; if $X$ is quasicompact, a finite
+subcover suffices.
+\end{solution}
+
+\exercise{5.1.E}
+\begin{solution}
+Let $x\in X$.  The closure $\overline{\{x\}}$ is closed in the quasicompact space
+$X$, hence quasicompact.  It suffices to prove that every nonempty closed subset
+$Z$ of a quasicompact scheme contains a closed point.
+
+Choose a finite affine open cover $U_1,\dots,U_n$ of $X$.  We argue by induction
+on the number of members needed to cover $Z$.  If
+$Y=Z\setminus(U_2\cup\cdots\cup U_n)$ is nonempty, then $Y$ is a closed subset
+of the affine scheme $U_1$: indeed $Y=Z\cap (X\setminus(U_2\cup\cdots\cup U_n))$
+and lies in $U_1$.  A nonempty closed subset of an affine scheme has a closed
+point, so choose $q\in Y$ closed in the affine open $U_1$.  Since
+$q\notin U_2\cup\cdots\cup U_n$, we have
+\[
+  X\setminus\{q\}=(U_1\setminus\{q\})\cup U_2\cup\cdots\cup U_n,
+\]
+which is open.  Hence $q$ is closed in $X$.  If $Y$ is empty, then $Z$ is covered by
+$U_2,\dots,U_n$, and induction applies.  Applying this to $Z=\overline{\{x\}}$
+gives a closed point in the closure of $x$.
+\end{solution}
+
+\exercise{5.1.F}
+\begin{solution}
+If $X$ is quasiseparated and $U,V$ are affine opens, then $U\cap V$ is
+quasicompact.  Since it is a scheme, it has an affine open cover, and
+quasicompactness gives a finite affine subcover.  Conversely, if intersections of
+affine opens are finite unions of affine opens, then for quasicompact opens
+$U,V\subset X$ choose finite affine covers $U=\bigcup U_i$ and $V=\bigcup V_j$.
+Then $U\cap V=\bigcup_{i,j}(U_i\cap V_j)$ is a finite union of quasicompact
+opens, hence quasicompact.
+\end{solution}
+
+\exercise{5.1.G}
+\begin{solution}
+Let $X=\Spec A$.  If $U,V\subset X$ are affine open subschemes, then by the affine
+communication lemma for opens, $U\cap V$ is covered by opens that are
+distinguished in $U$.  Since $U\cap V$ is quasicompact as an open subset of the
+affine scheme $V$ covered by distinguished opens, finitely many such distinguished
+opens cover it.  Exercise 5.1.F then shows that $X$ is quasiseparated.
+\end{solution}
+
+\exercise{5.1.H}
+\begin{solution}
+If $X$ is quasiseparated, any affine open cover has the stated property by
+Exercise 5.1.F.  Conversely, suppose $X=\bigcup_i U_i$ is an affine open cover
+such that $U_i\cap U_j$ is always a finite union of affine opens.  Let $V,W$ be
+arbitrary affine opens.
+
+Because $V$ is quasicompact, the cover $\{V\cap U_i\}$ has a finite refinement by
+affine opens $V_a$ such that each $V_a$ is distinguished in $V$ and lies in some
+$U_{i(a)}$; this is the affine communication argument inside $V$.  Similarly choose
+a finite affine refinement $W_b\subset U_{j(b)}$ of $W$.  Then $V\cap W$ is
+covered by the finitely many $V_a\cap W_b$.
+
+For each pair $a,b$, cover $U_{i(a)}\cap U_{j(b)}$ by finitely many affine opens
+$T_c$.  Inside the affine scheme $T_c$, the intersections with $V_a$ and $W_b$
+have finite affine covers because affine schemes are quasiseparated
+(Exercise 5.1.G).  Hence each $V_a\cap W_b$ is a finite union of affine opens.
+Thus $V\cap W$ is a finite union of affine opens, and Exercise 5.1.F gives that
+$X$ is quasiseparated.
+\end{solution}
+
+\exercise{5.1.I}
+\begin{solution}
+If $X$ is quasicompact and quasiseparated, choose a finite affine open cover by
+Exercise 5.1.D; intersections of two members are finite unions of affine opens by
+Exercise 5.1.F.  Conversely, such a finite cover makes $X$ quasicompact, and
+Exercise 5.1.H gives quasiseparatedness.
+\end{solution}
+
+\exercise{5.1.J}
+\begin{solution}
+Let $X=\operatorname{Proj}S_\bullet$ where $S_\bullet$ is a finitely generated graded
+$A$-algebra.  Choose homogeneous generators $f_1,\dots,f_r$ of the irrelevant
+ideal $S_+$.  Then the opens $D_+(f_i)$ cover $X$, and each is affine:
+$D_+(f_i)=\Spec((S_\bullet)_{f_i})_0$.  Their intersections are
+$D_+(f_if_j)$, again affine.  Hence $X$ is quasicompact and quasiseparated by
+Exercise 5.1.I.
+\end{solution}
+
+\exercise{5.1.K}
+\begin{solution}
+Let $X=\Spec k[x_1,x_2,\dots]$ and $U=X\setminus\{\mathfrak m\}$, where
+$\mathfrak m=(x_1,x_2,\dots)$.  Glue two copies $X_1,X_2$ of $X$ along $U$.
+The two copies are affine opens in the resulting scheme $Y$, and their intersection
+is $U$.  Exercise 3.6.G(b) shows that
+\[
+  U=\bigcup_i D(x_i)
+\]
+is not quasicompact.  Thus $Y$ has two affine opens whose intersection is not
+quasicompact, so $Y$ is not quasiseparated.
+\end{solution}
+
+\subsection{Reducedness and Integrality}
+
+\exercise{5.2.A}
+\begin{solution}
+Let $h=f-g$.  For each $p\in X$, the germ $h_p$ lies in every prime ideal of the
+reduced local ring $\OO_{X,p}$, hence is zero.  Since a section is determined by its
+germs, $h=0$ and $f=g$.
+\end{solution}
+
+\exercise{5.2.B}
+\begin{solution}
+For $X=\Spec A$, the stalk at $\mathfrak p$ is $A_{\mathfrak p}$.  If $A$ is reduced,
+then every localization is reduced.  Conversely, if all $A_{\mathfrak p}$ are reduced
+and $a^n=0$ in $A$, then the image of $a$ is zero in every stalk, so $a=0$.
+
+If $\OO_X(U)$ is reduced for every open $U$, then every stalk, being a filtered
+colimit of reduced rings under localization maps, is reduced.  Conversely, if $X$ is
+reduced and $s\in\OO_X(U)$ is nilpotent, then every germ $s_p$ is zero; hence
+$s=0$.
+\end{solution}
+
+\exercise{5.2.C}
+\begin{solution}
+The affine space $\mathbb A^n_k=\Spec k[x_1,\dots,x_n]$ is reduced because the
+polynomial ring is reduced.  Projective space is covered by affine opens
+$D_+(x_i)\cong\mathbb A^n_k$, so reducedness, being stalk-local, holds for
+$\mathbb P^n_k$ as well.
+\end{solution}
+
+\exercise{5.2.D}
+\begin{solution}
+Let $A=k[x,y]/(y^2,xy)$.  After localizing at $x$, the relation $xy=0$ forces
+$y=0$, so
+\[
+  A_x\cong k[x]_x,
+\]
+which is reduced.  If a prime $\mathfrak p$ of $A$ does not contain $x$, its stalk is
+a localization of $A_x$ and is reduced.  If $\mathfrak p$ contains $x$, then because
+$y^2=0$ every prime contains $y$, so $\mathfrak p=(x,y)$.  At this origin stalk,
+the image of $y$ is nonzero and nilpotent.  Thus the origin is the only point with
+nonreduced stalk.
+\end{solution}
+
+\exercise{5.2.E}
+\begin{solution}
+Assume all closed-point stalks of a quasicompact scheme $X$ are reduced.  If
+$X$ had a nonreduced stalk at $p$, then every specialization of $p$ also has a
+nonreduced stalk.  Indeed, let $q\in\overline{\{p\}}$.  Then $\OO_{X,p}$ is a
+localization of $\OO_{X,q}$ at the prime corresponding to the generization $p$.
+If $x/s$ is a nonzero nilpotent in this localization, then some $u$ outside that
+prime has $ux^n=0$.  The element $ux$ is still nonzero in $\OO_{X,q}$, otherwise
+$x/s$ would have been zero after localization, and $(ux)^n=0$.  Thus
+$\OO_{X,q}$ is nonreduced.
+
+By Exercise 5.1.E, the closure of $p$ contains a closed point of $X$.  The
+preceding paragraph shows that this closed point has a nonreduced stalk, a
+contradiction.  Hence all stalks are reduced.
+\end{solution}
+
+\exercise{5.2.F}
+\begin{solution}
+For each $p\in X$, the germ $f_p$ is nilpotent in $\OO_{X,p}$.  Thus there is an
+open neighborhood $U_p$ and an integer $n_p$ such that $f^{n_p}|_{U_p}=0$.
+Choose finitely many $U_{p_i}$ covering $X$.  Then
+$f^N=0$ for $N=\max n_{p_i}$.
+
+For a counterexample, let
+$X=\coprod_{n\ge1}\Spec k[\epsilon]/(\epsilon^n)$ and let $f$ restrict to
+$\epsilon$ on the $n$th component.  It vanishes at every point, but no single power
+of $f$ is zero on all components.
+\end{solution}
+
+\exercise{5.2.G}
+\begin{solution}
+If $X$ is integral, every nonempty open has a domain of functions, so $X$ is
+reduced.  Also $X$ is irreducible: if not, there are nonempty disjoint open subsets
+$U,V\subset X$.  On $W=U\cup V$, the sections $(1,0)$ and $(0,1)$ are nonzero
+under the product decomposition
+$\OO_X(W)=\OO_X(U)\times\OO_X(V)$, but their product is zero.  This contradicts
+the assumption that $\OO_X(W)$ is a domain.
+
+Conversely, suppose $X$ is irreducible and reduced.  Let $U\subset X$ be nonempty
+open and let $fg=0$ in $\OO_X(U)$.  The closed subsets of $U$ where $f$ and $g$
+vanish cover $U$.  Since $U$ is irreducible, one of them is all of $U$.  Reducedness
+and Exercise 5.2.A imply the corresponding section is zero.  Hence $\OO_X(U)$ is
+a domain.
+\end{solution}
+
+\exercise{5.2.H}
+\begin{solution}
+If $A$ is a domain, then $\Spec A$ is irreducible and reduced, hence integral by
+Exercise 5.2.G.  Conversely, if $\Spec A$ is integral, then
+$A=\Gamma(\Spec A,\OO)$ is a domain by definition applied to the nonempty open
+$\Spec A$.
+\end{solution}
+
+\exercise{5.2.I}
+\begin{solution}
+Let $U=\Spec A$ be a nonempty affine open.  Since $X$ is integral, $A$ is a domain,
+and the generic point $\eta$ of $X$ lies in $U$ and corresponds to $(0)\subset A$.
+Therefore
+\[
+  \OO_{X,\eta}\cong \OO_{U,\eta}\cong A_{(0)}=K(A).
+\]
+Every nonempty open subset of an irreducible space contains $\eta$, so the same
+field is obtained from any nonempty affine open.
+\end{solution}
+
+\exercise{5.2.J}
+\begin{solution}
+Let $V\subset U$ be nonempty.  If two sections of $\OO_X(U)$ have the same
+restriction to $V$, their difference vanishes on the nonempty open $V$.  In an
+integral scheme a section vanishing on a nonempty open is zero: on affine opens
+this is the statement that a nonzero element of a domain cannot vanish after
+localizing at a nonzero element, and the general case follows by an affine cover.
+Thus restriction to $V$ is injective.
+
+Taking the direct limit of these injective restrictions over neighborhoods of the
+generic point gives an injection
+\[
+  \OO_X(U)\hookrightarrow \OO_{X,\eta}=K(A)
+\]
+for any nonempty open $U$ and any nonempty affine open $\Spec A\subset X$.
+\end{solution}
